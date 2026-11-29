@@ -288,7 +288,19 @@
         },
         {
           "mode": "cook",
-          "dinner": "Teriyaki Salmon with Basmati Rice & Steamed Pak Choi"
+          "dinner": "Teriyaki Salmon with Basmati Rice & Steamed Pak Choi",
+          "used": [
+            {
+              "name": "Salmon Fillet",
+              "quantity": 1,
+              "unit": "pcs"
+            },
+            {
+              "name": "Pak Choi",
+              "quantity": 1,
+              "unit": "pcs"
+            }
+          ]
         },
         {
           "mode": "cook",
