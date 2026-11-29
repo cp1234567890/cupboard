@@ -65,7 +65,7 @@ Espresso|1|g|staple
 Lemon|1|pcs|loc:fridge
 Maple Syrup|1|g|staple
 Onion|0|pcs|used:1795801260532|loc:fridge
-Pak Choi|0|pcs|used:1795947284090|loc:fridge
+Pak Choi|1|pcs|used:1795947284090|loc:fridge
 Salmon Fillet|0|pcs|used:1795947284086|loc:fridge
 Fudge|100|g
 Broccoli|0|pcs|used:1795852111881|loc:fridge|each:80g
