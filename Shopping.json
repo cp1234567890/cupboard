@@ -9,11 +9,6 @@
       "name": "Butter",
       "quantity": 1,
       "unit": "pcs"
-    },
-    {
-      "name": "Plain Flour",
-      "quantity": 1,
-      "unit": "pcs"
     }
   ],
   "checked": {},
