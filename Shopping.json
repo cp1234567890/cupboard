@@ -4,6 +4,11 @@
       "name": "Vanilla Extract",
       "quantity": 1,
       "unit": "pcs"
+    },
+    {
+      "name": "Butter",
+      "quantity": 1,
+      "unit": "pcs"
     }
   ],
   "checked": {},
