@@ -1,4 +1,4 @@
-Plain Flour|405|g|used:1795368455898
+Plain Flour|390|g|used:1795947487261
 Vanilla Extract|1|pcs|staple|used:1795368455898
 Jam Sugar|500|g
 Soft Dark Brown Sugar|670|g|used:1795368455898
