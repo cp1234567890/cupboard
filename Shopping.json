@@ -1,5 +1,11 @@
 {
-  "manual": [],
+  "manual": [
+    {
+      "name": "Vanilla Extract",
+      "quantity": 1,
+      "unit": "pcs"
+    }
+  ],
   "checked": {},
   "aisles": {},
   "aisleOrder": [
