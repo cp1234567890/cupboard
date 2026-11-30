@@ -2,7 +2,12 @@
   "manual": [],
   "checked": {
     "limoncello liqueur|measure": true,
-    "dinner:2026-11-23+2026-11-30:firm tofu|measure": true
+    "dinner:2026-11-23+2026-11-30:firm tofu|measure": true,
+    "dinner:2026-11-23+2026-11-30:tomato|pcs": true,
+    "dinner:2026-11-23+2026-11-30:spring onion|pcs": true,
+    "dinner:2026-11-23+2026-11-30:spinach|handful": true,
+    "dinner:2026-11-23+2026-11-30:pak choi|pcs": true,
+    "raspberry|measure": true
   },
   "aisles": {},
   "aisleOrder": [
