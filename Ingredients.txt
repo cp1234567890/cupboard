@@ -1,9 +1,9 @@
-Plain Flour|385|g|used:1795947495355
-Vanilla Extract|1|pcs|staple|used:1795368455898
+Plain Flour|135|g|used:1796046693098
+Vanilla Extract|1|pcs|staple|used:1796046693101
 Jam Sugar|500|g
 Soft Dark Brown Sugar|670|g|used:1795368455898
-Golden Caster Sugar|280|g|used:1795355586877
-Light Soft Brown Sugar|405|g|used:1795368455898
+Golden Caster Sugar|210|g|used:1796046693104
+Light Soft Brown Sugar|205|g|used:1796046693098
 Wholemeal Flour|625|g
 Icing Sugar|1|pcs|staple
 Golden Syrup|1|pcs|staple
@@ -13,13 +13,13 @@ Self-raising Flour|1730|g
 Nutmeg|1|g|staple
 Coconut Oil|1|g|staple
 Poppy Seeds|1|g|staple
-Butter|570|g|staple|used:1795368455898|loc:fridge
-Baking Powder|1|g|staple|used:1795368455899
+Butter|570|g|staple|used:1796046693101|loc:fridge
+Baking Powder|1|g|staple|used:1796046693098
 Bicarbonate Of Soda|1|g|staple|used:1795368455899
 Cocoa Powder|1|g|staple|used:1792938009416
 Sea Salt|1|g|staple
 Oats|1000|g
-Greek Yogurt|1|g|staple|used:1794747914115|loc:fridge
+Greek Yogurt|1|g|staple|used:1796046693101|loc:fridge
 Ginger|1|g|staple|loc:freezer
 Milk|1|g|staple|loc:fridge
 Gochujang|1|g|staple|loc:fridge
@@ -30,9 +30,9 @@ Ground Cinnamon|1|g|staple|used:1792942535051
 Honey|1|g|staple|used:1792942535050
 Apple Slices|250|g|used:1792942535049|loc:freezer
 Granulated Sugar|1|kg
-Eggs|4|pcs|used:1795368455898
+Eggs|2|pcs|used:1796046693101
 Nut And Raisin Granola|400|g|used:1792942535052
-Salt|1|g|staple|used:1794747914113
+Salt|1|g|staple|used:1796046693099
 Olive Oil|1|g|staple
 Sunflower Oil|1|g|staple
 Sesame Oil|1|g|staple
@@ -62,14 +62,11 @@ Chicken Thigh|4|pcs|used:1795801260528|loc:fridge
 Chopped Tomatoes|2|pcs|used:1795801260535
 Cinnamon|1|g|staple
 Espresso|1|g|staple
-Lemon|1|pcs|loc:fridge
 Maple Syrup|1|g|staple
 Onion|1|pcs|used:1795801260532|loc:fridge
-Pak Choi|0|pcs|used:1796025305881|loc:fridge
 Salmon Fillet|2|pcs|used:1796025305877|loc:fridge
 Fudge|100|g
 Broccoli|2|pcs|used:1795852111881|loc:fridge|each:80g
-Spring Onions|0|pcs|used:1795852111886|loc:fridge
 Double Cream|90|ml|used:1795801260538|loc:fridge
 Chickpeas|1|pcs|used:1795630019522
 Cherry Tomatoes|75|g|loc:fridge
