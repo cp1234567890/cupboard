@@ -326,39 +326,38 @@
     },
     {
       "start": "2026-11-30",
-      "onList": false,
+      "onList": true,
       "days": [
         {
-          "mode": "free"
+          "mode": "cook",
+          "dinner": "Garam Masala Chickpea Curry with Basmati Rice"
         },
         {
-          "mode": "free"
+          "mode": "leftover",
+          "dinner": "Garam Masala Chickpea Curry with Basmati Rice"
         },
         {
-          "mode": "free"
+          "mode": "cook",
+          "dinner": "Honey Garlic Chicken with Basmati Rice & Steamed Pak Choi"
         },
         {
-          "mode": "free"
+          "mode": "cook",
+          "dinner": "Gochujang Chicken with Basmati Rice & Steamed Pak Choi"
         },
         {
-          "mode": "free"
+          "mode": "cook",
+          "dinner": "Teriyaki Salmon with Rice & Wilted Spinach with Garlic"
         },
         {
-          "mode": "free"
+          "mode": "cook",
+          "dinner": "Quinoa & Roasted Veg Bowl with Salmon"
         },
         {
-          "mode": "free"
+          "mode": "cook",
+          "dinner": "Garam Masala Lentil & Spinach Daal with Crispy Roasted Potatoes"
         }
       ],
-      "officeDays": [],
-      "useUpText": "Spring onions",
-      "useUp": [
-        {
-          "name": "spring onions",
-          "quantity": 0,
-          "unit": ""
-        }
-      ]
+      "officeDays": []
     }
   ],
   "deductFrom": "2026-11-17"
