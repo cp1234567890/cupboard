@@ -326,35 +326,28 @@
     },
     {
       "start": "2026-11-30",
-      "onList": true,
+      "onList": false,
       "days": [
         {
-          "mode": "cook",
-          "dinner": "Garam Masala Chickpea Curry with Basmati Rice"
+          "mode": "free"
         },
         {
-          "mode": "leftover",
-          "dinner": "Garam Masala Chickpea Curry with Basmati Rice"
+          "mode": "free"
         },
         {
-          "mode": "cook",
-          "dinner": "Honey Garlic Chicken with Basmati Rice & Steamed Pak Choi"
+          "mode": "free"
         },
         {
-          "mode": "cook",
-          "dinner": "Gochujang Chicken with Basmati Rice & Steamed Pak Choi"
+          "mode": "free"
         },
         {
-          "mode": "cook",
-          "dinner": "Miso-Glazed Salmon with Soy & Sesame Rice & Tenderstem Broccoli"
+          "mode": "free"
         },
         {
-          "mode": "cook",
-          "dinner": "Crispy Skin Salmon with Soy & Sesame Rice & Tenderstem Broccoli"
+          "mode": "free"
         },
         {
-          "mode": "cook",
-          "dinner": "Crispy Smashed Potatoes with Spiced Chickpeas & Spinach"
+          "mode": "free"
         }
       ],
       "officeDays": [],
