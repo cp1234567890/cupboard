@@ -72,7 +72,7 @@ Broccoli|2|pcs|used:1795852111881|loc:fridge|each:80g
 Spring Onions|0|pcs|used:1795852111886|loc:fridge
 Double Cream|90|ml|used:1795801260538|loc:fridge
 Chickpeas|1|pcs|used:1795630019522
-Cherry Tomatoes|1|g|loc:fridge
+Cherry Tomatoes|75|g|loc:fridge
 Courgettes|2|pcs|loc:fridge
 Red Onion|1|pcs|loc:fridge
 Bell Pepper|1|pcs|loc:fridge
