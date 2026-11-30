@@ -2,20 +2,7 @@
   "manual": [],
   "checked": {
     "limoncello liqueur|measure": true,
-    "raspberry|measure": true,
-    "dinner:2026-11-23+2026-11-30:cherry tomato|measure": true,
-    "dinner:2026-11-23+2026-11-30:courgette|pcs": true,
-    "dinner:2026-11-23+2026-11-30:spinach|handful": true,
-    "dinner:2026-11-23+2026-11-30:potato|measure": true,
-    "dinner:2026-11-23+2026-11-30:pak choi|pcs": true,
-    "dinner:2026-11-23+2026-11-30:bell pepper|pcs": true,
-    "dinner:2026-11-23+2026-11-30:onion|pcs": true,
-    "dinner:2026-11-23+2026-11-30:red onion|pcs": true,
-    "dinner:2026-11-23+2026-11-30:tomato|pcs": true,
-    "dinner:2026-11-23+2026-11-30:chicken thigh|pcs": true,
-    "dinner:2026-11-23+2026-11-30:salmon fillet|pcs": true,
-    "dinner:2026-11-23+2026-11-30:chickpea|tin": true,
-    "dinner:2026-11-23+2026-11-30:chopped tomato|tin": true
+    "dinner:2026-11-23+2026-11-30:pak choi|pcs": true
   },
   "aisles": {},
   "aisleOrder": [
