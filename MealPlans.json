@@ -304,7 +304,19 @@
         },
         {
           "mode": "cook",
-          "dinner": "Gochujang-Glazed Salmon with Sesame Rice & Steamed Pak Choi"
+          "dinner": "Gochujang-Glazed Salmon with Sesame Rice & Steamed Pak Choi",
+          "used": [
+            {
+              "name": "Salmon Fillet",
+              "quantity": 1,
+              "unit": "pcs"
+            },
+            {
+              "name": "Pak Choi",
+              "quantity": 1,
+              "unit": "pcs"
+            }
+          ]
         }
       ],
       "officeDays": [
