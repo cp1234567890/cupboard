@@ -1,8 +1,6 @@
 {
   "manual": [],
-  "checked": {
-    "raspberry|measure": true
-  },
+  "checked": {},
   "aisles": {},
   "aisleOrder": [
     "Fruit & veg",
