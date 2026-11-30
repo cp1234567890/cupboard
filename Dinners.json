@@ -1083,17 +1083,6 @@
           "note": "halved lengthways"
         },
         {
-          "name": "lettuce",
-          "quantity": 1,
-          "unit": "handful"
-        },
-        {
-          "name": "tomato",
-          "quantity": 1,
-          "unit": "pcs",
-          "note": "sliced"
-        },
-        {
           "name": "rice vinegar",
           "quantity": 1,
           "unit": "tsp"
@@ -1109,8 +1098,7 @@
         "Mix soy sauce, honey and garlic in a bowl. Add the chicken thighs and coat well.",
         "Melt butter in a pan over medium-high heat. Cook chicken for 6–7 minutes per side until cooked through and sticky. Pour the remaining glaze over in the last 2 minutes.",
         "While the chicken rests, steam the pak choi for 3–4 minutes until tender.",
-        "Whisk rice vinegar and honey together and toss through the lettuce and tomato.",
-        "Serve chicken over rice with pak choi and salad alongside."
+        "Serve chicken over rice with pak choi alongside."
       ],
       "tip": "Watch the heat once the honey goes in. Medium-high is fine, but the glaze goes from sticky to burnt quickly in the last 2 minutes."
     },
