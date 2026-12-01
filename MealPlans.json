@@ -330,7 +330,29 @@
       "days": [
         {
           "mode": "cook",
-          "dinner": "Garam Masala Chickpea Curry with Basmati Rice"
+          "dinner": "Garam Masala Chickpea Curry with Basmati Rice",
+          "used": [
+            {
+              "name": "Chickpeas",
+              "quantity": 1,
+              "unit": "pcs"
+            },
+            {
+              "name": "Chopped Tomatoes",
+              "quantity": 1,
+              "unit": "pcs"
+            },
+            {
+              "name": "Onion",
+              "quantity": 1,
+              "unit": "pcs"
+            },
+            {
+              "name": "Red Onion",
+              "quantity": 0.5,
+              "unit": "pcs"
+            }
+          ]
         },
         {
           "mode": "leftover",
