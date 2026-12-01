@@ -59,17 +59,17 @@ Tomato Puree|1|g|staple
 Hoisin Sauce|1|g|staple
 Miso Paste|1|g|staple|loc:fridge
 Chicken Thigh|4|pcs|used:1795801260528|loc:fridge
-Chopped Tomatoes|2|pcs|used:1795801260535
+Chopped Tomatoes|1|pcs|used:1796122865987
 Cinnamon|1|g|staple
 Espresso|1|g|staple
 Maple Syrup|1|g|staple
-Onion|1|pcs|used:1795801260532|loc:fridge
+Onion|0|pcs|used:1796122865987|loc:fridge
 Salmon Fillet|2|pcs|used:1796025305877|loc:fridge
 Fudge|100|g
 Broccoli|2|pcs|used:1795852111881|loc:fridge|each:80g
 Double Cream|90|ml|used:1795801260538|loc:fridge
-Chickpeas|1|pcs|used:1795630019522
+Chickpeas|0|pcs|used:1796122865986
 Cherry Tomatoes|75|g|loc:fridge
 Courgettes|2|pcs|loc:fridge
-Red Onion|1|pcs|loc:fridge
+Red Onion|0.5|pcs|used:1796122865996|loc:fridge
 Bell Pepper|1|pcs|loc:fridge
