@@ -360,7 +360,14 @@
         },
         {
           "mode": "cook",
-          "dinner": "Honey Garlic Chicken with Basmati Rice & Steamed Pak Choi"
+          "dinner": "Honey Garlic Chicken with Basmati Rice & Steamed Pak Choi",
+          "used": [
+            {
+              "name": "Chicken Thigh",
+              "quantity": 2,
+              "unit": "pcs"
+            }
+          ]
         },
         {
           "mode": "cook",
