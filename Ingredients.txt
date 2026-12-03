@@ -58,7 +58,7 @@ Vegetable Stock|1|g|staple
 Tomato Puree|1|g|staple
 Hoisin Sauce|1|g|staple
 Miso Paste|1|g|staple|loc:fridge
-Chicken Thigh|4|pcs|used:1795801260528|loc:fridge
+Chicken Thigh|2|pcs|used:1796283778653|loc:fridge
 Chopped Tomatoes|1|pcs|used:1796122865987
 Cinnamon|1|g|staple
 Espresso|1|g|staple
