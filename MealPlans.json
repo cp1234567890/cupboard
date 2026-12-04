@@ -371,7 +371,14 @@
         },
         {
           "mode": "cook",
-          "dinner": "Gochujang Chicken with Basmati Rice & Steamed Pak Choi"
+          "dinner": "Gochujang Chicken with Basmati Rice & Steamed Pak Choi",
+          "used": [
+            {
+              "name": "Chicken Thigh",
+              "quantity": 2,
+              "unit": "pcs"
+            }
+          ]
         },
         {
           "mode": "cook",
