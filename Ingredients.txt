@@ -2,7 +2,7 @@ Plain Flour|135|g|used:1796046693098
 Vanilla Extract|1|pcs|staple|used:1796046693101
 Jam Sugar|500|g
 Soft Dark Brown Sugar|670|g|used:1795368455898
-Golden Caster Sugar|210|g|used:1796046693104
+Golden Caster Sugar|150|g|used:1796497078313
 Light Soft Brown Sugar|205|g|used:1796046693098
 Wholemeal Flour|625|g
 Icing Sugar|1|pcs|staple
