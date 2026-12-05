@@ -9,7 +9,7 @@ Icing Sugar|1|pcs|staple
 Golden Syrup|1|pcs|staple
 Oat Flour|200|g
 Demerara Sugar|280|g
-Self-raising Flour|1730|g
+Self-raising Flour|1670|g|used:1796497088858
 Nutmeg|1|g|staple
 Coconut Oil|1|g|staple
 Poppy Seeds|1|g|staple
