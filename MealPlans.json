@@ -382,7 +382,14 @@
         },
         {
           "mode": "cook",
-          "dinner": "Teriyaki Salmon with Rice & Wilted Spinach with Garlic"
+          "dinner": "Teriyaki Salmon with Rice & Wilted Spinach with Garlic",
+          "used": [
+            {
+              "name": "Salmon Fillet",
+              "quantity": 1,
+              "unit": "pcs"
+            }
+          ]
         },
         {
           "mode": "cook",
