@@ -30,7 +30,7 @@ Ground Cinnamon|1|g|staple|used:1792942535051
 Honey|1|g|staple|used:1792942535050
 Apple Slices|250|g|used:1792942535049|loc:freezer
 Granulated Sugar|1|kg
-Eggs|2|pcs|used:1796046693101
+Eggs|1|pcs|used:1796497103618
 Nut And Raisin Granola|400|g|used:1792942535052
 Salt|1|g|staple|used:1796046693099
 Olive Oil|1|g|staple
