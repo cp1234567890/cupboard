@@ -64,12 +64,12 @@ Cinnamon|1|g|staple
 Espresso|1|g|staple
 Maple Syrup|1|g|staple
 Onion|0|pcs|used:1796122865987|loc:fridge
-Salmon Fillet|1|pcs|used:1796456618238|loc:fridge
+Salmon Fillet|0|pcs|used:1796579796892|loc:fridge
 Fudge|100|g
 Broccoli|2|pcs|used:1795852111881|loc:fridge|each:80g
 Double Cream|90|ml|used:1795801260538|loc:fridge
 Chickpeas|0|pcs|used:1796122865986
-Cherry Tomatoes|75|g|loc:fridge
-Courgettes|2|pcs|loc:fridge
+Cherry Tomatoes|0|g|used:1796579796904|loc:fridge
+Courgettes|1.5|pcs|used:1796579796901|loc:fridge
 Red Onion|0.5|pcs|used:1796122865996|loc:fridge
-Bell Pepper|1|pcs|loc:fridge
+Bell Pepper|0|pcs|used:1796579796903|loc:fridge
