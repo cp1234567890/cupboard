@@ -393,7 +393,29 @@
         },
         {
           "mode": "cook",
-          "dinner": "Quinoa & Roasted Veg Bowl with Salmon"
+          "dinner": "Quinoa & Roasted Veg Bowl with Salmon",
+          "used": [
+            {
+              "name": "Salmon Fillet",
+              "quantity": 1,
+              "unit": "pcs"
+            },
+            {
+              "name": "Courgettes",
+              "quantity": 0.5,
+              "unit": "pcs"
+            },
+            {
+              "name": "Bell Pepper",
+              "quantity": 1,
+              "unit": "pcs"
+            },
+            {
+              "name": "Cherry Tomatoes",
+              "quantity": 75,
+              "unit": "g"
+            }
+          ]
         },
         {
           "mode": "cook",
