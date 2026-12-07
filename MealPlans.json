@@ -444,8 +444,8 @@
           "dinner": "Soy-Glazed Chicken with Courgette & Quinoa"
         },
         {
-          "mode": "cook",
-          "dinner": "Korean Spicy Pork Stir-Fry with Basmati Rice & Steamed Pak Choi"
+          "mode": "free",
+          "locked": false
         },
         {
           "mode": "out"
