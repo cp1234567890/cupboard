@@ -437,22 +437,21 @@
       "days": [
         {
           "mode": "cook",
-          "dinner": "Gochujang & Sesame Chicken with Quinoa, Wilted Spinach & Steamed Pak Choi"
+          "dinner": "Cumin Spiced Chicken with Crispy Roasted Potatoes & Basmati Rice"
         },
         {
           "mode": "cook",
-          "dinner": "Soy-Glazed Chicken with Courgette & Quinoa"
+          "dinner": "Gochujang Chicken with Brown Rice & Steamed Pak Choi"
         },
         {
-          "mode": "free",
-          "locked": false
+          "mode": "out"
         },
         {
           "mode": "out"
         },
         {
           "mode": "cook",
-          "dinner": "Crispy Smashed Potatoes with Spiced Chickpeas & Spinach"
+          "dinner": "Korean Spicy Pork Stir-Fry with Basmati Rice & Steamed Pak Choi"
         },
         {
           "mode": "out"
@@ -461,9 +460,7 @@
           "mode": "out"
         }
       ],
-      "officeDays": [
-        2
-      ]
+      "officeDays": []
     }
   ],
   "deductFrom": "2026-11-17"
