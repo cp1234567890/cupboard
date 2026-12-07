@@ -430,6 +430,40 @@
         }
       ],
       "officeDays": []
+    },
+    {
+      "start": "2026-12-07",
+      "onList": true,
+      "days": [
+        {
+          "mode": "cook",
+          "dinner": "Gochujang & Sesame Chicken with Quinoa, Wilted Spinach & Steamed Pak Choi"
+        },
+        {
+          "mode": "cook",
+          "dinner": "Soy-Glazed Chicken with Courgette & Quinoa"
+        },
+        {
+          "mode": "cook",
+          "dinner": "Korean Spicy Pork Stir-Fry with Basmati Rice & Steamed Pak Choi"
+        },
+        {
+          "mode": "out"
+        },
+        {
+          "mode": "cook",
+          "dinner": "Garam Masala Lentil & Spinach Daal with Crispy Roasted Potatoes"
+        },
+        {
+          "mode": "out"
+        },
+        {
+          "mode": "out"
+        }
+      ],
+      "officeDays": [
+        2
+      ]
     }
   ],
   "deductFrom": "2026-11-17"
