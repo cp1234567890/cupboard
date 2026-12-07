@@ -66,7 +66,7 @@ Maple Syrup|1|g|staple
 Onion|0|pcs|used:1796122865987|loc:fridge
 Salmon Fillet|0|pcs|used:1796579796892|loc:fridge
 Fudge|100|g
-Broccoli|2|pcs|used:1795852111881|loc:fridge|each:80g
+Broccoli|1|pcs|used:1796649890754|loc:fridge|each:80g
 Double Cream|90|ml|used:1795801260538|loc:fridge
 Chickpeas|0|pcs|used:1796122865986
 Cherry Tomatoes|0|g|used:1796579796904|loc:fridge
