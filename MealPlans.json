@@ -419,7 +419,14 @@
         },
         {
           "mode": "cook",
-          "dinner": "Gochujang Crispy Tofu with Brown Rice & Tenderstem Broccoli"
+          "dinner": "Gochujang Crispy Tofu with Brown Rice & Tenderstem Broccoli",
+          "used": [
+            {
+              "name": "Broccoli",
+              "quantity": 1,
+              "unit": "pcs"
+            }
+          ]
         }
       ],
       "officeDays": []
