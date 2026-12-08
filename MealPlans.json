@@ -437,7 +437,8 @@
       "days": [
         {
           "mode": "cook",
-          "dinner": "Gochujang Chicken with Basmati Rice & Steamed Pak Choi"
+          "dinner": "Gochujang Chicken with Basmati Rice & Steamed Pak Choi",
+          "used": []
         },
         {
           "mode": "cook",
