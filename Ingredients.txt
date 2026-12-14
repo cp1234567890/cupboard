@@ -64,7 +64,7 @@ Cinnamon|1|g|staple
 Espresso|1|g|staple
 Maple Syrup|1|g|staple
 Onion|0|pcs|used:1796122865987|loc:fridge
-Salmon Fillet|0|pcs|used:1796579796892|loc:fridge
+Salmon Fillet|2|pcs|used:1796579796892|loc:fridge
 Fudge|100|g
 Broccoli|1|pcs|used:1796649890754|loc:fridge|each:80g
 Double Cream|90|ml|used:1795801260538|loc:fridge
