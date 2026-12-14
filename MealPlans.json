@@ -442,7 +442,8 @@
         },
         {
           "mode": "cook",
-          "dinner": "Gochujang Chicken with Brown Rice & Steamed Pak Choi"
+          "dinner": "Gochujang Chicken with Brown Rice & Steamed Pak Choi",
+          "used": []
         },
         {
           "mode": "out"
@@ -452,7 +453,8 @@
         },
         {
           "mode": "cook",
-          "dinner": "Crispy Smashed Potatoes with Spiced Chickpeas & Spinach"
+          "dinner": "Crispy Smashed Potatoes with Spiced Chickpeas & Spinach",
+          "used": []
         },
         {
           "mode": "out"
