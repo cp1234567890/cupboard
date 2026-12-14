@@ -464,6 +464,42 @@
         }
       ],
       "officeDays": []
+    },
+    {
+      "start": "2026-12-14",
+      "onList": true,
+      "days": [
+        {
+          "mode": "cook",
+          "dinner": "Spiced Coconut Lentil Dal with Basmati Rice"
+        },
+        {
+          "mode": "leftover",
+          "dinner": "Spiced Coconut Lentil Dal with Basmati Rice"
+        },
+        {
+          "mode": "cook",
+          "dinner": "Cumin Spiced Chicken with Crispy Roasted Potatoes & Basmati Rice"
+        },
+        {
+          "mode": "cook",
+          "dinner": "Soy-Glazed Chicken with Courgette & Quinoa"
+        },
+        {
+          "mode": "out"
+        },
+        {
+          "mode": "cook",
+          "dinner": "Chilli & Ginger Salmon with Basmati Rice & Steamed Pak Choi"
+        },
+        {
+          "mode": "cook",
+          "dinner": "Gochujang-Glazed Salmon with Sesame Rice & Steamed Pak Choi"
+        }
+      ],
+      "officeDays": [
+        1
+      ]
     }
   ],
   "deductFrom": "2026-11-17"
