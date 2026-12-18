@@ -1,27 +1,7 @@
 {
   "days": {
     "2026-12-18": {
-      "entries": [
-        {
-          "id": "mxtkaju716cx",
-          "kind": "dinner",
-          "ref": "Cumin & Paprika Chicken with Roasted Courgette & Basmati Rice",
-          "name": "Cumin & Paprika Chicken with Roasted Courgette & Basmati Rice",
-          "unit": "portion",
-          "meal": "dinner",
-          "qty": 1,
-          "u": {
-            "kcal": 1104.9375,
-            "protein": 54.044999999999995,
-            "carbs": 78.31875,
-            "sugar": 3.90625,
-            "fat": 61.459999999999994,
-            "sat": 14.209,
-            "fibre": 5.0112499999999995,
-            "salt": 6.248125
-          }
-        }
-      ]
+      "entries": []
     }
   }
 }
