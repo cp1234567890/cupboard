@@ -630,8 +630,8 @@ function nuEntryRow(e){
     const miss = din ? nuDinnerPortion(din).missing.length : 0;
     if(miss) gap = `${miss} ingredient${miss === 1 ? "" : "s"} not counted`;
   }
-  const sub = [amount, e.combo ? e.combo : null, e.pending ? "planned" : null, gap].filter(Boolean).join(" · ");
-  return `<div class="nu-entry ${e.pending ? "pending" : ""}" data-act="${e.pending ? "" : "entry"}" data-id="${e.id}">
+  const sub = [amount, e.combo ? e.combo : null, e.edits || null, e.pending ? "planned · tap to change what's in it" : null, gap].filter(Boolean).join(" · ");
+  return `<div class="nu-entry ${e.pending ? "pending" : ""}" data-act="${e.pending ? "planned" : "entry"}" data-id="${e.id}">
     <div class="nm">${nuEsc(e.name)}<small>${nuEsc(sub)}</small></div>
     <div class="kc">${nuFmt(n.kcal, "kcal")}<small>${nuFmt(n.protein, "protein")} protein</small></div>
     ${e.pending ? `<div class="nu-pending-btns"><button type="button" data-act="hadit">Had it</button><button type="button" data-act="skipdinner">Didn't have it</button></div>` : ""}
@@ -730,6 +730,10 @@ function nuShowAdd(meal, query = ""){
 /* --- How much? --- */
 
 function nuShowAmount(c, meal){
+  if(c.type === "dinner"){
+    const din = typeof dnByName === "function" ? dnByName().get(c.ref) : null;
+    if(din) return nuShowDinner({din, meal});
+  }
   let title = c.name, units = [], extra = "", defaultQty = 1;
   if(c.type === "food"){
     const f = nuFood(c.ref);
@@ -833,19 +837,24 @@ function nuShowComboAdd(id, meal){
   if(!combo) return;
   nuOpen(`<h2>${nuEsc(combo.name)}</h2>
     <div class="field"><label>Meal</label>${nuMealSelect(meal)}</div>
-    <p class="hint">Untick anything you didn't have this time. You can add a swap afterwards.</p>
+    <p class="hint">Untick anything you didn't have, or change an amount. Add a swap afterwards with +.</p>
     <div class="nu-combo-items">${combo.items.map((it, i) => {
       const f = nuFood(it.food);
       if(!f) return "";
       const n = nuScale(nuFoodUnitN(f, it.unit), it.qty);
-      return `<label class="nu-check"><input type="checkbox" checked data-i="${i}"><span>${nuEsc(nuFoodTitle(f))}<small>${nuEsc(it.unit === "g" ? `${it.qty} g` : `${it.qty} ${(f.serve && f.serve.label) || "serving"}`)} · ${nuFmt(n.kcal, "kcal")}</small></span></label>`;
+      return `<div class="nu-check"><label class="nu-check-l"><input type="checkbox" checked data-i="${i}"><span>${nuEsc(nuFoodTitle(f))}<small>${nuFmt(n.kcal, "kcal")}</small></span></label>
+        <input type="number" class="nu-combo-q" data-i="${i}" min="0" step="any" inputmode="decimal" value="${it.qty}"><span class="u">${nuEsc(it.unit === "g" ? "g" : (f.serve && f.serve.label) || "serving")}</span></div>`;
     }).join("")}</div>
     <div class="nu-prev-host"></div>
     <div class="modal-actions"><button type="button" class="btn-secondary" data-act="back">Back</button>
       <button type="button" class="btn-primary" data-act="ok">Add</button></div>`, box => {
-    const chosen = () => [...box.querySelectorAll(".nu-combo-items input:checked")].map(i => combo.items[Number(i.dataset.i)]).filter(it => nuFood(it.food));
+    const chosen = () => [...box.querySelectorAll('.nu-combo-items input[type="checkbox"]:checked')].map(i => {
+      const it = combo.items[Number(i.dataset.i)];
+      const q = nuNum(box.querySelector(`.nu-combo-q[data-i="${i.dataset.i}"]`).value);
+      return Object.assign({}, it, {qty: q === null ? it.qty : q});
+    }).filter(it => nuFood(it.food) && it.qty > 0);
     const draw = () => { const t = nuZero(); chosen().forEach(it => nuAddTo(t, nuFoodUnitN(nuFood(it.food), it.unit), it.qty)); box.querySelector(".nu-prev-host").innerHTML = nuPreview(t); };
-    box.querySelectorAll(".nu-combo-items input").forEach(i => i.onchange = draw);
+    box.querySelectorAll(".nu-combo-items input").forEach(i => { i.onchange = draw; i.oninput = draw; });
     box.querySelector('[data-act="back"]').onclick = () => nuShowAdd(box.querySelector(".nu-meal-sel").value);
     box.querySelector('[data-act="ok"]').onclick = () => {
       const items = chosen();
@@ -864,12 +873,158 @@ function nuShowComboAdd(id, meal){
   });
 }
 
+/* --- A dinner: change what's in your portion --- */
+
+// The recipe's ingredients for ONE portion.
+function nuPortionIngs(din){
+  const serves = Number(din.serves) || 1;
+  return din.ingredients.filter(i => Number(i.quantity) > 0).map(i => ({
+    name: i.name, unit: i.unit || "pcs",
+    quantity: Math.round((i.perPortion ? Number(i.quantity) : Number(i.quantity) / serves) * 100) / 100}));
+}
+
+function nuIngsTotal(ings){ return nuRecipeTotals(ings.map(i => ({name: i.name, quantity: i.quantity, unit: i.unit})), 1); }
+
+function nuUnitText(unit, q){
+  if(unit === "pcs") return "pcs";
+  if(["g", "ml", "kg", "l", "tsp", "tbsp", "cups"].includes(unit)) return unit;
+  return q === 1 ? unit : (unit === "pinch" ? "pinches" : unit + "s");
+}
+
+// "no courgette · + spinach · rice 100 g"
+function nuEditsText(base, ings){
+  const key = n => nuCanon(n);
+  const out = [];
+  base.forEach(b => { if(!ings.some(i => key(i.name) === key(b.name))) out.push(`no ${b.name.toLowerCase()}`); });
+  ings.forEach(i => {
+    const b = base.find(x => key(x.name) === key(i.name));
+    if(!b) out.push(`+ ${i.name.toLowerCase()}`);
+    else if(Math.abs(b.quantity - i.quantity) > 1e-6 || b.unit !== i.unit) out.push(`${i.name.toLowerCase()} ${nuRound(i.quantity, "protein")} ${nuUnitText(i.unit, i.quantity)}`);
+  });
+  return out.join(" · ");
+}
+
+// opts: {din, meal, entry?, planned?}
+function nuShowDinner(opts){
+  const din = opts.din;
+  const base = din ? nuPortionIngs(din) : [];
+  let ings = JSON.parse(JSON.stringify(opts.entry && opts.entry.ings ? opts.entry.ings : base));
+  const name = din ? din.name : opts.entry.name;
+  const editing = !!opts.entry;
+  nuOpen(`<h2>${nuEsc(name)}</h2>
+    <div class="field"><label>Meal</label>${nuMealSelect(opts.meal || "dinner")}</div>
+    <div class="nu-amount"><input type="number" class="nu-qty" min="0" step="any" inputmode="decimal" value="${editing ? opts.entry.qty : 1}"><span class="nu-unit-text">portion(s)</span></div>
+    <div class="nu-sub-title">In one portion <button type="button" class="nu-link nu-reset hidden">Reset to the recipe</button></div>
+    <div class="nu-ings"></div>
+    <button type="button" class="nu-link nu-ing-add-btn">+ Add an ingredient</button>
+    <div class="nu-ing-add hidden"><input type="search" class="nu-ing-search" placeholder="e.g. spinach" autocomplete="off"><div class="nu-results"></div></div>
+    <div class="nu-prev-host"></div>
+    <div class="modal-actions">${editing ? `<button type="button" class="btn-secondary nu-danger" data-act="del">Remove</button>` : `<button type="button" class="btn-secondary" data-act="back">Back</button>`}
+      <button type="button" class="btn-primary" data-act="ok">${editing ? "Save" : opts.planned ? "Had it" : "Add"}</button></div>`, box => {
+    const qtyEl = box.querySelector(".nu-qty");
+    const draw = () => {
+      const list = box.querySelector(".nu-ings");
+      list.innerHTML = ings.map((i, k) => {
+        const f = nuIngredient(i.name);
+        const g = f ? nuGrams(i.name, i.quantity, i.unit, f.d) : null;
+        const kcal = f && g !== null ? Math.round((Number(f.d.kcal) || 0) * g / 100) : null;
+        return `<div class="nu-ing-row"><span class="n">${nuEsc(i.name.replace(/^./, c => c.toUpperCase()))}<small>${kcal === null ? "not counted" : `${kcal} kcal`}</small></span>
+          <input type="number" class="nu-ing-q" data-k="${k}" min="0" step="any" inputmode="decimal" value="${i.quantity}">
+          <span class="u">${nuEsc(nuUnitText(i.unit, i.quantity))}</span>
+          <button type="button" class="nu-ing-x" data-k="${k}" aria-label="Remove ${nuEsc(i.name)}">✕</button></div>`;
+      }).join("") || `<p class="nu-empty">Nothing left. Add an ingredient or reset to the recipe.</p>`;
+      list.querySelectorAll(".nu-ing-q").forEach(inp => inp.oninput = () => {
+        const i = ings[Number(inp.dataset.k)];
+        i.quantity = nuNum(inp.value) || 0;
+        const f = nuIngredient(i.name), g = f ? nuGrams(i.name, i.quantity, i.unit, f.d) : null;
+        if(g !== null) inp.closest(".nu-ing-row").querySelector("small").textContent = `${Math.round((Number(f.d.kcal) || 0) * g / 100)} kcal`;
+        preview();
+      });
+      list.querySelectorAll(".nu-ing-x").forEach(b => b.onclick = () => { ings.splice(Number(b.dataset.k), 1); draw(); });
+      box.querySelector(".nu-reset").classList.toggle("hidden", !din || !nuEditsText(base, ings));
+      preview();
+    };
+    const preview = () => {
+      const r = nuIngsTotal(ings);
+      box.querySelector(".nu-prev-host").innerHTML = nuPreview(nuScale(r.n, nuNum(qtyEl.value) || 0)) +
+        (r.missing.length ? `<p class="nu-recipe-miss">${nuEsc(nuMissingText(r.missing))}</p>` : "");
+      box.querySelector(".nu-reset").classList.toggle("hidden", !din || !nuEditsText(base, ings));
+    };
+    qtyEl.oninput = preview;
+    box.querySelector(".nu-reset").onclick = () => { ings = JSON.parse(JSON.stringify(base)); draw(); };
+
+    // Adding an ingredient: anything with nutrition data.
+    const addBox = box.querySelector(".nu-ing-add"), search = box.querySelector(".nu-ing-search");
+    box.querySelector(".nu-ing-add-btn").onclick = () => { addBox.classList.toggle("hidden"); search.focus(); drawSearch(); };
+    const drawSearch = () => {
+      const q = nuNorm(search.value);
+      const keys = Object.keys(nuData.ingredients).filter(k => !q || q.split(" ").every(w => k.includes(w))).sort().slice(0, q ? 20 : 8);
+      const res = addBox.querySelector(".nu-results");
+      res.innerHTML = keys.map(k => {
+        const d = nuData.ingredients[k];
+        const def = Number(d.portion) > 0 ? `1 portion (${d.portion} g)` : nuGrams(k, 1, "pcs", d) ? `1 each (${Math.round(nuGrams(k, 1, "pcs", d))} g)` : "100 g";
+        return `<button type="button" class="nu-result" data-k="${nuEsc(k)}"><span>${nuEsc(k.replace(/^./, c => c.toUpperCase()))}</span><small>Adds ${nuEsc(def)}</small></button>`;
+      }).join("") || `<p class="nu-empty">No ingredient with that name. Add it under Ingredient nutrition first.</p>`;
+      res.querySelectorAll(".nu-result").forEach(b => b.onclick = () => {
+        const k = b.dataset.k, d = nuData.ingredients[k];
+        const label = k.replace(/^./, c => c.toUpperCase());
+        const existing = ings.find(i => nuCanon(i.name) === nuCanon(k));
+        if(!existing){
+          if(Number(d.portion) > 0) ings.push({name: label, quantity: Number(d.portion), unit: "g"});
+          else if(nuGrams(k, 1, "pcs", d)) ings.push({name: label, quantity: 1, unit: "pcs"});
+          else ings.push({name: label, quantity: 100, unit: "g"});
+        }
+        search.value = "";
+        addBox.classList.add("hidden");
+        draw();
+        const row = box.querySelectorAll(".nu-ing-row");
+        const idx = ings.findIndex(i => nuCanon(i.name) === nuCanon(k));
+        if(row[idx]){ row[idx].scrollIntoView({block: "nearest"}); row[idx].querySelector(".nu-ing-q").select(); }
+      });
+    };
+    search.oninput = drawSearch;
+
+    if(!editing) box.querySelector('[data-act="back"]').onclick = () => opts.planned ? nuClose() : nuShowAdd(box.querySelector(".nu-meal-sel").value);
+    else box.querySelector('[data-act="del"]').onclick = () => {
+      const day = nuDay(nuDate, false);
+      nuUndoPoint(`remove ${name}`);
+      day.entries = day.entries.filter(x => x !== opts.entry);
+      nuSaveDay(nuDate, `Remove ${name}`);
+      nuClose(); renderFood();
+    };
+    box.querySelector('[data-act="ok"]').onclick = () => {
+      const qty = nuNum(qtyEl.value);
+      if(!(qty > 0)) return;
+      const clean = ings.filter(i => i.quantity > 0);
+      const edits = din ? nuEditsText(base, clean) : (opts.entry.edits || "");
+      const fields = {meal: box.querySelector(".nu-meal-sel").value, qty, u: nuIngsTotal(clean).n};
+      if(edits){ fields.ings = clean; fields.edits = edits; }
+      nuUndoPoint(editing ? `change ${name}` : `add ${name}`);
+      if(editing){
+        Object.assign(opts.entry, fields);
+        if(!edits){ delete opts.entry.ings; delete opts.entry.edits; }
+        nuSaveDay(nuDate, `Change ${name}`);
+      }else{
+        nuAddEntry(nuDate, Object.assign({kind: "dinner", ref: din.name, name: din.name, unit: "portion"}, fields, opts.planned ? {planned: true} : {}),
+          `Ate ${din.name}`);
+        if(opts.planned) nuDay(nuDate, true).auto = "logged";
+      }
+      nuClose(); renderFood();
+    };
+    draw();
+  });
+}
+
 /* --- Edit a logged entry --- */
 
 function nuShowEntry(id){
   const day = nuDay(nuDate, false);
   const e = day && day.entries.find(x => x.id === id);
   if(!e) return;
+  if(e.kind === "dinner"){
+    const din = typeof dnByName === "function" ? dnByName().get(e.ref) : null;
+    if(din || e.ings) return nuShowDinner({din, entry: e, meal: e.meal});
+  }
   nuOpen(`<h2>${nuEsc(e.name)}</h2>
     <div class="field"><label>Meal</label>${nuMealSelect(e.meal)}</div>
     <div class="nu-amount"><input type="number" class="nu-qty" min="0" step="any" inputmode="decimal" value="${e.qty}"><span class="nu-unit-text">${nuEsc(e.unit)}</span></div>
@@ -1377,6 +1532,18 @@ function nuInit(){
   .nu-photo-btn{display:block; text-align:center; padding:11px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:0.92rem; cursor:pointer; margin:8px 0;}
   .nu-code-row{display:flex; gap:6px; margin-bottom:10px;}
   .nu-code-row button{flex:0 0 auto;}
+  .nu-ing-row{display:flex; align-items:center; gap:8px; padding:7px 0; border-top:1px solid var(--line); font-size:0.9rem;}
+  .nu-ing-row .n{flex:1; min-width:0; overflow-wrap:anywhere;}
+  .nu-ing-row small{display:block; color:var(--ink-soft); font-size:0.75rem;}
+  #nuModal .nu-ing-row input.nu-ing-q, #nuModal .nu-check input.nu-combo-q{width:74px; flex:0 0 74px; padding:7px 8px; text-align:right;}
+  .nu-ing-row .u, .nu-check .u{width:46px; color:var(--ink-soft); font-size:0.82rem;}
+  .nu-ing-x{border:none; background:none; color:var(--ink-soft); font-size:1rem; padding:4px; cursor:pointer;}
+  .nu-check-l{display:flex; gap:10px; align-items:flex-start; flex:1; min-width:0; cursor:pointer;}
+  .nu-check{align-items:center;}
+  .nu-sub-title .nu-reset{float:right; padding:0; font-size:0.8rem;}
+  .nu-ing-add{margin:4px 0 8px;}
+  .nu-entry:not(.pending) .nm small{overflow-wrap:anywhere;}
+  .nu-entry.pending{cursor:pointer;}
   .nu-recipe-line{font-size:0.88rem; margin:6px 0 0;}
   .nu-recipe-miss{font-size:0.78rem; color:var(--ink-soft); margin:4px 0 0;}
   .nu-slices-btn{border:none; background:none; color:var(--herb); text-decoration:underline; font:inherit; padding:0; cursor:pointer;}
@@ -1424,6 +1591,10 @@ function nuInit(){
     else if(act === "goto"){ nuDate = el.dataset.date; renderFood(); }
     else if(act === "savecombo") nuSaveMealAsCombo(el.dataset.meal);
     else if(act === "entry") nuShowEntry(el.dataset.id);
+    else if(act === "planned"){
+      const plan = nuPlannedDinner(nuDate);
+      if(plan) nuShowDinner({din: plan.din, meal: "dinner", planned: true});
+    }
     else if(act === "hadit" || act === "skipdinner"){
       ev.stopPropagation();
       const plan = nuPlannedDinner(nuDate);
