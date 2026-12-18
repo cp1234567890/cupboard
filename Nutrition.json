@@ -2,13 +2,13 @@
   "version": 1,
   "startedOn": "2026-12-18",
   "targets": {
-    "kcal": 3000,
+    "kcal": 2200,
     "protein": 140,
     "carbs": 420,
-    "fat": 85,
-    "fibre": 30,
     "sugar": 90,
+    "fat": 85,
     "sat": 30,
+    "fibre": 30,
     "salt": 6
   },
   "ingredients": {
