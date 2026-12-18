@@ -470,19 +470,20 @@
       "onList": true,
       "days": [
         {
-          "mode": "free",
-          "locked": false
+          "mode": "free"
         },
         {
           "mode": "free"
         },
         {
           "mode": "cook",
-          "dinner": "Cumin Spiced Chicken with Crispy Roasted Potatoes & Basmati Rice"
+          "dinner": "Cumin Spiced Chicken with Crispy Roasted Potatoes & Basmati Rice",
+          "used": []
         },
         {
           "mode": "cook",
-          "dinner": "Soy-Glazed Chicken with Courgette & Quinoa"
+          "dinner": "Soy-Glazed Chicken with Courgette & Quinoa",
+          "used": []
         },
         {
           "mode": "out"
