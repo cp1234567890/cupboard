@@ -1,7 +1,27 @@
 {
   "days": {
     "2026-12-18": {
-      "entries": []
+      "entries": [
+        {
+          "id": "mxtjwxhehghy",
+          "kind": "dinner",
+          "ref": "Red Lentil Dal with Basmati Rice",
+          "name": "Red Lentil Dal with Basmati Rice",
+          "unit": "portion",
+          "qty": 1,
+          "u": {
+            "kcal": 753.14375,
+            "protein": 30.257499999999993,
+            "carbs": 130.259375,
+            "sugar": 13.920625000000001,
+            "fat": 9.692499999999999,
+            "sat": 1.45425,
+            "fibre": 11.992500000000001,
+            "salt": 2.5021875
+          },
+          "meal": "snacks"
+        }
+      ]
     }
   }
 }
