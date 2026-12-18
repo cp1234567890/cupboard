@@ -789,7 +789,9 @@ function convertQty(q, from, to, name){
 function portionOf(name){
   if(!name || typeof items === "undefined") return null;
   const it = items.find(i => i.each && sameIngredient(i.name, name));
-  return it ? it.each : null;
+  if(it) return it.each;
+  // Otherwise the recommended portion from Nutrition.json (rice 75 g, veg 80 g…).
+  return typeof nuPortionOf === "function" ? nuPortionOf(name) : null;
 }
 function roundQty(n){ return Math.round(n * 100) / 100; }
 function fmt(n){ return String(roundQty(n)); }

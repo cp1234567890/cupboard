@@ -201,11 +201,21 @@ function nuIngredient(name){
   return null;
 }
 
+// The recommended portion for an ingredient ({qty, unit: "g"}), or null.
+// Only set for things you weigh (rice, pasta, veg, mince…), never for
+// things counted by the piece or the tin.
+function nuPortionOf(name){
+  if(!nuLoaded) return null;
+  const f = nuIngredient(name);
+  return f && Number(f.d.portion) > 0 ? {qty: Number(f.d.portion), unit: "g"} : null;
+}
+
 // Grams of an amount of an ingredient, or null if we can't tell.
 function nuGrams(name, qty, unit, d){
   unit = unit || "pcs";
   if(unit === "g") return qty;
   if(unit === "kg") return qty * 1000;
+  if(unit === "portion" && d && Number(d.portion) > 0) return qty * Number(d.portion);
   if(unit in NU_SPOON) return qty * NU_SPOON[unit] * ((d && Number(d.ml)) || 1);
   if(unit === "pcs" && typeof portionOf === "function"){
     const p = portionOf(name);                 // the cupboard's "1 portion = 80 g"
@@ -734,11 +744,12 @@ function nuShowAmount(c, meal){
     extra = `<div class="field"><label>This bake makes … slices</label><input type="number" class="nu-slices" min="1" step="1" inputmode="numeric" value="${nuBakeSlices(c.ref)}"></div>`;
   }else if(c.type === "ingredient"){
     const d = nuData.ingredients[c.ref];
-    const pcsG = nuGrams(c.ref, 1, "pcs", d);
-    units.push({v: "g", label: "g"});
+    const portionG = Number(d.portion) > 0 ? Number(d.portion) : null;
+    const pcsG = portionG ? null : nuGrams(c.ref, 1, "pcs", d);
+    if(portionG) units.push({v: "portion", label: "portion", sub: `${portionG} g`});
     if(pcsG) units.push({v: "pcs", label: "each", sub: `${Math.round(pcsG)} g`});
-    defaultQty = pcsG ? 1 : 100;
-    if(pcsG) units.reverse();
+    units.push({v: "g", label: "g"});
+    defaultQty = portionG || pcsG ? 1 : 100;
   }else if(c.type === "combo"){
     return nuShowComboAdd(c.ref, meal);
   }
@@ -769,7 +780,7 @@ function nuShowAmount(c, meal){
     if(sl) sl.oninput = draw;
     box.querySelectorAll(".nu-quick-qty button").forEach(b => b.onclick = () => {
       const f = c.type === "food" ? nuFood(c.ref) : null;
-      const gBase = f && f.serve && f.serve.g ? f.serve.g : 100;
+      const gBase = f && f.serve && f.serve.g ? f.serve.g : c.type === "ingredient" && Number(nuData.ingredients[c.ref].portion) > 0 ? Number(nuData.ingredients[c.ref].portion) : 100;
       qtyEl.value = unitEl.value === "g" ? Math.round(Number(b.dataset.q) * gBase) : b.dataset.q;
       draw();
     });
@@ -811,8 +822,8 @@ function nuBuildEntry(c, unit, qty, box){
   if(c.type === "ingredient"){
     const d = nuData.ingredients[c.ref];
     const per = {}; NU_KEYS.forEach(k => per[k] = Number(d[k]) || 0);
-    const g = unit === "pcs" ? nuGrams(c.ref, 1, "pcs", d) : 1;
-    return {kind: "ingredient", ref: c.ref, name: c.name, unit: unit === "pcs" ? "each" : "g", qty, u: nuScale(per, g / 100)};
+    const g = unit === "pcs" ? nuGrams(c.ref, 1, "pcs", d) : unit === "portion" ? Number(d.portion) : 1;
+    return {kind: "ingredient", ref: c.ref, name: c.name, unit: unit === "pcs" ? "each" : unit, qty, u: nuScale(per, g / 100)};
   }
   return null;
 }
@@ -1240,6 +1251,7 @@ function nuShowIngredient(e){
     <div class="nu-grid2">
       ${pieceUnits.map(u => u === "pcs" && pcsFromCupboard ? `<div class="field"><label>One (each)</label><p class="nu-tight">${nuEsc(`${pcsFromCupboard.qty} ${pcsFromCupboard.unit}`)} — set in Cupboard as the portion size</p></div>` :
         `<div class="field"><label>${nuEsc(unitName(u))} weighs (g)</label><input type="number" class="nu-i-w" data-u="${u}" inputmode="decimal" step="any" value="${d[u] || (u === "pcs" ? "" : "")}" placeholder="${NU_PIECE_DEFAULT[u] || ""}"></div>`).join("")}
+      ${d.portion || (!pieceUnits.some(u => u !== "pcs") && !e.units.has("pcs")) ? `<div class="field"><label>1 portion (g)</label><input type="number" class="nu-i-portion" inputmode="decimal" step="any" value="${d.portion || ""}" placeholder="e.g. 80"></div>` : ""}
       ${usesSpoon ? `<div class="field"><label>1 tbsp weighs (g)</label><input type="number" class="nu-i-tbsp" inputmode="decimal" step="any" value="${Math.round((Number(d.ml) || 1) * 15 * 10) / 10}"></div>` : ""}
     </div>
     <div class="modal-actions"><button type="button" class="btn-secondary" data-act="back">Back</button>
@@ -1264,6 +1276,8 @@ function nuShowIngredient(e){
       box.querySelectorAll(".nu-i-v").forEach(i => { const x = nuNum(i.value); rec[i.dataset.k] = x === null ? 0 : x; if(x !== null) any = true; });
       if(!any){ alert("Fill in at least the calories."); return; }
       box.querySelectorAll(".nu-i-w").forEach(i => { const x = nuNum(i.value); if(x > 0) rec[i.dataset.u] = x; else delete rec[i.dataset.u]; });
+      const po = box.querySelector(".nu-i-portion");
+      if(po){ const x = nuNum(po.value); if(x > 0) rec.portion = x; else delete rec.portion; }
       const tb = box.querySelector(".nu-i-tbsp");
       if(tb){ const x = nuNum(tb.value); if(x > 0) rec.ml = Math.round(x / 15 * 1000) / 1000; }
       rec.src = "you";

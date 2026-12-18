@@ -489,6 +489,8 @@
   }
 
   function suggestPortion(g){
+    const rec = typeof nuPortionOf === "function" ? nuPortionOf(g.key) : null;
+    if(rec) return rec.qty;
     const amounts = [];
     (typeof dnData !== "undefined" ? dnData.dinners : []).forEach(d => d.ingredients.forEach(i => {
       if(canonicalName(i.name) === g.key && (i.unit === "g" || i.unit === "ml") && i.quantity) amounts.push(i.quantity);
