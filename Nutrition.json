@@ -164,7 +164,7 @@
       "sat": 4.5,
       "fibre": 0,
       "salt": 0.2,
-      "pcs": 115,
+      "pcs": 120,
       "src": "you"
     },
     "chickpeas": {
@@ -265,7 +265,7 @@
       "salt": 0.05,
       "tin": 400,
       "pcs": 400,
-      "ml": 1.0,
+      "ml": 1,
       "src": "est"
     },
     "coconut oil": {
@@ -363,7 +363,7 @@
       "sat": 30,
       "fibre": 0,
       "salt": 0.05,
-      "ml": 1.0,
+      "ml": 1,
       "src": "est"
     },
     "eggs": {
@@ -1060,7 +1060,7 @@
       "sat": 0,
       "fibre": 0,
       "salt": 0,
-      "ml": 1.0,
+      "ml": 1,
       "src": "est"
     },
     "salmon fillet": {
@@ -1097,7 +1097,7 @@
       "sat": 0,
       "fibre": 0,
       "salt": 100,
-      "ml": 1.0,
+      "ml": 1,
       "pinch": 0.4,
       "src": "est"
     },
@@ -1266,7 +1266,7 @@
       "sat": 0.1,
       "fibre": 0,
       "salt": 0.8,
-      "ml": 1.0,
+      "ml": 1,
       "src": "est"
     },
     "walnuts": {
