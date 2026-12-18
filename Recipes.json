@@ -414,7 +414,6 @@
     ]
   },
   {
-    "reserved": true,
     "name": "Flapjacks",
     "bakeTime": "25 mins",
     "ingredients": [
@@ -504,7 +503,7 @@
       },
       {
         "name": "Butter",
-        "quantity": 115,
+        "quantity": 240,
         "unit": "g"
       },
       {
@@ -550,11 +549,6 @@
       {
         "name": "Nut And Raisin Granola",
         "quantity": 100,
-        "unit": "g"
-      },
-      {
-        "name": "Salted Butter",
-        "quantity": 125,
         "unit": "g"
       },
       {
