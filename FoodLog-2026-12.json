@@ -1,7 +1,85 @@
 {
   "days": {
     "2026-12-18": {
-      "entries": []
+      "entries": [
+        {
+          "id": "mxtkaju716cx",
+          "kind": "dinner",
+          "ref": "Cumin & Paprika Chicken with Roasted Courgette & Basmati Rice",
+          "name": "Cumin & Paprika Chicken with Roasted Courgette & Basmati Rice",
+          "unit": "portion",
+          "meal": "dinner",
+          "qty": 1,
+          "u": {
+            "kcal": 1008.0125,
+            "protein": 53.23499999999999,
+            "carbs": 70.51875,
+            "sugar": 3.89625,
+            "fat": 54.54499999999999,
+            "sat": 13.2335,
+            "fibre": 4.91125,
+            "salt": 6.248125
+          },
+          "ings": [
+            {
+              "name": "chicken thigh",
+              "unit": "pcs",
+              "quantity": 2
+            },
+            {
+              "name": "courgette",
+              "unit": "pcs",
+              "quantity": 1
+            },
+            {
+              "name": "basmati rice",
+              "unit": "g",
+              "quantity": 80
+            },
+            {
+              "name": "olive oil",
+              "unit": "tbsp",
+              "quantity": 1
+            },
+            {
+              "name": "cumin",
+              "unit": "tsp",
+              "quantity": 1
+            },
+            {
+              "name": "paprika",
+              "unit": "tsp",
+              "quantity": 1
+            },
+            {
+              "name": "garlic powder",
+              "unit": "tsp",
+              "quantity": 0.5
+            },
+            {
+              "name": "onion powder",
+              "unit": "tsp",
+              "quantity": 0.5
+            },
+            {
+              "name": "chilli flakes",
+              "unit": "tsp",
+              "quantity": 0.25
+            },
+            {
+              "name": "soy sauce",
+              "unit": "tbsp",
+              "quantity": 1
+            },
+            {
+              "name": "salt",
+              "unit": "tsp",
+              "quantity": 0.5
+            }
+          ],
+          "edits": "basmati rice 80 g · olive oil 1 tbsp"
+        }
+      ]
     }
   }
 }
