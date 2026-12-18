@@ -1,0 +1,27 @@
+{
+  "days": {
+    "2026-12-18": {
+      "entries": [
+        {
+          "id": "mxtjm6y2ele2",
+          "kind": "ingredient",
+          "ref": "chicken thigh",
+          "name": "Chicken thigh",
+          "unit": "each",
+          "qty": 2,
+          "u": {
+            "kcal": 264,
+            "protein": 20.4,
+            "carbs": 0,
+            "sugar": 0,
+            "fat": 19.2,
+            "sat": 5.3999999999999995,
+            "fibre": 0,
+            "salt": 0.24
+          },
+          "meal": "dinner"
+        }
+      ]
+    }
+  }
+}
