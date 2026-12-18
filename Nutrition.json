@@ -1,7 +1,16 @@
 {
   "version": 1,
   "startedOn": "2026-12-18",
-  "targets": {},
+  "targets": {
+    "kcal": 3000,
+    "protein": 140,
+    "carbs": 420,
+    "fat": 85,
+    "fibre": 30,
+    "sugar": 90,
+    "sat": 30,
+    "salt": 6
+  },
   "ingredients": {
     "apple slices": {
       "kcal": 50,
