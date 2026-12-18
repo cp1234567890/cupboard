@@ -1347,5 +1347,7 @@
   },
   "foods": [],
   "combos": [],
-  "bakes": {}
+  "bakes": {
+    "Gingerbread and White Chocolate Cookies": 16
+  }
 }
