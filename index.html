@@ -160,6 +160,13 @@
     background:var(--card); color:var(--ink-soft); font-size:0.92rem; cursor:pointer;
   }
   .tab.active{background:var(--herb); color:#fff; border-color:var(--herb);}
+  .tab{white-space:nowrap;}
+  .tab-badge{display:inline-block; min-width:16px; padding:0 4px; margin-left:3px; border-radius:8px;
+    background:var(--paprika); color:#fff; font-size:0.68rem; line-height:16px; vertical-align:1px;}
+  @media (max-width:480px){
+    .tabs{gap:4px; padding:10px 10px 0;}
+    .tabs .tab{flex:1 1 auto; padding:9px 2px; font-size:0.78rem; min-width:0;}
+  }
 
   .recipe-row{
     background:var(--card); border:1px solid var(--line); border-left:4px solid var(--line);
@@ -457,6 +464,7 @@
   <button type="button" class="tab" data-view="recipes">Recipes</button>
   <button type="button" class="tab" data-view="ideas">Ideas</button>
   <button type="button" class="tab" data-view="dinners">Dinners</button>
+  <button type="button" class="tab" data-view="food">Food</button>
   <button type="button" class="tab" data-view="shopping">Shopping</button>
 </nav>
 
@@ -842,7 +850,8 @@ function pushUndo(label = "last change"){
     aliases: JSON.parse(JSON.stringify(aliases)),
     shopping: JSON.parse(JSON.stringify(shopping)),
     locMemory: JSON.parse(JSON.stringify(locMemory)),
-    dinners: typeof dnSnapshot === "function" ? dnSnapshot() : null
+    dinners: typeof dnSnapshot === "function" ? dnSnapshot() : null,
+    nutrition: typeof nuSnapshot === "function" ? nuSnapshot() : null
   });
   if(undoStack.length > 20) undoStack.shift();
   updateUndoBtn();
@@ -880,6 +889,7 @@ function undo(){
   if(shoppingChanged) queueShoppingSave(`Undo: ${snap.label}`);
   if(locChanged) queueLocSave(`Undo: ${snap.label}`);
   if(snap.dinners && typeof dnRestore === "function") dnRestore(snap.dinners);
+  if(snap.nutrition && typeof nuRestore === "function") nuRestore(snap.nutrition);
 
   updateUndoBtn();
   render();
@@ -1343,6 +1353,7 @@ async function fetchFile(){
       await fetchShopping();
       await fetchLocations();
       if(typeof dnFetchAll === "function") await dnFetchAll();
+      if(typeof nuFetchAll === "function") await nuFetchAll();
     }catch(e){
       setStatus("err", "Cupboard loaded — some extra files failed to load");
       render();
@@ -2323,7 +2334,10 @@ function dinnerNeedsSafe(){
 function updateShopBadge(){
   const n = shoppingNeeds().length + shopping.manual.length + dinnerNeedsSafe().length + items.filter(i => i.staple && i.low).length;
   const tab = document.querySelector('.tab[data-view="shopping"]');
-  if(tab) tab.textContent = n ? `Shopping (${n})` : "Shopping";
+  if(tab){
+    tab.innerHTML = n ? `Shopping<span class="tab-badge">${n}</span>` : "Shopping";
+    tab.setAttribute("aria-label", n ? `Shopping, ${n} to buy` : "Shopping");
+  }
 }
 
 function shopRow({name, qtyText, sub, checked, onToggle, onDelete, aislePicker}){
@@ -2890,6 +2904,7 @@ function renderRecipes(){
           const m = methodBlock(recipe.method);
           if(m) details.appendChild(m);
         }
+        if(typeof nuBakeBlock === "function") details.appendChild(nuBakeBlock(recipe));
 
         const actions = document.createElement("div");
         actions.className = "recipe-actions";
@@ -4260,6 +4275,11 @@ function switchView(view){
   document.getElementById("dinnersView").classList.toggle("hidden", view !== "dinners");
   document.getElementById("recipeFooter").classList.toggle("hidden", view !== "recipes");
   document.getElementById("dinnerFooter").classList.toggle("hidden", view !== "dinners");
+  const foodView = document.getElementById("foodView");
+  if(foodView){
+    foodView.classList.toggle("hidden", view !== "food");
+    document.getElementById("foodFooter").classList.toggle("hidden", view !== "food");
+  }
 
   if(view === "recipes"){
     renderAdjustBar(); // hides the cupboard bars
@@ -4273,6 +4293,9 @@ function switchView(view){
   }else if(view === "dinners"){
     renderAdjustBar();
     renderDinners();
+  }else if(view === "food"){
+    renderAdjustBar();
+    if(typeof renderFood === "function") renderFood();
   }else{
     render();
   }
@@ -4486,5 +4509,6 @@ if(!settings){
 }
 </script>
 <script src="ingredients.js"></script>
+<script src="nutrition.js"></script>
 </body>
 </html>

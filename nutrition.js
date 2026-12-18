@@ -1,1323 +1,1447 @@
-{
-  "version": 1,
-  "targets": {},
-  "ingredients": {
-    "apple slices": {
-      "kcal": 50,
-      "protein": 0.4,
-      "carbs": 11.6,
-      "sugar": 11,
-      "fat": 0.1,
-      "sat": 0,
-      "fibre": 1.8,
-      "salt": 0,
-      "src": "est"
-    },
-    "baking powder": {
-      "kcal": 53,
-      "protein": 0,
-      "carbs": 28,
-      "sugar": 0,
-      "fat": 0,
-      "sat": 0,
-      "fibre": 0,
-      "salt": 27,
-      "ml": 0.9,
-      "src": "est"
-    },
-    "bananas": {
-      "kcal": 95,
-      "protein": 1.2,
-      "carbs": 23,
-      "sugar": 20,
-      "fat": 0.3,
-      "sat": 0.1,
-      "fibre": 1.4,
-      "salt": 0,
-      "pcs": 120,
-      "src": "est"
-    },
-    "basmati rice": {
-      "kcal": 355,
-      "protein": 8.1,
-      "carbs": 78,
-      "sugar": 0.1,
-      "fat": 0.9,
-      "sat": 0.2,
-      "fibre": 1,
-      "salt": 0,
-      "src": "est"
-    },
-    "bell pepper": {
-      "kcal": 30,
-      "protein": 1,
-      "carbs": 6,
-      "sugar": 5,
-      "fat": 0.3,
-      "sat": 0.1,
-      "fibre": 1.8,
-      "salt": 0,
-      "pcs": 160,
-      "src": "est"
-    },
-    "bicarbonate of soda": {
-      "kcal": 0,
-      "protein": 0,
-      "carbs": 0,
-      "sugar": 0,
-      "fat": 0,
-      "sat": 0,
-      "fibre": 0,
-      "salt": 68,
-      "ml": 1.1,
-      "src": "est"
-    },
-    "blackberries": {
-      "kcal": 25,
-      "protein": 0.9,
-      "carbs": 5.1,
-      "sugar": 5.1,
-      "fat": 0.2,
-      "sat": 0,
-      "fibre": 3.1,
-      "salt": 0,
-      "src": "est"
-    },
-    "broccoli": {
-      "kcal": 35,
-      "protein": 4.2,
-      "carbs": 2.5,
-      "sugar": 1.5,
-      "fat": 0.6,
-      "sat": 0.1,
-      "fibre": 2.6,
-      "salt": 0,
-      "pcs": 80,
-      "src": "est"
-    },
-    "brown rice": {
-      "kcal": 357,
-      "protein": 7.5,
-      "carbs": 76,
-      "sugar": 0.9,
-      "fat": 2.8,
-      "sat": 0.6,
-      "fibre": 3,
-      "salt": 0,
-      "src": "est"
-    },
-    "butter": {
-      "kcal": 744,
-      "protein": 0.6,
-      "carbs": 0.6,
-      "sugar": 0.6,
-      "fat": 82,
-      "sat": 52,
-      "fibre": 0,
-      "salt": 1.5,
-      "ml": 0.95,
-      "src": "est"
-    },
-    "caramel": {
-      "kcal": 320,
-      "protein": 5.5,
-      "carbs": 55,
-      "sugar": 50,
-      "fat": 8.5,
-      "sat": 5.5,
-      "fibre": 0,
-      "salt": 0.4,
-      "pcs": 397,
-      "tin": 397,
-      "ml": 1.3,
-      "src": "est"
-    },
-    "cauliflower florets": {
-      "kcal": 30,
-      "protein": 2.4,
-      "carbs": 3,
-      "sugar": 2.5,
-      "fat": 0.4,
-      "sat": 0.1,
-      "fibre": 2,
-      "salt": 0,
-      "src": "est"
-    },
-    "cherry tomatoes": {
-      "kcal": 20,
-      "protein": 0.9,
-      "carbs": 3,
-      "sugar": 3,
-      "fat": 0.3,
-      "sat": 0.1,
-      "fibre": 1.2,
-      "salt": 0,
-      "pcs": 15,
-      "src": "est"
-    },
-    "chicken thigh": {
-      "kcal": 140,
-      "protein": 19,
-      "carbs": 0,
-      "sugar": 0,
-      "fat": 7,
-      "sat": 2,
-      "fibre": 0,
-      "salt": 0.2,
-      "pcs": 120,
-      "src": "est"
-    },
-    "chickpeas": {
-      "kcal": 120,
-      "protein": 7.2,
-      "carbs": 15,
-      "sugar": 0.4,
-      "fat": 2.6,
-      "sat": 0.3,
-      "fibre": 5.5,
-      "salt": 0.5,
-      "tin": 240,
-      "pcs": 240,
-      "src": "est"
-    },
-    "chilli flakes": {
-      "kcal": 330,
-      "protein": 12,
-      "carbs": 45,
-      "sugar": 3,
-      "fat": 12,
-      "sat": 2,
-      "fibre": 20,
-      "salt": 0.1,
-      "ml": 0.5,
-      "pinch": 0.3,
-      "src": "est"
-    },
-    "chocolate": {
-      "kcal": 550,
-      "protein": 6,
-      "carbs": 52,
-      "sugar": 47,
-      "fat": 34,
-      "sat": 20,
-      "fibre": 7,
-      "salt": 0,
-      "src": "est"
-    },
-    "chocolate chips": {
-      "kcal": 500,
-      "protein": 5,
-      "carbs": 60,
-      "sugar": 55,
-      "fat": 27,
-      "sat": 16,
-      "fibre": 6,
-      "salt": 0.1,
-      "src": "est"
-    },
-    "chopped tomatoes": {
-      "kcal": 22,
-      "protein": 1.2,
-      "carbs": 3.6,
-      "sugar": 3.6,
-      "fat": 0.1,
-      "sat": 0,
-      "fibre": 0.9,
-      "salt": 0.1,
-      "tin": 400,
-      "pcs": 400,
-      "ml": 1.05,
-      "src": "est"
-    },
-    "cinnamon": {
-      "kcal": 330,
-      "protein": 12,
-      "carbs": 45,
-      "sugar": 3,
-      "fat": 12,
-      "sat": 2,
-      "fibre": 20,
-      "salt": 0.1,
-      "ml": 0.5,
-      "pinch": 0.3,
-      "src": "est"
-    },
-    "cocoa powder": {
-      "kcal": 380,
-      "protein": 20,
-      "carbs": 11,
-      "sugar": 1,
-      "fat": 21,
-      "sat": 13,
-      "fibre": 28,
-      "salt": 0.1,
-      "ml": 0.45,
-      "src": "est"
-    },
-    "coconut milk": {
-      "kcal": 170,
-      "protein": 1.6,
-      "carbs": 2.8,
-      "sugar": 2,
-      "fat": 17,
-      "sat": 15,
-      "fibre": 0.4,
-      "salt": 0.05,
-      "tin": 400,
-      "pcs": 400,
-      "ml": 1.0,
-      "src": "est"
-    },
-    "coconut oil": {
-      "kcal": 900,
-      "protein": 0,
-      "carbs": 0,
-      "sugar": 0,
-      "fat": 100,
-      "sat": 87,
-      "fibre": 0,
-      "salt": 0,
-      "ml": 0.92,
-      "src": "est"
-    },
-    "condensed milk": {
-      "kcal": 325,
-      "protein": 8,
-      "carbs": 55,
-      "sugar": 55,
-      "fat": 8,
-      "sat": 5,
-      "fibre": 0,
-      "salt": 0.3,
-      "pcs": 397,
-      "tin": 397,
-      "ml": 1.3,
-      "src": "est"
-    },
-    "cornflour": {
-      "kcal": 355,
-      "protein": 0.6,
-      "carbs": 88,
-      "sugar": 0,
-      "fat": 0.1,
-      "sat": 0,
-      "fibre": 0.9,
-      "salt": 0,
-      "ml": 0.55,
-      "src": "est"
-    },
-    "courgette": {
-      "kcal": 18,
-      "protein": 1.8,
-      "carbs": 1.8,
-      "sugar": 1.7,
-      "fat": 0.4,
-      "sat": 0.1,
-      "fibre": 1.2,
-      "salt": 0,
-      "pcs": 200,
-      "src": "est"
-    },
-    "cumin": {
-      "kcal": 330,
-      "protein": 12,
-      "carbs": 45,
-      "sugar": 3,
-      "fat": 12,
-      "sat": 2,
-      "fibre": 20,
-      "salt": 0.1,
-      "ml": 0.5,
-      "pinch": 0.3,
-      "src": "est"
-    },
-    "dark chocolate": {
-      "kcal": 580,
-      "protein": 8,
-      "carbs": 33,
-      "sugar": 28,
-      "fat": 43,
-      "sat": 26,
-      "fibre": 11,
-      "salt": 0,
-      "src": "est"
-    },
-    "demerara sugar": {
-      "kcal": 395,
-      "protein": 0,
-      "carbs": 99,
-      "sugar": 99,
-      "fat": 0,
-      "sat": 0,
-      "fibre": 0,
-      "salt": 0,
-      "ml": 0.9,
-      "src": "est"
-    },
-    "double cream": {
-      "kcal": 450,
-      "protein": 1.7,
-      "carbs": 2.7,
-      "sugar": 2.7,
-      "fat": 48,
-      "sat": 30,
-      "fibre": 0,
-      "salt": 0.05,
-      "ml": 1.0,
-      "src": "est"
-    },
-    "eggs": {
-      "kcal": 131,
-      "protein": 12.6,
-      "carbs": 0.1,
-      "sugar": 0.1,
-      "fat": 9,
-      "sat": 2.6,
-      "fibre": 0,
-      "salt": 0.4,
-      "pcs": 50,
-      "src": "est"
-    },
-    "espresso": {
-      "kcal": 2,
-      "protein": 0.1,
-      "carbs": 0,
-      "sugar": 0,
-      "fat": 0.2,
-      "sat": 0,
-      "fibre": 0,
-      "salt": 0,
-      "pcs": 30,
-      "src": "est"
-    },
-    "firm tofu": {
-      "kcal": 120,
-      "protein": 13,
-      "carbs": 1,
-      "sugar": 0.5,
-      "fat": 7,
-      "sat": 1.1,
-      "fibre": 1.5,
-      "salt": 0,
-      "src": "est"
-    },
-    "frozen edamame": {
-      "kcal": 121,
-      "protein": 11.9,
-      "carbs": 3.6,
-      "sugar": 2.2,
-      "fat": 5.2,
-      "sat": 0.6,
-      "fibre": 5.2,
-      "salt": 0,
-      "src": "est"
-    },
-    "frozen peas": {
-      "kcal": 69,
-      "protein": 5.9,
-      "carbs": 7.5,
-      "sugar": 4.2,
-      "fat": 1.2,
-      "sat": 0.2,
-      "fibre": 4.9,
-      "salt": 0,
-      "src": "est"
-    },
-    "fudge": {
-      "kcal": 440,
-      "protein": 2,
-      "carbs": 75,
-      "sugar": 70,
-      "fat": 14,
-      "sat": 9,
-      "fibre": 0,
-      "salt": 0.6,
-      "src": "est"
-    },
-    "fudge pieces": {
-      "kcal": 440,
-      "protein": 2,
-      "carbs": 75,
-      "sugar": 70,
-      "fat": 14,
-      "sat": 9,
-      "fibre": 0,
-      "salt": 0.6,
-      "src": "est"
-    },
-    "garam masala": {
-      "kcal": 330,
-      "protein": 12,
-      "carbs": 45,
-      "sugar": 3,
-      "fat": 12,
-      "sat": 2,
-      "fibre": 20,
-      "salt": 0.1,
-      "ml": 0.5,
-      "pinch": 0.3,
-      "src": "est"
-    },
-    "garlic": {
-      "kcal": 100,
-      "protein": 7.9,
-      "carbs": 16,
-      "sugar": 1.6,
-      "fat": 0.6,
-      "sat": 0.1,
-      "fibre": 4.1,
-      "salt": 0,
-      "clove": 5,
-      "pcs": 40,
-      "ml": 0.6,
-      "src": "est"
-    },
-    "garlic powder": {
-      "kcal": 330,
-      "protein": 12,
-      "carbs": 45,
-      "sugar": 3,
-      "fat": 12,
-      "sat": 2,
-      "fibre": 20,
-      "salt": 0.1,
-      "ml": 0.5,
-      "pinch": 0.3,
-      "src": "est"
-    },
-    "ginger": {
-      "kcal": 80,
-      "protein": 1.8,
-      "carbs": 15,
-      "sugar": 1.7,
-      "fat": 0.8,
-      "sat": 0.2,
-      "fibre": 2,
-      "salt": 0,
-      "ml": 0.6,
-      "pcs": 30,
-      "src": "est"
-    },
-    "gochujang": {
-      "kcal": 210,
-      "protein": 4,
-      "carbs": 44,
-      "sugar": 22,
-      "fat": 1.5,
-      "sat": 0.3,
-      "fibre": 2,
-      "salt": 7,
-      "ml": 1.2,
-      "src": "est"
-    },
-    "golden caster sugar": {
-      "kcal": 400,
-      "protein": 0,
-      "carbs": 100,
-      "sugar": 100,
-      "fat": 0,
-      "sat": 0,
-      "fibre": 0,
-      "salt": 0,
-      "ml": 0.85,
-      "src": "est"
-    },
-    "golden syrup": {
-      "kcal": 325,
-      "protein": 0.3,
-      "carbs": 81,
-      "sugar": 81,
-      "fat": 0,
-      "sat": 0,
-      "fibre": 0,
-      "salt": 0.33,
-      "ml": 1.4,
-      "src": "est"
-    },
-    "granulated sugar": {
-      "kcal": 400,
-      "protein": 0,
-      "carbs": 100,
-      "sugar": 100,
-      "fat": 0,
-      "sat": 0,
-      "fibre": 0,
-      "salt": 0,
-      "ml": 0.85,
-      "src": "est"
-    },
-    "greek yogurt": {
-      "kcal": 115,
-      "protein": 5.5,
-      "carbs": 5,
-      "sugar": 5,
-      "fat": 8,
-      "sat": 5.3,
-      "fibre": 0,
-      "salt": 0.2,
-      "ml": 1.05,
-      "src": "est"
-    },
-    "green chilli": {
-      "kcal": 40,
-      "protein": 2,
-      "carbs": 7,
-      "sugar": 4,
-      "fat": 0.4,
-      "sat": 0,
-      "fibre": 1.5,
-      "salt": 0,
-      "pcs": 10,
-      "src": "est"
-    },
-    "ground almonds": {
-      "kcal": 630,
-      "protein": 21,
-      "carbs": 7,
-      "sugar": 4.4,
-      "fat": 56,
-      "sat": 4.4,
-      "fibre": 7.4,
-      "salt": 0,
-      "ml": 0.4,
-      "src": "est"
-    },
-    "ground cinnamon": {
-      "kcal": 330,
-      "protein": 12,
-      "carbs": 45,
-      "sugar": 3,
-      "fat": 12,
-      "sat": 2,
-      "fibre": 20,
-      "salt": 0.1,
-      "ml": 0.5,
-      "pinch": 0.3,
-      "src": "est"
-    },
-    "ground coriander": {
-      "kcal": 330,
-      "protein": 12,
-      "carbs": 45,
-      "sugar": 3,
-      "fat": 12,
-      "sat": 2,
-      "fibre": 20,
-      "salt": 0.1,
-      "ml": 0.5,
-      "pinch": 0.3,
-      "src": "est"
-    },
-    "ground ginger": {
-      "kcal": 330,
-      "protein": 12,
-      "carbs": 45,
-      "sugar": 3,
-      "fat": 12,
-      "sat": 2,
-      "fibre": 20,
-      "salt": 0.1,
-      "ml": 0.5,
-      "pinch": 0.3,
-      "src": "est"
-    },
-    "hoisin sauce": {
-      "kcal": 220,
-      "protein": 2,
-      "carbs": 45,
-      "sugar": 35,
-      "fat": 3,
-      "sat": 0.5,
-      "fibre": 1,
-      "salt": 4.5,
-      "ml": 1.2,
-      "src": "est"
-    },
-    "honey": {
-      "kcal": 329,
-      "protein": 0.4,
-      "carbs": 82,
-      "sugar": 82,
-      "fat": 0,
-      "sat": 0,
-      "fibre": 0,
-      "salt": 0,
-      "ml": 1.42,
-      "src": "est"
-    },
-    "icing sugar": {
-      "kcal": 400,
-      "protein": 0,
-      "carbs": 100,
-      "sugar": 100,
-      "fat": 0,
-      "sat": 0,
-      "fibre": 0,
-      "salt": 0,
-      "ml": 0.56,
-      "src": "est"
-    },
-    "jam sugar": {
-      "kcal": 400,
-      "protein": 0,
-      "carbs": 100,
-      "sugar": 100,
-      "fat": 0,
-      "sat": 0,
-      "fibre": 0,
-      "salt": 0,
-      "ml": 0.85,
-      "src": "est"
-    },
-    "lemon": {
-      "kcal": 25,
-      "protein": 1,
-      "carbs": 3,
-      "sugar": 2.5,
-      "fat": 0.3,
-      "sat": 0,
-      "fibre": 2.5,
-      "salt": 0,
-      "pcs": 100,
-      "src": "est"
-    },
-    "lettuce": {
-      "kcal": 15,
-      "protein": 1.2,
-      "carbs": 1.7,
-      "sugar": 1.7,
-      "fat": 0.3,
-      "sat": 0,
-      "fibre": 1.2,
-      "salt": 0,
-      "handful": 30,
-      "pcs": 300,
-      "src": "est"
-    },
-    "light muscovado sugar": {
-      "kcal": 386,
-      "protein": 0.1,
-      "carbs": 97,
-      "sugar": 97,
-      "fat": 0,
-      "sat": 0,
-      "fibre": 0,
-      "salt": 0.1,
-      "ml": 0.9,
-      "src": "est"
-    },
-    "light soft brown sugar": {
-      "kcal": 386,
-      "protein": 0.1,
-      "carbs": 97,
-      "sugar": 97,
-      "fat": 0,
-      "sat": 0,
-      "fibre": 0,
-      "salt": 0.1,
-      "ml": 0.9,
-      "src": "est"
-    },
-    "limoncello liqueur": {
-      "kcal": 290,
-      "protein": 0,
-      "carbs": 35,
-      "sugar": 35,
-      "fat": 0,
-      "sat": 0,
-      "fibre": 0,
-      "salt": 0,
-      "ml": 1.05,
-      "src": "est"
-    },
-    "maple syrup": {
-      "kcal": 260,
-      "protein": 0,
-      "carbs": 67,
-      "sugar": 60,
-      "fat": 0.1,
-      "sat": 0,
-      "fibre": 0,
-      "salt": 0,
-      "ml": 1.33,
-      "src": "est"
-    },
-    "milk": {
-      "kcal": 47,
-      "protein": 3.5,
-      "carbs": 4.8,
-      "sugar": 4.8,
-      "fat": 1.7,
-      "sat": 1.1,
-      "fibre": 0,
-      "salt": 0.1,
-      "ml": 1.03,
-      "src": "est"
-    },
-    "milk chocolate": {
-      "kcal": 535,
-      "protein": 7.5,
-      "carbs": 56,
-      "sugar": 55,
-      "fat": 30,
-      "sat": 18,
-      "fibre": 2,
-      "salt": 0.2,
-      "src": "est"
-    },
-    "minced lamb": {
-      "kcal": 230,
-      "protein": 17.5,
-      "carbs": 0,
-      "sugar": 0,
-      "fat": 18,
-      "sat": 8,
-      "fibre": 0,
-      "salt": 0.2,
-      "src": "est"
-    },
-    "miso paste": {
-      "kcal": 200,
-      "protein": 12,
-      "carbs": 26,
-      "sugar": 6,
-      "fat": 6,
-      "sat": 1,
-      "fibre": 5,
-      "salt": 12,
-      "ml": 1.15,
-      "src": "est"
-    },
-    "mixed herbs": {
-      "kcal": 330,
-      "protein": 12,
-      "carbs": 45,
-      "sugar": 3,
-      "fat": 12,
-      "sat": 2,
-      "fibre": 20,
-      "salt": 0.1,
-      "ml": 0.5,
-      "pinch": 0.3,
-      "src": "est"
-    },
-    "nut and raisin granola": {
-      "kcal": 440,
-      "protein": 9,
-      "carbs": 60,
-      "sugar": 25,
-      "fat": 17,
-      "sat": 3,
-      "fibre": 7,
-      "salt": 0.1,
-      "ml": 0.45,
-      "src": "est"
-    },
-    "nutmeg": {
-      "kcal": 330,
-      "protein": 12,
-      "carbs": 45,
-      "sugar": 3,
-      "fat": 12,
-      "sat": 2,
-      "fibre": 20,
-      "salt": 0.1,
-      "ml": 0.5,
-      "pinch": 0.3,
-      "src": "est"
-    },
-    "oat flour": {
-      "kcal": 380,
-      "protein": 13,
-      "carbs": 60,
-      "sugar": 1,
-      "fat": 8,
-      "sat": 1.4,
-      "fibre": 9.5,
-      "salt": 0,
-      "ml": 0.4,
-      "src": "est"
-    },
-    "oats": {
-      "kcal": 375,
-      "protein": 11,
-      "carbs": 60,
-      "sugar": 1,
-      "fat": 8,
-      "sat": 1.5,
-      "fibre": 9,
-      "salt": 0,
-      "ml": 0.4,
-      "src": "est"
-    },
-    "olive oil": {
-      "kcal": 900,
-      "protein": 0,
-      "carbs": 0,
-      "sugar": 0,
-      "fat": 100,
-      "sat": 14,
-      "fibre": 0,
-      "salt": 0,
-      "ml": 0.91,
-      "src": "est"
-    },
-    "onion": {
-      "kcal": 36,
-      "protein": 1.2,
-      "carbs": 7.9,
-      "sugar": 5.6,
-      "fat": 0.2,
-      "sat": 0,
-      "fibre": 1.4,
-      "salt": 0,
-      "pcs": 150,
-      "src": "est"
-    },
-    "onion powder": {
-      "kcal": 330,
-      "protein": 12,
-      "carbs": 45,
-      "sugar": 3,
-      "fat": 12,
-      "sat": 2,
-      "fibre": 20,
-      "salt": 0.1,
-      "ml": 0.5,
-      "pinch": 0.3,
-      "src": "est"
-    },
-    "pak choi": {
-      "kcal": 13,
-      "protein": 1.5,
-      "carbs": 1.2,
-      "sugar": 1.2,
-      "fat": 0.2,
-      "sat": 0,
-      "fibre": 1,
-      "salt": 0.17,
-      "pcs": 110,
-      "src": "est"
-    },
-    "paprika": {
-      "kcal": 330,
-      "protein": 12,
-      "carbs": 45,
-      "sugar": 3,
-      "fat": 12,
-      "sat": 2,
-      "fibre": 20,
-      "salt": 0.1,
-      "ml": 0.5,
-      "pinch": 0.3,
-      "src": "est"
-    },
-    "pasta": {
-      "kcal": 355,
-      "protein": 12.5,
-      "carbs": 71,
-      "sugar": 3,
-      "fat": 1.5,
-      "sat": 0.3,
-      "fibre": 3,
-      "salt": 0,
-      "src": "est"
-    },
-    "pistachio spread": {
-      "kcal": 560,
-      "protein": 10,
-      "carbs": 45,
-      "sugar": 40,
-      "fat": 37,
-      "sat": 7,
-      "fibre": 3,
-      "salt": 0.2,
-      "ml": 1.15,
-      "src": "est"
-    },
-    "pistachios": {
-      "kcal": 580,
-      "protein": 20,
-      "carbs": 17,
-      "sugar": 7,
-      "fat": 46,
-      "sat": 6,
-      "fibre": 10,
-      "salt": 0,
-      "ml": 0.5,
-      "src": "est"
-    },
-    "plain flour": {
-      "kcal": 341,
-      "protein": 9.4,
-      "carbs": 77.7,
-      "sugar": 1.5,
-      "fat": 1.3,
-      "sat": 0.2,
-      "fibre": 3.1,
-      "salt": 0,
-      "ml": 0.5,
-      "src": "est"
-    },
-    "poppy seeds": {
-      "kcal": 525,
-      "protein": 18,
-      "carbs": 28,
-      "sugar": 3,
-      "fat": 42,
-      "sat": 4.5,
-      "fibre": 20,
-      "salt": 0,
-      "ml": 0.6,
-      "src": "est"
-    },
-    "pork belly slices": {
-      "kcal": 290,
-      "protein": 16,
-      "carbs": 0,
-      "sugar": 0,
-      "fat": 25,
-      "sat": 9,
-      "fibre": 0,
-      "salt": 0.2,
-      "src": "est"
-    },
-    "pork loin steak": {
-      "kcal": 170,
-      "protein": 21,
-      "carbs": 0,
-      "sugar": 0,
-      "fat": 9.5,
-      "sat": 3.3,
-      "fibre": 0,
-      "salt": 0.15,
-      "pcs": 150,
-      "src": "est"
-    },
-    "potatoes": {
-      "kcal": 75,
-      "protein": 1.9,
-      "carbs": 16,
-      "sugar": 0.7,
-      "fat": 0.2,
-      "sat": 0,
-      "fibre": 1.6,
-      "salt": 0,
-      "pcs": 175,
-      "src": "est"
-    },
-    "quinoa": {
-      "kcal": 368,
-      "protein": 14,
-      "carbs": 57,
-      "sugar": 3,
-      "fat": 6,
-      "sat": 0.7,
-      "fibre": 7,
-      "salt": 0,
-      "src": "est"
-    },
-    "raspberry": {
-      "kcal": 30,
-      "protein": 1.3,
-      "carbs": 5,
-      "sugar": 4.5,
-      "fat": 0.4,
-      "sat": 0,
-      "fibre": 4,
-      "salt": 0,
-      "src": "est"
-    },
-    "red lentils": {
-      "kcal": 330,
-      "protein": 24,
-      "carbs": 49,
-      "sugar": 2.5,
-      "fat": 1.5,
-      "sat": 0.2,
-      "fibre": 10,
-      "salt": 0,
-      "src": "est"
-    },
-    "red onion": {
-      "kcal": 36,
-      "protein": 1.2,
-      "carbs": 7.9,
-      "sugar": 5.6,
-      "fat": 0.2,
-      "sat": 0,
-      "fibre": 1.4,
-      "salt": 0,
-      "pcs": 150,
-      "src": "est"
-    },
-    "rice vinegar": {
-      "kcal": 20,
-      "protein": 0,
-      "carbs": 4,
-      "sugar": 4,
-      "fat": 0,
-      "sat": 0,
-      "fibre": 0,
-      "salt": 0,
-      "ml": 1.0,
-      "src": "est"
-    },
-    "salmon fillet": {
-      "kcal": 215,
-      "protein": 20,
-      "carbs": 0,
-      "sugar": 0,
-      "fat": 15,
-      "sat": 2.8,
-      "fibre": 0,
-      "salt": 0.1,
-      "pcs": 120,
-      "src": "est"
-    },
-    "salt": {
-      "kcal": 0,
-      "protein": 0,
-      "carbs": 0,
-      "sugar": 0,
-      "fat": 0,
-      "sat": 0,
-      "fibre": 0,
-      "salt": 100,
-      "ml": 1.2,
-      "pinch": 0.4,
-      "src": "est"
-    },
-    "sea salt": {
-      "kcal": 0,
-      "protein": 0,
-      "carbs": 0,
-      "sugar": 0,
-      "fat": 0,
-      "sat": 0,
-      "fibre": 0,
-      "salt": 100,
-      "ml": 1.0,
-      "pinch": 0.4,
-      "src": "est"
-    },
-    "self-raising flour": {
-      "kcal": 330,
-      "protein": 9.5,
-      "carbs": 73,
-      "sugar": 1.5,
-      "fat": 1.3,
-      "sat": 0.2,
-      "fibre": 3,
-      "salt": 0.8,
-      "ml": 0.5,
-      "src": "est"
-    },
-    "sesame oil": {
-      "kcal": 900,
-      "protein": 0,
-      "carbs": 0,
-      "sugar": 0,
-      "fat": 100,
-      "sat": 14,
-      "fibre": 0,
-      "salt": 0,
-      "ml": 0.92,
-      "src": "est"
-    },
-    "sesame seeds": {
-      "kcal": 598,
-      "protein": 18.2,
-      "carbs": 0.9,
-      "sugar": 0.3,
-      "fat": 58,
-      "sat": 8.3,
-      "fibre": 7.9,
-      "salt": 0,
-      "ml": 0.6,
-      "src": "est"
-    },
-    "soft dark brown sugar": {
-      "kcal": 386,
-      "protein": 0.1,
-      "carbs": 97,
-      "sugar": 97,
-      "fat": 0,
-      "sat": 0,
-      "fibre": 0,
-      "salt": 0.1,
-      "ml": 0.9,
-      "src": "est"
-    },
-    "soy sauce": {
-      "kcal": 60,
-      "protein": 8,
-      "carbs": 5,
-      "sugar": 1,
-      "fat": 0,
-      "sat": 0,
-      "fibre": 0.5,
-      "salt": 16,
-      "ml": 1.15,
-      "src": "est"
-    },
-    "spaghetti": {
-      "kcal": 355,
-      "protein": 12.5,
-      "carbs": 71,
-      "sugar": 3,
-      "fat": 1.5,
-      "sat": 0.3,
-      "fibre": 3,
-      "salt": 0,
-      "src": "est"
-    },
-    "spinach": {
-      "kcal": 25,
-      "protein": 2.8,
-      "carbs": 1.6,
-      "sugar": 1.5,
-      "fat": 0.8,
-      "sat": 0.1,
-      "fibre": 2.1,
-      "salt": 0.3,
-      "handful": 30,
-      "src": "est"
-    },
-    "spring onion": {
-      "kcal": 25,
-      "protein": 2,
-      "carbs": 3,
-      "sugar": 2.5,
-      "fat": 0.5,
-      "sat": 0,
-      "fibre": 2.2,
-      "salt": 0,
-      "pcs": 15,
-      "src": "est"
-    },
-    "sunflower oil": {
-      "kcal": 900,
-      "protein": 0,
-      "carbs": 0,
-      "sugar": 0,
-      "fat": 100,
-      "sat": 11,
-      "fibre": 0,
-      "salt": 0,
-      "ml": 0.92,
-      "src": "est"
-    },
-    "tomato": {
-      "kcal": 18,
-      "protein": 0.9,
-      "carbs": 3,
-      "sugar": 2.8,
-      "fat": 0.3,
-      "sat": 0.1,
-      "fibre": 1.2,
-      "salt": 0,
-      "pcs": 85,
-      "src": "est"
-    },
-    "tomato puree": {
-      "kcal": 80,
-      "protein": 4.5,
-      "carbs": 13,
-      "sugar": 11,
-      "fat": 0.3,
-      "sat": 0.1,
-      "fibre": 3,
-      "salt": 0.1,
-      "ml": 1.1,
-      "src": "est"
-    },
-    "turmeric": {
-      "kcal": 330,
-      "protein": 12,
-      "carbs": 45,
-      "sugar": 3,
-      "fat": 12,
-      "sat": 2,
-      "fibre": 20,
-      "salt": 0.1,
-      "ml": 0.5,
-      "pinch": 0.3,
-      "src": "est"
-    },
-    "vanilla extract": {
-      "kcal": 290,
-      "protein": 0,
-      "carbs": 13,
-      "sugar": 13,
-      "fat": 0,
-      "sat": 0,
-      "fibre": 0,
-      "salt": 0,
-      "ml": 0.9,
-      "src": "est"
-    },
-    "vegetable stock": {
-      "kcal": 6,
-      "protein": 0.2,
-      "carbs": 0.6,
-      "sugar": 0.4,
-      "fat": 0.2,
-      "sat": 0.1,
-      "fibre": 0,
-      "salt": 0.8,
-      "ml": 1.0,
-      "src": "est"
-    },
-    "walnuts": {
-      "kcal": 688,
-      "protein": 14.7,
-      "carbs": 3.3,
-      "sugar": 2.6,
-      "fat": 68.5,
-      "sat": 5.6,
-      "fibre": 3.5,
-      "salt": 0,
-      "ml": 0.45,
-      "src": "est"
-    },
-    "white chocolate": {
-      "kcal": 550,
-      "protein": 6,
-      "carbs": 58,
-      "sugar": 58,
-      "fat": 32,
-      "sat": 19,
-      "fibre": 0,
-      "salt": 0.2,
-      "src": "est"
-    },
-    "whole wheat flour": {
-      "kcal": 310,
-      "protein": 12.6,
-      "carbs": 60,
-      "sugar": 2,
-      "fat": 2.2,
-      "sat": 0.3,
-      "fibre": 9,
-      "salt": 0,
-      "ml": 0.52,
-      "src": "est"
-    },
-    "wholemeal flour": {
-      "kcal": 310,
-      "protein": 12.6,
-      "carbs": 60,
-      "sugar": 2,
-      "fat": 2.2,
-      "sat": 0.3,
-      "fibre": 9,
-      "salt": 0,
-      "ml": 0.52,
-      "src": "est"
-    }
-  },
-  "foods": [],
-  "combos": [],
-  "bakes": {}
+/* =========================================================================
+ * Food tracker
+ *
+ * Files in the repo:
+ *   Nutrition.json          — targets, nutrition per 100 g for recipe
+ *                             ingredients, saved foods (My foods), combos,
+ *                             and how many slices each bake makes.
+ *   FoodLog-YYYY-MM.json    — one file per month: what was eaten each day.
+ *
+ * Dinners come from the Dinners planner: today's planned dinner is shown and
+ * counted as "planned", and the morning after it's logged for you unless you
+ * tapped "Didn't have it". Packaged food comes from a barcode scan (Open Food
+ * Facts), a search, or the label typed in by hand.
+ * ========================================================================= */
+
+const NU_PATH = "Nutrition.json";
+const NU_KEYS = ["kcal", "protein", "carbs", "sugar", "fat", "sat", "fibre", "salt"];
+const NU_LABEL = {kcal: "Calories", protein: "Protein", carbs: "Carbs", sugar: "Sugar",
+  fat: "Fat", sat: "Saturates", fibre: "Fibre", salt: "Salt"};
+const NU_LIMIT = {sugar: true, sat: true, salt: true};         // targets that are a maximum
+const NU_MEALS = ["breakfast", "lunch", "dinner", "snacks"];
+const NU_MEAL_LABEL = {breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner", snacks: "Snacks"};
+const NU_SPOON = {ml: 1, l: 1000, tsp: 5, tbsp: 15, cups: 250};
+const NU_PIECE_DEFAULT = {clove: 5, pinch: 0.4, handful: 30};
+const NU_SERVE_LABELS = ["pack", "serving", "item", "bar", "bottle", "can", "slice", "portion", "pot", "bag"];
+const NU_OFF = "https://world.openfoodfacts.org";
+const NU_OFF_FIELDS = "code,product_name,product_name_en,generic_name,brands,quantity,product_quantity,product_quantity_unit,serving_size,serving_quantity,nutriments";
+
+let nuData = {version: 1, targets: {}, ingredients: {}, foods: [], combos: [], bakes: {}};
+let nuSha = null;
+let nuLogs = {};           // "2027-01" -> {days: {"2027-01-05": {entries: [], auto: "logged"|"skip"}}}
+let nuLogSha = {};
+let nuSaveTimers = {};
+let nuLoaded = false;
+let nuDate = null;         // the day being shown (ISO)
+let nuScanReader = null;   // live ZXing reader while scanning
+
+/* ---------------- Small helpers ---------------- */
+
+function nuIso(d){ return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+function nuFromIso(iso){ const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); }
+function nuToday(){ return nuIso(new Date()); }
+function nuAddDays(iso, n){ const d = nuFromIso(iso); d.setDate(d.getDate() + n); return nuIso(d); }
+function nuMonday(iso){ const d = nuFromIso(iso); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return nuIso(d); }
+function nuMonthOf(iso){ return iso.slice(0, 7); }
+function nuLogPath(month){ return `FoodLog-${month}.json`; }
+function nuId(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function nuZero(){ const o = {}; NU_KEYS.forEach(k => o[k] = 0); return o; }
+function nuScale(n, f){ const o = {}; NU_KEYS.forEach(k => o[k] = (Number(n && n[k]) || 0) * f); return o; }
+function nuAddTo(t, n, f = 1){ NU_KEYS.forEach(k => t[k] += (Number(n && n[k]) || 0) * f); return t; }
+function nuNum(v){ const x = parseFloat(String(v ?? "").replace(",", ".")); return isFinite(x) ? x : null; }
+function nuRound(v, k){
+  if(k === "kcal") return Math.round(v);
+  if(k === "salt") return Math.round(v * 100) / 100;
+  return Math.round(v * 10) / 10;
 }
+function nuFmt(v, k){
+  const r = nuRound(v, k);
+  return k === "kcal" ? `${r.toLocaleString("en-GB")} kcal` : `${r} g`;
+}
+function nuEsc(s){ return typeof escapeHtml === "function" ? escapeHtml(s) : String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c])); }
+function nuPretty(iso){
+  const d = nuFromIso(iso);
+  const today = nuToday();
+  const rel = iso === today ? "Today" : iso === nuAddDays(today, -1) ? "Yesterday" : iso === nuAddDays(today, 1) ? "Tomorrow" : null;
+  const txt = d.toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short"});
+  return rel ? `${rel} · ${txt}` : txt;
+}
+function nuCanon(name){ return typeof canonicalName === "function" ? canonicalName(name) : String(name || "").trim().toLowerCase(); }
+function nuNorm(name){ return String(name || "").trim().toLowerCase().replace(/\s+/g, " "); }
+
+/* ---------------- Loading and saving ---------------- */
+
+function nuNormaliseData(raw){
+  const d = raw && typeof raw === "object" ? raw : {};
+  return {
+    version: 1,
+    startedOn: typeof d.startedOn === "string" ? d.startedOn : undefined,
+    targets: d.targets && typeof d.targets === "object" ? d.targets : {},
+    ingredients: d.ingredients && typeof d.ingredients === "object" ? d.ingredients : {},
+    foods: Array.isArray(d.foods) ? d.foods : [],
+    combos: Array.isArray(d.combos) ? d.combos : [],
+    bakes: d.bakes && typeof d.bakes === "object" ? d.bakes : {}
+  };
+}
+
+async function nuFetchMonth(month){
+  const f = await getGithubFile(nuLogPath(month));
+  nuLogSha[month] = f ? f.sha : null;
+  let log = {days: {}};
+  if(f){
+    try{ log = JSON.parse(f.text); }catch(e){ throw new Error(`${nuLogPath(month)} is not valid JSON`); }
+  }
+  if(!log.days || typeof log.days !== "object") log.days = {};
+  nuLogs[month] = log;
+}
+
+async function nuFetchAll(){
+  const today = nuToday();
+  const months = [...new Set([nuMonthOf(nuAddDays(today, -20)), nuMonthOf(today)])];
+  const [data] = await Promise.all([getGithubFile(NU_PATH), ...months.map(nuFetchMonth)]);
+  nuSha = data ? data.sha : null;
+  try{ nuData = nuNormaliseData(data ? JSON.parse(data.text) : null); }
+  catch(e){ throw new Error("Nutrition.json is not valid JSON"); }
+  nuLoaded = true;
+  nuFinalisePastDinners();
+  if(typeof currentView !== "undefined" && currentView === "food") renderFood();
+}
+
+// Months older than the ones loaded at start are fetched when you go back to them.
+async function nuEnsureMonth(iso){
+  const m = nuMonthOf(iso);
+  if(nuLogs[m]) return;
+  nuLogs[m] = {days: {}};                       // placeholder while it loads
+  try{ await nuFetchMonth(m); }catch(e){ setStatus("err", `Couldn't load ${nuLogPath(m)}`); }
+  if(currentView === "food") renderFood();
+}
+
+async function nuPush(path, obj, shaKey, message){
+  setStatus("busy", "Saving…");
+  const getSha = () => shaKey === "data" ? nuSha : nuLogSha[shaKey];
+  const setSha = v => { if(shaKey === "data") nuSha = v; else nuLogSha[shaKey] = v; };
+  try{
+    const body = {message, content: b64EncodeUtf8(JSON.stringify(obj, null, 2) + "\n"), branch: BRANCH};
+    if(getSha()) body.sha = getSha();
+    const send = () => fetch(apiUrl(path), {method: "PUT", headers: authHeaders(), body: JSON.stringify(body)});
+    let res = await send();
+    if(res.status === 409 || res.status === 422){
+      const fresh = await fetch(apiUrl(path), {headers: authHeaders()});
+      if(fresh.ok){ setSha((await fresh.json()).sha); body.sha = getSha(); }
+      res = await send();
+    }
+    if(!res.ok) throw new Error(`GitHub error ${res.status}`);
+    setSha((await res.json()).content.sha);
+    setStatus("ok", "Synced");
+    return true;
+  }catch(e){
+    setStatus("err", `${path} save failed`);
+    return false;
+  }
+}
+
+// which: "data" or a month ("2027-01").
+function nuQueueSave(which, message){
+  clearTimeout(nuSaveTimers[which]);
+  nuSaveTimers[which] = setTimeout(() => {
+    if(which === "data") nuPush(NU_PATH, nuData, "data", message);
+    else nuPush(nuLogPath(which), nuLogs[which], which, message);
+  }, 700);
+}
+
+function nuSnapshot(){ return JSON.parse(JSON.stringify({data: nuData, logs: nuLogs})); }
+function nuRestore(snap){
+  if(!snap) return;
+  if(JSON.stringify(snap.data) !== JSON.stringify(nuData)){ nuData = snap.data; nuQueueSave("data", "Undo"); }
+  Object.keys(snap.logs).forEach(m => {
+    if(JSON.stringify(snap.logs[m]) !== JSON.stringify(nuLogs[m])){ nuLogs[m] = snap.logs[m]; nuQueueSave(m, "Undo"); }
+  });
+  if(currentView === "food") renderFood();
+}
+function nuUndoPoint(label){ if(typeof pushUndo === "function") pushUndo(label); }
+
+/* ---------------- The log ---------------- */
+
+function nuDay(iso, create){
+  const m = nuMonthOf(iso);
+  if(!nuLogs[m]){ if(!create) return null; nuLogs[m] = {days: {}}; }
+  const days = nuLogs[m].days;
+  if(!days[iso]){ if(!create) return null; days[iso] = {entries: []}; }
+  if(!Array.isArray(days[iso].entries)) days[iso].entries = [];
+  return days[iso];
+}
+function nuSaveDay(iso, message){ nuQueueSave(nuMonthOf(iso), message); }
+function nuEntryN(e){ return nuScale(e.u, Number(e.qty) || 0); }
+
+function nuMarkStarted(){
+  if(nuData.startedOn) return;
+  nuData.startedOn = nuToday();
+  nuQueueSave("data", "Start food tracking");
+}
+
+function nuAddEntry(iso, entry, message){
+  nuMarkStarted();
+  const day = nuDay(iso, true);
+  day.entries.push(Object.assign({id: nuId()}, entry));
+  nuSaveDay(iso, message || `Ate ${entry.name}`);
+}
+
+/* ---------------- Nutrition of ingredients and recipes ---------------- */
+
+// The nutrition record for a recipe ingredient (per 100 g), or null.
+function nuIngredient(name){
+  const ing = nuData.ingredients;
+  const n = nuNorm(name);
+  const canon = nuCanon(name);
+  const tries = [canon, n, n.replace(/ies$/, "y"), n.replace(/es$/, ""), n.replace(/s$/, ""),
+    n.replace(/^(fresh|frozen|ground|dried|chopped|minced|grated|large|small|medium) /, ""),
+    n.replace(/ (paste|sauce|fillets?|steaks?)$/, "")];
+  for(const t of tries) if(t && ing[t]) return {key: t, d: ing[t]};
+  for(const k of Object.keys(ing)) if(nuCanon(k) === canon) return {key: k, d: ing[k]};
+  return null;
+}
+
+// Grams of an amount of an ingredient, or null if we can't tell.
+function nuGrams(name, qty, unit, d){
+  unit = unit || "pcs";
+  if(unit === "g") return qty;
+  if(unit === "kg") return qty * 1000;
+  if(unit in NU_SPOON) return qty * NU_SPOON[unit] * ((d && Number(d.ml)) || 1);
+  if(unit === "pcs" && typeof portionOf === "function"){
+    const p = portionOf(name);                 // the cupboard's "1 portion = 80 g"
+    if(p) return qty * p.qty * (p.unit === "kg" || p.unit === "l" ? 1000 : 1);
+  }
+  if(d && Number(d[unit]) > 0) return qty * Number(d[unit]);
+  if((unit === "tin" || unit === "pack") && d && Number(d.pcs) > 0) return qty * Number(d.pcs);
+  if(NU_PIECE_DEFAULT[unit]) return qty * NU_PIECE_DEFAULT[unit];
+  return null;
+}
+
+// Totals for a list of recipe ingredients. serves multiplies "per portion" lines.
+function nuRecipeTotals(ingredients, serves = 1){
+  const n = nuZero();
+  const missing = [];
+  (ingredients || []).forEach(i => {
+    const q = (Number(i.quantity) || 0) * (i.perPortion ? serves : 1);
+    if(!q) return;                                   // "to taste"
+    const f = nuIngredient(i.name);
+    if(!f){ missing.push({name: i.name, unit: i.unit, why: "no data"}); return; }
+    const g = nuGrams(i.name, q, i.unit, f.d);
+    if(g === null){ missing.push({name: i.name, unit: i.unit, key: f.key, why: "weight"}); return; }
+    nuAddTo(n, f.d, g / 100);
+  });
+  return {n, missing};
+}
+
+function nuDinnerPortion(din){
+  const serves = Number(din.serves) || 1;
+  const r = nuRecipeTotals(din.ingredients, serves);
+  return {n: nuScale(r.n, 1 / serves), missing: r.missing};
+}
+
+function nuBakeSlices(name){ return Number(nuData.bakes[name]) || 12; }
+function nuBakeSlice(recipe){
+  const r = nuRecipeTotals(recipe.ingredients);
+  return {n: nuScale(r.n, 1 / nuBakeSlices(recipe.name)), missing: r.missing};
+}
+
+function nuLine(n, keys = ["kcal", "protein", "carbs", "fat", "fibre"]){
+  return keys.map(k => k === "kcal" ? nuFmt(n.kcal, "kcal") : `${nuFmt(n[k], k)} ${NU_LABEL[k].toLowerCase()}`).join(" · ");
+}
+function nuMissingText(missing){
+  if(!missing.length) return "";
+  const names = [...new Set(missing.map(m => m.name))];
+  return `Not counted: ${names.join(", ")} (no nutrition data yet)`;
+}
+
+// Shown on a dinner's recipe in the Dinners tab.
+function nuDinnerHtml(din){
+  if(!nuLoaded) return "";
+  const p = nuDinnerPortion(din);
+  return `<p class="nu-recipe-line"><b>Per portion:</b> ${nuEsc(nuLine(p.n))}</p>` +
+    (p.missing.length ? `<p class="nu-recipe-miss">${nuEsc(nuMissingText(p.missing))}</p>` : "");
+}
+
+// Shown on a baking recipe in the Recipes tab.
+function nuBakeBlock(recipe){
+  const block = document.createElement("div");
+  block.className = "recipe-block nu-bake";
+  if(!nuLoaded) return block;
+  const slices = nuBakeSlices(recipe.name);
+  const p = nuBakeSlice(recipe);
+  block.innerHTML = `<div class="recipe-block-title">Nutrition</div>
+    <p class="nu-recipe-line"><b>Per slice</b> (makes <button type="button" class="nu-slices-btn">${slices} slices</button>): ${nuEsc(nuLine(p.n))}</p>
+    ${p.missing.length ? `<p class="nu-recipe-miss">${nuEsc(nuMissingText(p.missing))}</p>` : ""}`;
+  block.querySelector(".nu-slices-btn").onclick = ev => {
+    ev.stopPropagation();
+    const v = prompt(`How many slices does ${recipe.name} make?`, String(slices));
+    const n = Math.round(nuNum(v) || 0);
+    if(n > 0 && n !== slices){
+      nuUndoPoint(`slices for ${recipe.name}`);
+      nuData.bakes[recipe.name] = n;
+      nuQueueSave("data", `${recipe.name}: ${n} slices`);
+      if(typeof renderRecipes === "function") renderRecipes();
+    }
+  };
+  return block;
+}
+
+/* ---------------- Planned dinners ---------------- */
+
+// The dinner planned for a date (cooked or leftovers), or null.
+function nuPlannedDinner(iso){
+  if(typeof dnPlans === "undefined" || !dnPlans || !Array.isArray(dnPlans.weeks)) return null;
+  const week = dnPlans.weeks.find(w => w.start === nuMonday(iso));
+  if(!week) return null;
+  const idx = Math.round((nuFromIso(iso) - nuFromIso(week.start)) / 86400000);
+  const day = week.days[idx];
+  if(!day || day.skipped || !day.dinner || (day.mode !== "cook" && day.mode !== "leftover")) return null;
+  const din = (typeof dnByName === "function" ? dnByName() : new Map()).get(day.dinner);
+  return din ? {din, leftover: day.mode === "leftover"} : null;
+}
+
+function nuDinnerEntry(plan, qty = 1){
+  const p = nuDinnerPortion(plan.din);
+  return {meal: "dinner", kind: "dinner", ref: plan.din.name, name: plan.din.name,
+    unit: "portion", qty, u: p.n, planned: true};
+}
+
+// The morning after, a planned dinner you didn't skip counts as eaten.
+function nuFinalisePastDinners(){
+  if(!nuData.startedOn) return;
+  const today = nuToday();
+  let iso = nuData.startedOn > nuAddDays(today, -20) ? nuData.startedOn : nuAddDays(today, -20);
+  const changed = new Set();
+  for(; iso < today; iso = nuAddDays(iso, 1)){
+    if(!nuLogs[nuMonthOf(iso)]) continue;
+    const day = nuDay(iso, false);
+    if(day && day.auto) continue;
+    const plan = nuPlannedDinner(iso);
+    if(!plan) continue;
+    const d = nuDay(iso, true);
+    if(!d.entries.some(e => e.kind === "dinner")) d.entries.push(Object.assign({id: nuId()}, nuDinnerEntry(plan)));
+    d.auto = "logged";
+    changed.add(nuMonthOf(iso));
+  }
+  changed.forEach(m => nuQueueSave(m, "Log planned dinners"));
+}
+
+/* ---------------- Day totals ---------------- */
+
+// Entries for a day, with today's/future planned dinner added as "pending".
+function nuDayEntries(iso){
+  const day = nuDay(iso, false);
+  const list = day ? day.entries.slice() : [];
+  const pending = (!day || !day.auto) && !list.some(e => e.kind === "dinner") && iso >= nuToday() ? nuPlannedDinner(iso) : null;
+  if(pending) list.push(Object.assign({id: "pending", pending: true}, nuDinnerEntry(pending)));
+  return list;
+}
+function nuDayTotal(iso){
+  const t = nuZero();
+  nuDayEntries(iso).forEach(e => nuAddTo(t, nuEntryN(e)));
+  return t;
+}
+
+/* ---------------- Searching what you can log ---------------- */
+
+function nuFood(id){ return nuData.foods.find(f => f.id === id) || null; }
+function nuCombo(id){ return nuData.combos.find(c => c.id === id) || null; }
+function nuFoodTitle(f){ return f.brand ? `${f.name} (${f.brand})` : f.name; }
+function nuServeText(f){
+  const s = f.serve || {label: "serving"};
+  return s.g ? `1 ${s.label} (${Math.round(s.g)} g)` : `1 ${s.label}`;
+}
+
+function nuCandidates(){
+  const out = [];
+  nuData.combos.forEach(c => {
+    const n = nuComboTotal(c);
+    out.push({type: "combo", ref: c.id, name: c.name, sub: `Combo · ${c.items.length} items · ${nuFmt(n.kcal, "kcal")}`});
+  });
+  nuData.foods.forEach(f => out.push({type: "food", ref: f.id, name: nuFoodTitle(f),
+    sub: `${nuServeText(f)} · ${nuFmt((f.per || {}).kcal || 0, "kcal")}`}));
+  if(typeof dnData !== "undefined") dnData.dinners.forEach(d => out.push({type: "dinner", ref: d.name, name: d.name,
+    sub: `Dinner · 1 portion · ${nuFmt(nuDinnerPortion(d).n.kcal, "kcal")}`}));
+  if(typeof recipes !== "undefined") recipes.forEach(r => out.push({type: "bake", ref: r.name, name: r.name,
+    sub: `Bake · 1 slice · ${nuFmt(nuBakeSlice(r).n.kcal, "kcal")}`}));
+  Object.keys(nuData.ingredients).sort().forEach(k => out.push({type: "ingredient", ref: k,
+    name: k.replace(/^./, c => c.toUpperCase()), sub: `Ingredient · per 100 g · ${nuFmt(nuData.ingredients[k].kcal || 0, "kcal")}`}));
+  return out;
+}
+
+function nuRecent(limit = 12){
+  const seen = new Set();
+  const out = [];
+  const days = [];
+  Object.values(nuLogs).forEach(l => Object.entries(l.days || {}).forEach(([iso, d]) => days.push([iso, d])));
+  days.sort((a, b) => a[0] < b[0] ? 1 : -1);
+  for(const [, d] of days){
+    for(const e of (d.entries || []).slice().reverse()){
+      if(e.kind === "quick" || !e.ref) continue;
+      const type = e.kind === "food" ? "food" : e.kind;
+      if(type === "food" && !nuFood(e.ref)) continue;
+      const key = type + "|" + e.ref;
+      if(seen.has(key)) continue;
+      seen.add(key);
+      out.push({type, ref: e.ref, name: e.name, sub: "Recent"});
+      if(out.length >= limit) return out;
+    }
+  }
+  return out;
+}
+
+function nuComboTotal(c){
+  const t = nuZero();
+  c.items.forEach(it => { const f = nuFood(it.food); if(f) nuAddTo(t, nuFoodUnitN(f, it.unit), it.qty); });
+  return t;
+}
+
+// Nutrition of one unit of a food: "serve" (one pack/serving) or "g".
+function nuFoodUnitN(f, unit){
+  if(unit === "g") return f.per100 ? nuScale(f.per100, 1 / 100) : nuScale(f.per, 1 / ((f.serve && f.serve.g) || 100));
+  return f.per || (f.per100 && f.serve && f.serve.g ? nuScale(f.per100, f.serve.g / 100) : nuZero());
+}
+
+/* ---------------- Barcode lookups (Open Food Facts) ---------------- */
+
+function nuFromOff(p, code){
+  if(!p) return null;
+  const m = p.nutriments || {};
+  const pick = (...keys) => { for(const k of keys){ const v = nuNum(m[k]); if(v !== null) return v; } return null; };
+  let kcal = pick("energy-kcal_100g");
+  if(kcal === null){ const kj = pick("energy-kj_100g", "energy_100g"); if(kj !== null) kcal = kj / 4.184; }
+  const per100 = {kcal, protein: pick("proteins_100g"), carbs: pick("carbohydrates_100g"), sugar: pick("sugars_100g"),
+    fat: pick("fat_100g"), sat: pick("saturated-fat_100g"), fibre: pick("fiber_100g"), salt: pick("salt_100g")};
+  const hasValues = NU_KEYS.some(k => per100[k] !== null);
+  const packG = nuNum(p.product_quantity);
+  const servingG = nuNum(p.serving_quantity);
+  const unitIsMl = /ml|l/i.test(p.product_quantity_unit || "") && !/g/i.test(p.product_quantity_unit || "");
+  return {
+    barcode: code || p.code || "",
+    name: (p.product_name_en || p.product_name || p.generic_name || "").trim(),
+    brand: String(p.brands || "").split(",")[0].trim(),
+    per100: hasValues ? per100 : null,
+    packG: packG && packG < 5000 ? packG : null,
+    servingG: servingG && servingG < 5000 ? servingG : null,
+    servingText: p.serving_size || "",
+    quantityText: p.quantity || "",
+    liquid: unitIsMl
+  };
+}
+
+async function nuOffProduct(code){
+  const res = await fetch(`${NU_OFF}/api/v2/product/${encodeURIComponent(code)}.json?fields=${NU_OFF_FIELDS}`);
+  if(res.status === 404) return null;
+  if(!res.ok) throw new Error(`Open Food Facts error ${res.status}`);
+  const j = await res.json();
+  if(!j.product || j.status === 0) return null;
+  return nuFromOff(j.product, code);
+}
+
+async function nuOffSearch(q){
+  const url = `${NU_OFF}/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=20` +
+    `&tagtype_0=countries&tag_contains_0=contains&tag_0=united-kingdom&fields=${NU_OFF_FIELDS}`;
+  const res = await fetch(url);
+  if(!res.ok) throw new Error(`Open Food Facts error ${res.status}`);
+  const j = await res.json();
+  return (j.products || []).map(p => nuFromOff(p)).filter(p => p && p.name && p.per100);
+}
+
+/* ---------------- Barcode reader (ZXing, loaded only when needed) ---------------- */
+
+function nuLoadZXing(){
+  if(window.ZXing) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "zxing.min.js";
+    s.onload = () => resolve();
+    s.onerror = () => reject(new Error("Couldn't load the barcode reader (zxing.min.js)"));
+    document.head.appendChild(s);
+  });
+}
+function nuNewReader(){
+  const Z = window.ZXing;
+  const hints = new Map();
+  hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.EAN_13, Z.BarcodeFormat.EAN_8,
+    Z.BarcodeFormat.UPC_A, Z.BarcodeFormat.UPC_E]);
+  hints.set(Z.DecodeHintType.TRY_HARDER, true);
+  return new Z.BrowserMultiFormatReader(hints, 250);
+}
+// Reads frames from the camera every 200 ms until a barcode is found.
+async function nuStartLiveScan(video, onCode){
+  const Z = window.ZXing;
+  const stream = await navigator.mediaDevices.getUserMedia({audio: false,
+    video: {facingMode: {ideal: "environment"}, width: {ideal: 1280}, height: {ideal: 720}}});
+  video.setAttribute("playsinline", "");
+  video.muted = true;
+  video.srcObject = stream;
+  try{ await video.play(); }catch(e){ /* autoplay is allowed for muted video */ }
+  const reader = new Z.MultiFormatReader();
+  const hints = new Map();
+  hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.EAN_13, Z.BarcodeFormat.EAN_8, Z.BarcodeFormat.UPC_A, Z.BarcodeFormat.UPC_E]);
+  hints.set(Z.DecodeHintType.TRY_HARDER, true);
+  reader.setHints(hints);
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d", {willReadFrequently: true});
+  let stopped = false, timer = null;
+  const stop = () => {
+    stopped = true;
+    clearTimeout(timer);
+    stream.getTracks().forEach(t => t.stop());
+    video.srcObject = null;
+  };
+  const tick = () => {
+    if(stopped) return;
+    const w = video.videoWidth, h = video.videoHeight;
+    if(video.readyState >= 2 && w && h){
+      // The middle band of the picture, where the on-screen box is.
+      const sw = Math.round(w * 0.9), sh = Math.round(h * 0.6);
+      canvas.width = sw; canvas.height = sh;
+      ctx.drawImage(video, (w - sw) / 2, (h - sh) / 2, sw, sh, 0, 0, sw, sh);
+      try{
+        const bmp = new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(canvas)));
+        const res = reader.decodeWithState(bmp);
+        if(res && res.getText()){ stop(); onCode(res.getText()); return; }
+      }catch(e){ /* nothing found in this frame */ }
+    }
+    timer = setTimeout(tick, 200);
+  };
+  timer = setTimeout(tick, 150);
+  return {reset: stop};
+}
+
+function nuStopScan(){
+  if(nuScanReader){ try{ nuScanReader.reset(); }catch(e){} nuScanReader = null; }
+}
+
+// Shrinks a photo (iPhone photos are 12 MP) and reads a barcode from it.
+async function nuDecodePhoto(file){
+  await nuLoadZXing();
+  const url = URL.createObjectURL(file);
+  try{
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    const tries = [1600, 1000, 2400];
+    for(const max of tries){
+      const scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.naturalWidth * scale);
+      c.height = Math.round(img.naturalHeight * scale);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      try{
+        const r = await nuNewReader().decodeFromImageUrl(c.toDataURL("image/jpeg", 0.92));
+        if(r) return r.getText();
+      }catch(e){ /* try the next size */ }
+    }
+    return null;
+  }finally{ URL.revokeObjectURL(url); }
+}
+
+/* ---------------- The Food tab ---------------- */
+
+function nuDefaultMeal(){
+  if(nuDate !== nuToday()) return "snacks";
+  const h = new Date().getHours();
+  return h < 11 ? "breakfast" : h < 15 ? "lunch" : h >= 17 && h < 22 ? "dinner" : "snacks";
+}
+
+function nuBar(value, target, limit){
+  if(!target) return "";
+  const pct = Math.min(100, value / target * 100);
+  const cls = limit ? (value > target ? "over" : "") : (value >= target ? "met" : "");
+  return `<div class="nu-bar ${cls}"><i style="width:${pct.toFixed(1)}%"></i></div>`;
+}
+
+function renderFood(){
+  const host = document.getElementById("nuBody");
+  if(!host) return;
+  if(!nuDate) nuDate = nuToday();
+  document.getElementById("nuDateLabel").textContent = nuPretty(nuDate);
+  if(!nuLoaded){ host.innerHTML = `<div class="empty">Loading…</div>`; return; }
+  if(!nuLogs[nuMonthOf(nuDate)]) nuEnsureMonth(nuDate);
+  const startOfWeek = nuMonday(nuDate);
+  if(!nuLogs[nuMonthOf(startOfWeek)]) nuEnsureMonth(startOfWeek);
+
+  const entries = nuDayEntries(nuDate);
+  const total = nuDayTotal(nuDate);
+  const t = nuData.targets || {};
+  const hasTargets = NU_KEYS.some(k => Number(t[k]) > 0);
+  const pending = entries.find(e => e.pending);
+
+  const kcalT = Number(t.kcal) || 0;
+  const left = kcalT ? kcalT - total.kcal : null;
+  const macroRow = k => {
+    const tv = Number(t[k]) || 0;
+    return `<div class="nu-macro"><div class="nu-macro-top"><span>${NU_LABEL[k]}</span>
+      <span>${nuFmt(total[k], k)}${tv ? ` <small>/ ${nuFmt(tv, k)}${NU_LIMIT[k] ? " max" : ""}</small>` : ""}</span></div>
+      ${nuBar(total[k], tv, NU_LIMIT[k])}</div>`;
+  };
+
+  let html = `<div class="nu-card nu-summary">
+    <div class="nu-kcal"><span class="big">${Math.round(total.kcal).toLocaleString("en-GB")}</span>
+      <span class="of">${kcalT ? `/ ${kcalT.toLocaleString("en-GB")} kcal` : "kcal"}</span>
+      ${left !== null ? `<span class="left ${left < 0 ? "over" : ""}">${Math.abs(Math.round(left)).toLocaleString("en-GB")} ${left < 0 ? "over" : "left"}</span>` : ""}</div>
+    ${nuBar(total.kcal, kcalT, false)}
+    <div class="nu-macros">${["protein", "carbs", "fat", "fibre"].map(macroRow).join("")}</div>
+    <div class="nu-macros minor">${["sugar", "sat", "salt"].map(macroRow).join("")}</div>
+    ${pending ? `<p class="nu-note">Includes the planned dinner (${nuEsc(pending.name)})</p>` : ""}
+    ${hasTargets ? "" : `<button type="button" class="nu-link" data-act="targets">Set daily targets</button>`}
+  </div>`;
+
+  const day = nuDay(nuDate, false);
+  NU_MEALS.forEach(meal => {
+    const list = entries.filter(e => e.meal === meal);
+    const mt = nuZero(); list.forEach(e => nuAddTo(mt, nuEntryN(e)));
+    const skipped = meal === "dinner" && day && day.auto === "skip" && nuPlannedDinner(nuDate);
+    const foodsInMeal = list.filter(e => e.kind === "food" && nuFood(e.ref));
+    html += `<div class="nu-meal">
+      <div class="nu-meal-head"><span class="t">${NU_MEAL_LABEL[meal]}</span>
+        <span class="k">${list.length ? nuFmt(mt.kcal, "kcal") : ""}</span>
+        <button type="button" class="nu-meal-add" data-act="add" data-meal="${meal}" aria-label="Add to ${NU_MEAL_LABEL[meal]}">+</button></div>
+      ${list.map(e => nuEntryRow(e)).join("")}
+      ${skipped ? `<div class="nu-skipped">Skipped the planned dinner · <button type="button" class="nu-link" data-act="unskip">undo</button></div>` : ""}
+      ${foodsInMeal.length >= 2 ? `<button type="button" class="nu-link nu-combo-link" data-act="savecombo" data-meal="${meal}">Save ${NU_MEAL_LABEL[meal].toLowerCase()} as a combo</button>` : ""}
+    </div>`;
+  });
+
+  html += nuWeekHtml();
+  html += `<div class="nu-links">
+    <button type="button" data-act="targets">Targets</button>
+    <button type="button" data-act="foods">My foods &amp; combos</button>
+    <button type="button" data-act="data">Ingredient nutrition</button></div>`;
+  host.innerHTML = html;
+}
+
+function nuEntryRow(e){
+  const n = nuEntryN(e);
+  const amount = e.unit === "g" ? `${nuRound(e.qty, "protein")} g` : `${nuRound(e.qty, "protein")} ${e.unit}${Number(e.qty) === 1 || /s$/.test(e.unit) ? "" : "s"}`;
+  let gap = null;
+  if(e.kind === "dinner" && typeof dnByName === "function"){
+    const din = dnByName().get(e.ref);
+    const miss = din ? nuDinnerPortion(din).missing.length : 0;
+    if(miss) gap = `${miss} ingredient${miss === 1 ? "" : "s"} not counted`;
+  }
+  const sub = [amount, e.combo ? e.combo : null, e.pending ? "planned" : null, gap].filter(Boolean).join(" · ");
+  return `<div class="nu-entry ${e.pending ? "pending" : ""}" data-act="${e.pending ? "" : "entry"}" data-id="${e.id}">
+    <div class="nm">${nuEsc(e.name)}<small>${nuEsc(sub)}</small></div>
+    <div class="kc">${nuFmt(n.kcal, "kcal")}<small>${nuFmt(n.protein, "protein")} protein</small></div>
+    ${e.pending ? `<div class="nu-pending-btns"><button type="button" data-act="hadit">Had it</button><button type="button" data-act="skipdinner">Didn't have it</button></div>` : ""}
+  </div>`;
+}
+
+function nuWeekHtml(){
+  const start = nuMonday(nuDate);
+  const t = nuData.targets || {};
+  const kcalT = Number(t.kcal) || 0;
+  const today = nuToday();
+  let logged = 0;
+  const avg = nuZero();
+  const cols = [];
+  for(let i = 0; i < 7; i++){
+    const iso = nuAddDays(start, i);
+    const day = nuDay(iso, false);
+    const has = day && day.entries.length > 0;
+    const tot = iso > today ? nuZero() : nuDayTotal(iso);       // future days only hold plans
+    if(has && iso <= today){ logged++; nuAddTo(avg, tot); }
+    const pct = kcalT ? Math.min(100, tot.kcal / kcalT * 100) : 0;
+    cols.push(`<button type="button" class="nu-wday ${iso === nuDate ? "sel" : ""} ${iso === today ? "today" : ""}" data-act="goto" data-date="${iso}">
+      <span class="d">${nuFromIso(iso).toLocaleDateString("en-GB", {weekday: "short"})}</span>
+      <span class="v">${tot.kcal ? Math.round(tot.kcal) : "–"}</span>
+      ${kcalT ? `<span class="wb"><i style="height:${pct.toFixed(0)}%" class="${tot.kcal > kcalT * 1.05 ? "over" : ""}"></i></span>` : ""}
+    </button>`);
+  }
+  const avgText = logged ? `Average over ${logged} logged day${logged === 1 ? "" : "s"}: ${nuLine(nuScale(avg, 1 / logged), ["kcal", "protein", "fibre"])}` : "Nothing logged this week yet";
+  return `<div class="nu-card nu-week"><div class="nu-week-cols">${cols.join("")}</div><p class="nu-note">${nuEsc(avgText)}</p></div>`;
+}
+
+/* ---------------- Modal ---------------- */
+
+function nuModalEl(){ return document.getElementById("nuModal"); }
+function nuOpen(html, wire){
+  nuStopScan();
+  const m = nuModalEl();
+  const box = m.querySelector(".modal");
+  box.innerHTML = html;
+  m.classList.remove("hidden");
+  box.scrollTop = 0;
+  if(wire) wire(box);
+}
+function nuClose(){ nuStopScan(); nuModalEl().classList.add("hidden"); }
+function nuMealSelect(meal){
+  return `<select class="nu-meal-sel">${NU_MEALS.map(m => `<option value="${m}" ${m === meal ? "selected" : ""}>${NU_MEAL_LABEL[m]}</option>`).join("")}</select>`;
+}
+function nuPreview(n){ return `<div class="nu-preview">${nuEsc(nuLine(n, ["kcal", "protein", "carbs", "fat", "fibre"]))}<small>${nuEsc(nuLine(n, ["sugar", "sat", "salt"]).replace("saturates", "sat fat"))}</small></div>`; }
+
+/* --- Add: search your foods --- */
+
+function nuShowAdd(meal, query = ""){
+  meal = meal || nuDefaultMeal();
+  nuOpen(`<h2>Add to ${nuMealSelect(meal)}</h2>
+    <p class="hint">${nuEsc(nuPretty(nuDate))}</p>
+    <div class="nu-tools">
+      <button type="button" data-act="scan">Scan barcode</button>
+      <button type="button" data-act="label">Enter from label</button>
+      <button type="button" data-act="quick">Quick calories</button>
+    </div>
+    <input type="search" class="nu-search" placeholder="Search your foods, combos, dinners, bakes" value="${nuEsc(query)}" autocomplete="off">
+    <div class="nu-results"></div>
+    <div class="modal-actions"><button type="button" class="btn-secondary" data-act="close">Close</button></div>`, box => {
+    const input = box.querySelector(".nu-search");
+    const getMeal = () => box.querySelector(".nu-meal-sel").value;
+    const draw = () => {
+      const q = nuNorm(input.value);
+      let list;
+      if(!q){
+        const recent = nuRecent();
+        const combos = nuCandidates().filter(c => c.type === "combo" && !recent.some(r => r.type === "combo" && r.ref === c.ref));
+        list = [...combos, ...recent];
+      }else{
+        const words = q.split(" ");
+        list = nuCandidates().filter(c => words.every(w => nuNorm(c.name).includes(w)))
+          .sort((a, b) => (nuNorm(a.name).startsWith(q) ? 0 : 1) - (nuNorm(b.name).startsWith(q) ? 0 : 1)).slice(0, 40);
+      }
+      const res = box.querySelector(".nu-results");
+      res.innerHTML = (list.length ? list.map((c, i) => `<button type="button" class="nu-result" data-i="${i}">
+          <span>${nuEsc(c.name)}</span><small>${nuEsc(c.sub)}</small></button>`).join("")
+        : `<p class="nu-empty">${q ? "Nothing saved matches." : "Foods you log will show here for one-tap adding."}</p>`) +
+        (q.length >= 3 ? `<button type="button" class="nu-link nu-online-btn">Search Open Food Facts for “${nuEsc(input.value.trim())}”</button>` : "");
+      res.querySelectorAll(".nu-result").forEach(b => b.onclick = () => nuShowAmount(list[Number(b.dataset.i)], getMeal()));
+      const on = res.querySelector(".nu-online-btn");
+      if(on) on.onclick = () => nuShowOnline(input.value.trim(), getMeal());
+    };
+    input.oninput = draw;
+    draw();
+    box.querySelector('[data-act="scan"]').onclick = () => nuShowScan(getMeal());
+    box.querySelector('[data-act="label"]').onclick = () => nuShowFoodForm({}, getMeal());
+    box.querySelector('[data-act="quick"]').onclick = () => nuShowQuick(getMeal());
+    box.querySelector('[data-act="close"]').onclick = nuClose;
+  });
+}
+
+/* --- How much? --- */
+
+function nuShowAmount(c, meal){
+  let title = c.name, units = [], extra = "", defaultQty = 1;
+  if(c.type === "food"){
+    const f = nuFood(c.ref);
+    if(!f) return;
+    title = nuFoodTitle(f);
+    units.push({v: "serve", label: (f.serve && f.serve.label) || "serving", sub: f.serve && f.serve.g ? `${Math.round(f.serve.g)} g each` : ""});
+    if(f.per100 || (f.serve && f.serve.g)) units.push({v: "g", label: "g"});
+  }else if(c.type === "dinner"){
+    units.push({v: "portion", label: "portion"});
+  }else if(c.type === "bake"){
+    units.push({v: "slice", label: "slice"});
+    extra = `<div class="field"><label>This bake makes … slices</label><input type="number" class="nu-slices" min="1" step="1" inputmode="numeric" value="${nuBakeSlices(c.ref)}"></div>`;
+  }else if(c.type === "ingredient"){
+    const d = nuData.ingredients[c.ref];
+    const pcsG = nuGrams(c.ref, 1, "pcs", d);
+    units.push({v: "g", label: "g"});
+    if(pcsG) units.push({v: "pcs", label: "each", sub: `${Math.round(pcsG)} g`});
+    defaultQty = pcsG ? 1 : 100;
+    if(pcsG) units.reverse();
+  }else if(c.type === "combo"){
+    return nuShowComboAdd(c.ref, meal);
+  }
+
+  nuOpen(`<h2>${nuEsc(title)}</h2>
+    <div class="field"><label>Meal</label>${nuMealSelect(meal)}</div>
+    <div class="nu-amount">
+      <input type="number" class="nu-qty" min="0" step="any" inputmode="decimal" value="${defaultQty}">
+      <select class="nu-unit">${units.map(u => `<option value="${u.v}">${nuEsc(u.label)}${u.sub ? ` (${nuEsc(u.sub)})` : ""}</option>`).join("")}</select>
+    </div>
+    <div class="nu-quick-qty">${[0.5, 1, 1.5, 2].map(q => `<button type="button" data-q="${q}">${q}</button>`).join("")}</div>
+    ${extra}
+    <div class="nu-prev-host"></div>
+    <div class="modal-actions"><button type="button" class="btn-secondary" data-act="back">Back</button>
+      <button type="button" class="btn-primary" data-act="ok">Add</button></div>`, box => {
+    const qtyEl = box.querySelector(".nu-qty"), unitEl = box.querySelector(".nu-unit");
+    const build = () => nuBuildEntry(c, unitEl.value, nuNum(qtyEl.value) || 0, box);
+    const draw = () => { const e = build(); box.querySelector(".nu-prev-host").innerHTML = e ? nuPreview(nuEntryN(e)) : ""; };
+    unitEl.onchange = () => {
+      if(unitEl.value === "g" && (nuNum(qtyEl.value) || 0) < 10){
+        const f = c.type === "food" ? nuFood(c.ref) : null;
+        qtyEl.value = f && f.serve && f.serve.g ? Math.round(f.serve.g) : 100;
+      }else if(unitEl.value !== "g" && (nuNum(qtyEl.value) || 0) >= 10) qtyEl.value = 1;
+      draw();
+    };
+    qtyEl.oninput = draw;
+    const sl = box.querySelector(".nu-slices");
+    if(sl) sl.oninput = draw;
+    box.querySelectorAll(".nu-quick-qty button").forEach(b => b.onclick = () => {
+      const f = c.type === "food" ? nuFood(c.ref) : null;
+      const gBase = f && f.serve && f.serve.g ? f.serve.g : 100;
+      qtyEl.value = unitEl.value === "g" ? Math.round(Number(b.dataset.q) * gBase) : b.dataset.q;
+      draw();
+    });
+    box.querySelector('[data-act="back"]').onclick = () => nuShowAdd(box.querySelector(".nu-meal-sel").value);
+    box.querySelector('[data-act="ok"]').onclick = () => {
+      const e = build();
+      if(!e || !(e.qty > 0)) return;
+      nuUndoPoint(`add ${e.name}`);
+      if(c.type === "bake" && sl){
+        const n = Math.round(nuNum(sl.value) || 0);
+        if(n > 0 && n !== nuBakeSlices(c.ref)){ nuData.bakes[c.ref] = n; nuQueueSave("data", `${c.ref}: ${n} slices`); }
+      }
+      e.meal = box.querySelector(".nu-meal-sel").value;
+      nuAddEntry(nuDate, e);
+      nuClose();
+      renderFood();
+    };
+    draw();
+  });
+}
+
+function nuBuildEntry(c, unit, qty, box){
+  if(c.type === "food"){
+    const f = nuFood(c.ref);
+    return {kind: "food", ref: f.id, name: nuFoodTitle(f), unit: unit === "g" ? "g" : ((f.serve && f.serve.label) || "serving"),
+      qty, u: nuFoodUnitN(f, unit === "g" ? "g" : "serve")};
+  }
+  if(c.type === "dinner"){
+    const d = dnByName().get(c.ref);
+    return d ? {kind: "dinner", ref: d.name, name: d.name, unit: "portion", qty, u: nuDinnerPortion(d).n} : null;
+  }
+  if(c.type === "bake"){
+    const r = recipes.find(x => x.name === c.ref);
+    if(!r) return null;
+    const slices = Math.round(nuNum(box && box.querySelector(".nu-slices") ? box.querySelector(".nu-slices").value : null) || nuBakeSlices(r.name));
+    const whole = nuRecipeTotals(r.ingredients).n;
+    return {kind: "bake", ref: r.name, name: r.name, unit: "slice", qty, u: nuScale(whole, 1 / Math.max(1, slices))};
+  }
+  if(c.type === "ingredient"){
+    const d = nuData.ingredients[c.ref];
+    const per = {}; NU_KEYS.forEach(k => per[k] = Number(d[k]) || 0);
+    const g = unit === "pcs" ? nuGrams(c.ref, 1, "pcs", d) : 1;
+    return {kind: "ingredient", ref: c.ref, name: c.name, unit: unit === "pcs" ? "each" : "g", qty, u: nuScale(per, g / 100)};
+  }
+  return null;
+}
+
+function nuShowComboAdd(id, meal){
+  const combo = nuCombo(id);
+  if(!combo) return;
+  nuOpen(`<h2>${nuEsc(combo.name)}</h2>
+    <div class="field"><label>Meal</label>${nuMealSelect(meal)}</div>
+    <p class="hint">Untick anything you didn't have this time. You can add a swap afterwards.</p>
+    <div class="nu-combo-items">${combo.items.map((it, i) => {
+      const f = nuFood(it.food);
+      if(!f) return "";
+      const n = nuScale(nuFoodUnitN(f, it.unit), it.qty);
+      return `<label class="nu-check"><input type="checkbox" checked data-i="${i}"><span>${nuEsc(nuFoodTitle(f))}<small>${nuEsc(it.unit === "g" ? `${it.qty} g` : `${it.qty} ${(f.serve && f.serve.label) || "serving"}`)} · ${nuFmt(n.kcal, "kcal")}</small></span></label>`;
+    }).join("")}</div>
+    <div class="nu-prev-host"></div>
+    <div class="modal-actions"><button type="button" class="btn-secondary" data-act="back">Back</button>
+      <button type="button" class="btn-primary" data-act="ok">Add</button></div>`, box => {
+    const chosen = () => [...box.querySelectorAll(".nu-combo-items input:checked")].map(i => combo.items[Number(i.dataset.i)]).filter(it => nuFood(it.food));
+    const draw = () => { const t = nuZero(); chosen().forEach(it => nuAddTo(t, nuFoodUnitN(nuFood(it.food), it.unit), it.qty)); box.querySelector(".nu-prev-host").innerHTML = nuPreview(t); };
+    box.querySelectorAll(".nu-combo-items input").forEach(i => i.onchange = draw);
+    box.querySelector('[data-act="back"]').onclick = () => nuShowAdd(box.querySelector(".nu-meal-sel").value);
+    box.querySelector('[data-act="ok"]').onclick = () => {
+      const items = chosen();
+      if(!items.length) return;
+      const m = box.querySelector(".nu-meal-sel").value;
+      nuUndoPoint(`add ${combo.name}`);
+      items.forEach(it => {
+        const f = nuFood(it.food);
+        nuAddEntry(nuDate, {meal: m, kind: "food", ref: f.id, name: nuFoodTitle(f), combo: combo.name,
+          unit: it.unit === "g" ? "g" : ((f.serve && f.serve.label) || "serving"), qty: it.qty, u: nuFoodUnitN(f, it.unit)}, `Ate ${combo.name}`);
+      });
+      nuClose();
+      renderFood();
+    };
+    draw();
+  });
+}
+
+/* --- Edit a logged entry --- */
+
+function nuShowEntry(id){
+  const day = nuDay(nuDate, false);
+  const e = day && day.entries.find(x => x.id === id);
+  if(!e) return;
+  nuOpen(`<h2>${nuEsc(e.name)}</h2>
+    <div class="field"><label>Meal</label>${nuMealSelect(e.meal)}</div>
+    <div class="nu-amount"><input type="number" class="nu-qty" min="0" step="any" inputmode="decimal" value="${e.qty}"><span class="nu-unit-text">${nuEsc(e.unit)}</span></div>
+    <div class="nu-prev-host"></div>
+    <div class="modal-actions"><button type="button" class="btn-secondary nu-danger" data-act="del">Remove</button>
+      <button type="button" class="btn-primary" data-act="ok">Save</button></div>`, box => {
+    const qtyEl = box.querySelector(".nu-qty");
+    const draw = () => { box.querySelector(".nu-prev-host").innerHTML = nuPreview(nuScale(e.u, nuNum(qtyEl.value) || 0)); };
+    qtyEl.oninput = draw;
+    box.querySelector('[data-act="del"]').onclick = () => {
+      nuUndoPoint(`remove ${e.name}`);
+      day.entries = day.entries.filter(x => x.id !== id);
+      nuSaveDay(nuDate, `Remove ${e.name}`);
+      nuClose(); renderFood();
+    };
+    box.querySelector('[data-act="ok"]').onclick = () => {
+      const q = nuNum(qtyEl.value);
+      if(!(q > 0)) return;
+      nuUndoPoint(`change ${e.name}`);
+      e.qty = q;
+      e.meal = box.querySelector(".nu-meal-sel").value;
+      nuSaveDay(nuDate, `Change ${e.name}`);
+      nuClose(); renderFood();
+    };
+    draw();
+  });
+}
+
+/* --- Quick calories (one-off, not saved) --- */
+
+function nuShowQuick(meal){
+  nuOpen(`<h2>Quick add</h2><p class="hint">A one-off without saving it to My foods.</p>
+    <div class="field"><label>Meal</label>${nuMealSelect(meal)}</div>
+    <div class="field"><label>What was it?</label><input type="text" class="nu-q-name" placeholder="e.g. Coffee shop flapjack"></div>
+    <div class="nu-grid2">
+      <div class="field"><label>Calories (kcal)</label><input type="number" class="nu-q-kcal" inputmode="decimal"></div>
+      <div class="field"><label>Protein (g)</label><input type="number" class="nu-q-protein" inputmode="decimal"></div>
+    </div>
+    <div class="modal-actions"><button type="button" class="btn-secondary" data-act="back">Back</button>
+      <button type="button" class="btn-primary" data-act="ok">Add</button></div>`, box => {
+    box.querySelector('[data-act="back"]').onclick = () => nuShowAdd(box.querySelector(".nu-meal-sel").value);
+    box.querySelector('[data-act="ok"]').onclick = () => {
+      const kcal = nuNum(box.querySelector(".nu-q-kcal").value);
+      if(kcal === null) return;
+      const u = nuZero(); u.kcal = kcal; u.protein = nuNum(box.querySelector(".nu-q-protein").value) || 0;
+      const name = box.querySelector(".nu-q-name").value.trim() || "Quick add";
+      nuUndoPoint(`add ${name}`);
+      nuAddEntry(nuDate, {meal: box.querySelector(".nu-meal-sel").value, kind: "quick", name, unit: "item", qty: 1, u});
+      nuClose(); renderFood();
+    };
+  });
+}
+
+/* --- Scan a barcode --- */
+
+function nuShowScan(meal){
+  nuOpen(`<h2>Scan a barcode</h2>
+    <div class="nu-video-wrap"><video class="nu-video" playsinline muted autoplay></video><div class="nu-frame"></div></div>
+    <p class="hint nu-scan-msg">Starting the camera…</p>
+    <label class="nu-photo-btn">Take a photo of the barcode instead<input type="file" accept="image/*" capture="environment" hidden></label>
+    <div class="nu-code-row"><input type="text" class="nu-code" inputmode="numeric" placeholder="Or type the number under the barcode">
+      <button type="button" data-act="lookup">Look up</button></div>
+    <div class="modal-actions"><button type="button" class="btn-secondary" data-act="back">Back</button></div>`, async box => {
+    const msg = t => { const el = box.querySelector(".nu-scan-msg"); if(el) el.textContent = t; };
+    box.querySelector('[data-act="back"]').onclick = () => nuShowAdd(meal);
+    box.querySelector('[data-act="lookup"]').onclick = () => {
+      const code = box.querySelector(".nu-code").value.replace(/\D/g, "");
+      if(code.length >= 6) nuHandleCode(code, meal);
+    };
+    box.querySelector('input[type="file"]').onchange = async ev => {
+      const file = ev.target.files && ev.target.files[0];
+      if(!file) return;
+      nuStopScan();
+      msg("Reading the photo…");
+      try{
+        const code = await nuDecodePhoto(file);
+        if(code) nuHandleCode(code, meal);
+        else msg("Couldn't find a barcode in that photo. Try again closer up, with the barcode flat and in focus, or type the number.");
+      }catch(e){ msg(e.message || "Couldn't read that photo."); }
+    };
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      msg("Live camera isn't available here. Take a photo instead, or type the number.");
+      box.querySelector(".nu-video-wrap").classList.add("hidden");
+      return;
+    }
+    try{
+      await nuLoadZXing();
+      if(nuModalEl().classList.contains("hidden") || !box.contains(box.querySelector(".nu-video"))) return;
+      const video = box.querySelector(".nu-video");
+      const scanner = await nuStartLiveScan(video, code => {
+        if(nuScanReader !== scanner) return;
+        nuStopScan();
+        if(navigator.vibrate) navigator.vibrate(60);
+        nuHandleCode(code, meal);
+      });
+      if(!box.isConnected || nuModalEl().classList.contains("hidden")){ scanner.reset(); return; }
+      nuScanReader = scanner;
+      msg("Hold the barcode inside the box, about a hand's width away.");
+    }catch(e){
+      nuStopScan();
+      box.querySelector(".nu-video-wrap").classList.add("hidden");
+      msg(/Permission|NotAllowed/i.test(String(e && (e.name || e.message))) ?
+        "Camera access was blocked. Allow it in Settings › Safari › Camera, or take a photo instead." :
+        "Couldn't start the camera. Take a photo instead, or type the number.");
+    }
+  });
+}
+
+async function nuHandleCode(code, meal){
+  code = String(code).replace(/\D/g, "");
+  const local = nuData.foods.find(f => f.barcode === code);
+  if(local) return nuShowAmount({type: "food", ref: local.id, name: nuFoodTitle(local)}, meal);
+  nuOpen(`<h2>Looking up ${nuEsc(code)}…</h2><p class="hint">Checking Open Food Facts.</p>`);
+  let p = null, failed = false;
+  try{ p = await nuOffProduct(code); }catch(e){ failed = true; }
+  if(nuModalEl().classList.contains("hidden")) return;
+  if(p && p.name) nuShowFoodForm(Object.assign({source: "off"}, p), meal);
+  else nuShowFoodForm({barcode: code, notice: failed ? "Couldn't reach Open Food Facts. Enter the details from the label." :
+    "This barcode isn't on Open Food Facts yet. Enter the details from the label and it'll be saved for next time."}, meal);
+}
+
+/* --- Search Open Food Facts by name --- */
+
+function nuShowOnline(q, meal){
+  nuOpen(`<h2>Open Food Facts</h2><p class="hint">Searching UK products for “${nuEsc(q)}”…</p>
+    <div class="nu-results"></div>
+    <div class="modal-actions"><button type="button" class="btn-secondary" data-act="back">Back</button></div>`, async box => {
+    box.querySelector('[data-act="back"]').onclick = () => nuShowAdd(meal, q);
+    let list = [];
+    try{ list = await nuOffSearch(q); }
+    catch(e){ box.querySelector(".hint").textContent = "Couldn't reach Open Food Facts. Try again, or enter the label by hand."; return; }
+    if(!box.isConnected) return;
+    box.querySelector(".hint").textContent = list.length ? "Pick the closest match. You can check the numbers against the pack next." : "No matches. Try fewer words, or enter the label by hand.";
+    const res = box.querySelector(".nu-results");
+    res.innerHTML = list.map((p, i) => `<button type="button" class="nu-result" data-i="${i}"><span>${nuEsc(p.name)}</span>
+      <small>${nuEsc([p.brand, p.quantityText, p.per100.kcal !== null ? `${Math.round(p.per100.kcal)} kcal per 100 g` : ""].filter(Boolean).join(" · "))}</small></button>`).join("");
+    res.querySelectorAll(".nu-result").forEach(b => b.onclick = () => nuShowFoodForm(Object.assign({source: "off"}, list[Number(b.dataset.i)]), meal));
+  });
+}
+
+/* --- Enter or check a food's label --- */
+
+// pre: {id?, name, brand, barcode, per100, packG, servingG, servingText, notice, source}
+function nuShowFoodForm(pre, meal, opts = {}){
+  pre = pre || {};
+  const editing = pre.id ? nuFood(pre.id) : null;
+  const serveG = editing ? (editing.serve && editing.serve.g) : (pre.packG || pre.servingG || null);
+  const serveLabel = editing ? ((editing.serve && editing.serve.label) || "serving") : (pre.packG ? "pack" : pre.servingG ? "serving" : "pack");
+  const per100 = editing ? editing.per100 : pre.per100;
+  const mode = per100 ? "100" : "serve";
+  const vals = mode === "100" ? per100 : (editing ? editing.per : null);
+  const sizeHint = pre.packG && pre.servingG && pre.packG !== pre.servingG ? `Pack ${Math.round(pre.packG)} g · serving ${Math.round(pre.servingG)} g` :
+    (pre.quantityText || pre.servingText || "");
+  const showSize = sizeHint && sizeHint.replace(/\s/g, "") !== `${Math.round(serveG || 0)}g`;
+  nuOpen(`<h2>${editing ? "Edit food" : pre.source === "off" ? "Check the details" : "Enter from the label"}</h2>
+    ${pre.notice ? `<p class="hint">${nuEsc(pre.notice)}</p>` : pre.source === "off" ? `<p class="hint">From Open Food Facts. Check it against the pack; anything blank wasn't listed.</p>` : ""}
+    <div class="field"><label>Name</label><input type="text" class="nu-f-name" value="${nuEsc(editing ? editing.name : pre.name || "")}" placeholder="e.g. Chicken & Bacon Sandwich"></div>
+    <div class="field"><label>Brand or shop (optional)</label><input type="text" class="nu-f-brand" value="${nuEsc(editing ? editing.brand || "" : pre.brand || "")}" placeholder="e.g. Tesco"></div>
+    <div class="nu-grid2">
+      <div class="field"><label>You eat it by the</label><select class="nu-f-label">${NU_SERVE_LABELS.map(l => `<option ${l === serveLabel ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+      <div class="field"><label>Weight of one (g)</label><input type="number" class="nu-f-g" inputmode="decimal" value="${serveG ? Math.round(serveG * 10) / 10 : ""}" placeholder="e.g. 180"></div>
+    </div>
+    ${showSize ? `<p class="hint nu-tight">On the pack: ${nuEsc(sizeHint)}</p>` : ""}
+    <div class="chips nu-mode">
+      <button type="button" class="chip ${mode === "100" ? "active" : ""}" data-mode="100">Values per 100 g</button>
+      <button type="button" class="chip ${mode === "serve" ? "active" : ""}" data-mode="serve">Values per pack/serving</button>
+    </div>
+    <div class="nu-grid2 nu-vals">${NU_KEYS.map(k => `<div class="field"><label>${NU_LABEL[k]} (${k === "kcal" ? "kcal" : "g"})</label>
+      <input type="number" class="nu-f-v" data-k="${k}" inputmode="decimal" step="any" value="${vals && vals[k] !== null && vals[k] !== undefined ? nuRound(Number(vals[k]), k) : ""}"></div>`).join("")}</div>
+    <p class="error-text nu-f-err"></p>
+    <div class="modal-actions"><button type="button" class="btn-secondary" data-act="back">${editing ? "Cancel" : "Back"}</button>
+      <button type="button" class="btn-primary" data-act="ok">${editing ? "Save" : "Save & choose amount"}</button></div>`, box => {
+    let m = mode;
+    box.querySelectorAll(".nu-mode .chip").forEach(c => c.onclick = () => {
+      if(c.dataset.mode === m) return;
+      // Convert what's already typed, so switching doesn't mix up the two.
+      const g = nuNum(box.querySelector(".nu-f-g").value);
+      if(g > 0){
+        const f = c.dataset.mode === "serve" ? g / 100 : 100 / g;
+        box.querySelectorAll(".nu-f-v").forEach(i => { const x = nuNum(i.value); if(x !== null) i.value = nuRound(x * f, i.dataset.k); });
+      }
+      m = c.dataset.mode;
+      box.querySelectorAll(".nu-mode .chip").forEach(x => x.classList.toggle("active", x === c));
+    });
+    box.querySelector('[data-act="back"]').onclick = () => opts.back ? opts.back() : editing ? nuShowFoods() : nuShowAdd(meal);
+    box.querySelector('[data-act="ok"]').onclick = () => {
+      const err = t => { const el = box.querySelector(".nu-f-err"); el.textContent = t; el.style.display = "block"; };
+      const name = box.querySelector(".nu-f-name").value.trim();
+      if(!name) return err("Give it a name.");
+      const g = nuNum(box.querySelector(".nu-f-g").value);
+      const v = {};
+      let any = false;
+      box.querySelectorAll(".nu-f-v").forEach(i => { const x = nuNum(i.value); v[i.dataset.k] = x === null ? 0 : x; if(x !== null) any = true; });
+      if(!any || v.kcal === 0 && !box.querySelector('.nu-f-v[data-k="kcal"]').value) return err("Fill in at least the calories.");
+      let food;
+      if(m === "100"){
+        food = {per100: v, serve: {label: box.querySelector(".nu-f-label").value, g: g || 100}};
+        food.per = nuScale(v, food.serve.g / 100);
+        if(!g) food.serve.label = "100 g";
+      }else{
+        food = {per: v, serve: {label: box.querySelector(".nu-f-label").value, g: g || null}, per100: g ? nuScale(v, 100 / g) : null};
+      }
+      Object.assign(food, {name, brand: box.querySelector(".nu-f-brand").value.trim(), barcode: editing ? editing.barcode || "" : pre.barcode || ""});
+      nuUndoPoint(editing ? `edit ${name}` : `save ${name}`);
+      if(editing){
+        Object.assign(editing, food);
+        nuQueueSave("data", `Edit food: ${name}`);
+        return nuShowFoods();
+      }
+      food.id = nuId();
+      if(pre.source === "off") food.src = "off";
+      nuData.foods.push(food);
+      nuQueueSave("data", `Save food: ${name}`);
+      nuShowAmount({type: "food", ref: food.id, name}, meal);
+    };
+  });
+}
+
+/* --- Targets --- */
+
+function nuShowTargets(){
+  const t = nuData.targets || {};
+  nuOpen(`<h2>Daily targets</h2>
+    <p class="hint">Leave any blank to just track it. Sugar, saturates and salt are upper limits; the rest are goals to reach.</p>
+    <div class="nu-grid2">${NU_KEYS.map(k => `<div class="field"><label>${NU_LABEL[k]}${NU_LIMIT[k] ? " (max)" : ""} (${k === "kcal" ? "kcal" : "g"})</label>
+      <input type="number" class="nu-t" data-k="${k}" inputmode="decimal" step="any" value="${t[k] || ""}"></div>`).join("")}</div>
+    <div class="modal-actions"><button type="button" class="btn-secondary" data-act="close">Cancel</button>
+      <button type="button" class="btn-primary" data-act="ok">Save</button></div>`, box => {
+    box.querySelector('[data-act="close"]').onclick = nuClose;
+    box.querySelector('[data-act="ok"]').onclick = () => {
+      const nt = {};
+      box.querySelectorAll(".nu-t").forEach(i => { const x = nuNum(i.value); if(x > 0) nt[i.dataset.k] = x; });
+      nuUndoPoint("targets");
+      nuData.targets = nt;
+      nuQueueSave("data", "Update food targets");
+      nuClose(); renderFood();
+    };
+  });
+}
+
+/* --- My foods and combos --- */
+
+function nuShowFoods(){
+  const foods = nuData.foods.slice().sort((a, b) => nuFoodTitle(a).localeCompare(nuFoodTitle(b)));
+  nuOpen(`<h2>My foods &amp; combos</h2>
+    <div class="nu-sub-title">Combos</div>
+    ${nuData.combos.length ? nuData.combos.map(c => `<div class="nu-list-row"><div><b>${nuEsc(c.name)}</b>
+      <small>${nuEsc(c.items.map(it => nuFood(it.food) ? nuFood(it.food).name : "?").join(" + "))} · ${nuFmt(nuComboTotal(c).kcal, "kcal")}</small></div>
+      <button type="button" class="nu-mini" data-combo-del="${c.id}">Delete</button></div>`).join("")
+      : `<p class="nu-empty">Log the parts of a meal deal once, then tap “Save lunch as a combo” on the Food tab. Or build one here.</p>`}
+    <button type="button" class="nu-link" data-act="newcombo">+ New combo</button>
+    <div class="nu-sub-title">Foods</div>
+    ${foods.length ? foods.map(f => `<div class="nu-list-row"><div><b>${nuEsc(nuFoodTitle(f))}</b>
+      <small>${nuEsc(nuServeText(f))} · ${nuFmt((f.per || {}).kcal || 0, "kcal")}${f.barcode ? " · barcode saved" : ""}</small></div>
+      <button type="button" class="nu-mini" data-food-edit="${f.id}">Edit</button><button type="button" class="nu-mini" data-food-del="${f.id}">Delete</button></div>`).join("")
+      : `<p class="nu-empty">Nothing saved yet. Scanned and entered foods appear here.</p>`}
+    <button type="button" class="nu-link" data-act="newfood">+ New food from a label</button>
+    <div class="modal-actions"><button type="button" class="btn-secondary" data-act="close">Done</button></div>`, box => {
+    box.querySelector('[data-act="close"]').onclick = () => { nuClose(); renderFood(); };
+    box.querySelector('[data-act="newcombo"]').onclick = () => nuShowComboBuilder();
+    box.querySelector('[data-act="newfood"]').onclick = () => nuShowFoodForm({}, nuDefaultMeal(), {back: nuShowFoods});
+    box.querySelectorAll("[data-food-edit]").forEach(b => b.onclick = () => nuShowFoodForm({id: b.dataset.foodEdit}, nuDefaultMeal()));
+    box.querySelectorAll("[data-food-del]").forEach(b => b.onclick = () => {
+      const f = nuFood(b.dataset.foodDel);
+      const inCombo = nuData.combos.filter(c => c.items.some(it => it.food === f.id));
+      if(!confirm(`Delete ${nuFoodTitle(f)}?${inCombo.length ? ` It's also removed from ${inCombo.map(c => c.name).join(", ")}.` : ""} Days you've already logged keep their numbers.`)) return;
+      nuUndoPoint(`delete ${f.name}`);
+      nuData.foods = nuData.foods.filter(x => x !== f);
+      nuData.combos.forEach(c => c.items = c.items.filter(it => it.food !== f.id));
+      nuData.combos = nuData.combos.filter(c => c.items.length);
+      nuQueueSave("data", `Delete food: ${f.name}`);
+      nuShowFoods();
+    });
+    box.querySelectorAll("[data-combo-del]").forEach(b => b.onclick = () => {
+      const c = nuCombo(b.dataset.comboDel);
+      if(!confirm(`Delete the combo ${c.name}? The foods in it stay saved.`)) return;
+      nuUndoPoint(`delete ${c.name}`);
+      nuData.combos = nuData.combos.filter(x => x !== c);
+      nuQueueSave("data", `Delete combo: ${c.name}`);
+      nuShowFoods();
+    });
+  });
+}
+
+function nuShowComboBuilder(){
+  if(!nuData.foods.length){ alert("Save some foods first (scan or enter them), then combine them here."); return; }
+  const foods = nuData.foods.slice().sort((a, b) => nuFoodTitle(a).localeCompare(nuFoodTitle(b)));
+  nuOpen(`<h2>New combo</h2>
+    <div class="field"><label>Name</label><input type="text" class="nu-c-name" placeholder="e.g. Meal deal – usual"></div>
+    <div class="nu-combo-items">${foods.map(f => `<label class="nu-check"><input type="checkbox" value="${f.id}"><span>${nuEsc(nuFoodTitle(f))}<small>${nuEsc(nuServeText(f))}</small></span></label>`).join("")}</div>
+    <div class="modal-actions"><button type="button" class="btn-secondary" data-act="back">Back</button>
+      <button type="button" class="btn-primary" data-act="ok">Save combo</button></div>`, box => {
+    box.querySelector('[data-act="back"]').onclick = nuShowFoods;
+    box.querySelector('[data-act="ok"]').onclick = () => {
+      const name = box.querySelector(".nu-c-name").value.trim();
+      const ids = [...box.querySelectorAll(".nu-combo-items input:checked")].map(i => i.value);
+      if(!name || ids.length < 2){ alert("Give it a name and tick at least two foods."); return; }
+      nuUndoPoint(`combo ${name}`);
+      nuData.combos.push({id: nuId(), name, items: ids.map(id => ({food: id, qty: 1, unit: "serve"}))});
+      nuQueueSave("data", `New combo: ${name}`);
+      nuShowFoods();
+    };
+  });
+}
+
+function nuSaveMealAsCombo(meal){
+  const day = nuDay(nuDate, false);
+  const items = (day ? day.entries : []).filter(e => e.meal === meal && e.kind === "food" && nuFood(e.ref));
+  if(items.length < 2) return;
+  const name = prompt("Name this combo (e.g. Meal deal – chicken club)", items.map(e => nuFood(e.ref).name).join(" + ").slice(0, 60));
+  if(!name || !name.trim()) return;
+  nuUndoPoint(`combo ${name}`);
+  nuData.combos.push({id: nuId(), name: name.trim(), items: items.map(e => ({food: e.ref, qty: e.qty, unit: e.unit === "g" ? "g" : "serve"}))});
+  items.forEach(e => e.combo = name.trim());
+  nuQueueSave("data", `New combo: ${name.trim()}`);
+  nuSaveDay(nuDate, `Combo: ${name.trim()}`);
+  renderFood();
+}
+
+/* --- Ingredient nutrition (for dinners and bakes) --- */
+
+// Every ingredient used by a dinner or bake, with the units it's used in.
+function nuUsedIngredients(){
+  const map = new Map();
+  const add = (name, unit, where) => {
+    const key = nuCanon(name);
+    if(!map.has(key)) map.set(key, {name, units: new Set(), where: new Set()});
+    const e = map.get(key);
+    if(unit) e.units.add(unit);
+    e.where.add(where);
+  };
+  if(typeof dnData !== "undefined") dnData.dinners.forEach(d => d.ingredients.forEach(i => { if(Number(i.quantity)) add(i.name, i.unit, d.name); }));
+  if(typeof recipes !== "undefined") recipes.forEach(r => (r.ingredients || []).forEach(i => add(i.name, i.unit, r.name)));
+  return [...map.values()].map(e => {
+    const f = nuIngredient(e.name);
+    const needs = f ? [...e.units].filter(u => nuGrams(e.name, 1, u, f.d) === null) : [];
+    return Object.assign(e, {f, needs, status: !f ? "missing" : needs.length ? "weight" : (f.d.src === "est" ? "est" : "ok")});
+  }).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function nuShowData(){
+  const list = nuUsedIngredients();
+  const missing = list.filter(e => e.status === "missing").length;
+  const weight = list.filter(e => e.status === "weight").length;
+  const est = list.filter(e => e.status === "est").length;
+  const label = {missing: "No data yet", weight: "Needs a weight", est: "Typical values", ok: "Your values"};
+  nuOpen(`<h2>Ingredient nutrition</h2>
+    <p class="hint">Used to work out your dinners and bakes. “Typical values” are standard UK figures I filled in; tap one to swap in the numbers from your own packet.
+      ${missing || weight ? `<b>${missing ? `${missing} without data` : ""}${missing && weight ? ", " : ""}${weight ? `${weight} need a weight` : ""}.</b>` : ""}</p>
+    <input type="search" class="nu-search" placeholder="Filter ingredients" autocomplete="off">
+    <div class="nu-data-list">${list.map((e, i) => `<button type="button" class="nu-result nu-data-${e.status}" data-i="${i}">
+      <span>${nuEsc(e.name.replace(/^./, c => c.toUpperCase()))}</span>
+      <small>${label[e.status]}${e.status === "weight" ? `: 1 ${nuEsc(e.needs.join(", 1 "))}` : ""}${e.f ? ` · ${Math.round(Number(e.f.d.kcal) || 0)} kcal per 100 g` : ""} · ${e.where.size} recipe${e.where.size === 1 ? "" : "s"}</small></button>`).join("")}</div>
+    <div class="modal-actions"><button type="button" class="btn-secondary" data-act="close">Done</button></div>`, box => {
+    box.querySelector('[data-act="close"]').onclick = () => { nuClose(); renderFood(); };
+    box.querySelectorAll(".nu-data-list .nu-result").forEach(b => b.onclick = () => nuShowIngredient(list[Number(b.dataset.i)]));
+    const input = box.querySelector(".nu-search");
+    input.oninput = () => {
+      const q = nuNorm(input.value);
+      box.querySelectorAll(".nu-data-list .nu-result").forEach(b => b.classList.toggle("hidden", !!q && !nuNorm(list[Number(b.dataset.i)].name).includes(q)));
+    };
+  });
+}
+
+function nuShowIngredient(e){
+  const key = e.f ? e.f.key : nuCanon(e.name);
+  const d = e.f ? e.f.d : {};
+  const pieceUnits = [...new Set(["pcs", ...[...e.units].filter(u => !(u in NU_SPOON) && u !== "g" && u !== "kg")])];
+  const usesSpoon = [...e.units].some(u => u in NU_SPOON && u !== "ml" && u !== "l");
+  const pcsFromCupboard = typeof portionOf === "function" ? portionOf(e.name) : null;
+  const unitName = u => u === "pcs" ? "One (each)" : `1 ${u}`;
+  nuOpen(`<h2>${nuEsc(e.name.replace(/^./, c => c.toUpperCase()))}</h2>
+    <p class="hint">Per 100 g as bought (raw or dry). Used in ${e.where.size === 1 ? nuEsc([...e.where][0]) : `${e.where.size} recipes, including ${nuEsc([...e.where][0])}`}.</p>
+    <button type="button" class="nu-link" data-act="off">Fill in from Open Food Facts</button>
+    <div class="nu-off-host"></div>
+    <div class="nu-grid2">${NU_KEYS.map(k => `<div class="field"><label>${NU_LABEL[k]} (${k === "kcal" ? "kcal" : "g"})</label>
+      <input type="number" class="nu-i-v" data-k="${k}" inputmode="decimal" step="any" value="${d[k] !== undefined ? d[k] : ""}"></div>`).join("")}</div>
+    <div class="nu-sub-title">Weights</div>
+    <div class="nu-grid2">
+      ${pieceUnits.map(u => u === "pcs" && pcsFromCupboard ? `<div class="field"><label>One (each)</label><p class="nu-tight">${nuEsc(`${pcsFromCupboard.qty} ${pcsFromCupboard.unit}`)} — set in Cupboard as the portion size</p></div>` :
+        `<div class="field"><label>${nuEsc(unitName(u))} weighs (g)</label><input type="number" class="nu-i-w" data-u="${u}" inputmode="decimal" step="any" value="${d[u] || (u === "pcs" ? "" : "")}" placeholder="${NU_PIECE_DEFAULT[u] || ""}"></div>`).join("")}
+      ${usesSpoon ? `<div class="field"><label>1 tbsp weighs (g)</label><input type="number" class="nu-i-tbsp" inputmode="decimal" step="any" value="${Math.round((Number(d.ml) || 1) * 15 * 10) / 10}"></div>` : ""}
+    </div>
+    <div class="modal-actions"><button type="button" class="btn-secondary" data-act="back">Back</button>
+      <button type="button" class="btn-primary" data-act="ok">Save</button></div>`, box => {
+    box.querySelector('[data-act="back"]').onclick = nuShowData;
+    box.querySelector('[data-act="off"]').onclick = async () => {
+      const host = box.querySelector(".nu-off-host");
+      host.innerHTML = `<p class="hint">Searching…</p>`;
+      let list = [];
+      try{ list = await nuOffSearch(e.name); }catch(err){ host.innerHTML = `<p class="hint">Couldn't reach Open Food Facts.</p>`; return; }
+      host.innerHTML = list.length ? list.slice(0, 8).map((p, i) => `<button type="button" class="nu-result" data-i="${i}"><span>${nuEsc(p.name)}</span>
+        <small>${nuEsc([p.brand, `${Math.round(p.per100.kcal || 0)} kcal per 100 g`].filter(Boolean).join(" · "))}</small></button>`).join("") : `<p class="hint">No matches.</p>`;
+      host.querySelectorAll(".nu-result").forEach(b => b.onclick = () => {
+        const p = list[Number(b.dataset.i)];
+        box.querySelectorAll(".nu-i-v").forEach(i => { const v = p.per100[i.dataset.k]; i.value = v === null || v === undefined ? "" : nuRound(v, i.dataset.k); });
+        host.innerHTML = `<p class="hint">Filled in from ${nuEsc(p.name)}. Check and save.</p>`;
+      });
+    };
+    box.querySelector('[data-act="ok"]').onclick = () => {
+      const rec = Object.assign({}, d);
+      let any = false;
+      box.querySelectorAll(".nu-i-v").forEach(i => { const x = nuNum(i.value); rec[i.dataset.k] = x === null ? 0 : x; if(x !== null) any = true; });
+      if(!any){ alert("Fill in at least the calories."); return; }
+      box.querySelectorAll(".nu-i-w").forEach(i => { const x = nuNum(i.value); if(x > 0) rec[i.dataset.u] = x; else delete rec[i.dataset.u]; });
+      const tb = box.querySelector(".nu-i-tbsp");
+      if(tb){ const x = nuNum(tb.value); if(x > 0) rec.ml = Math.round(x / 15 * 1000) / 1000; }
+      rec.src = "you";
+      nuUndoPoint(`nutrition for ${e.name}`);
+      nuData.ingredients[key] = rec;
+      nuQueueSave("data", `Nutrition for ${e.name}`);
+      nuShowData();
+    };
+  });
+}
+
+/* ---------------- Setup ---------------- */
+
+function nuInit(){
+  const css = document.createElement("style");
+  css.textContent = `
+  #foodFooter:not(.hidden){display:flex; gap:8px;}
+  #foodFooter .recipe-footer-btn{flex:1; margin:0;}
+  .nu-datebar{display:flex; align-items:center; gap:8px; margin-bottom:12px;}
+  .nu-datebar button{border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:10px; padding:8px 14px; font-size:1rem; cursor:pointer;}
+  .nu-datebar #nuDateLabel{flex:1; font-size:0.95rem;}
+  .nu-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px; margin-bottom:12px;}
+  .nu-kcal{display:flex; align-items:baseline; gap:6px; margin-bottom:6px;}
+  .nu-kcal .big{font-size:1.9rem; font-weight:600; font-variant-numeric:tabular-nums; font-family:Georgia,serif;}
+  .nu-kcal .of{color:var(--ink-soft); font-size:0.9rem;}
+  .nu-kcal .left{margin-left:auto; font-size:0.85rem; color:var(--herb);}
+  .nu-kcal .left.over{color:var(--paprika);}
+  .nu-bar{height:7px; border-radius:4px; background:var(--line); overflow:hidden; margin:3px 0 2px;}
+  .nu-bar i{display:block; height:100%; background:var(--herb); border-radius:4px;}
+  .nu-bar.met i{background:var(--herb-dark);}
+  .nu-bar.over i{background:var(--brick);}
+  .nu-macros{display:grid; grid-template-columns:1fr 1fr; gap:8px 14px; margin-top:12px;}
+  .nu-macros.minor{grid-template-columns:1fr 1fr 1fr; margin-top:8px; font-size:0.85rem;}
+  .nu-macro-top{display:flex; justify-content:space-between; gap:6px; font-size:0.85rem; font-variant-numeric:tabular-nums;}
+  .nu-macros.minor .nu-macro-top{font-size:0.78rem; flex-direction:column; gap:0;}
+  .nu-macro-top small{color:var(--ink-soft);}
+  .nu-note{color:var(--ink-soft); font-size:0.8rem; margin:10px 0 0;}
+  .nu-link{background:none; border:none; color:var(--herb); font-size:0.88rem; padding:8px 0 2px; cursor:pointer; text-align:left;}
+  .nu-meal{margin:0 0 12px;}
+  .nu-meal-head{display:flex; align-items:center; gap:8px; padding:4px 2px 6px;}
+  .nu-meal-head .t{font-weight:600; font-size:0.95rem;}
+  .nu-meal-head .k{margin-left:auto; color:var(--ink-soft); font-size:0.85rem; font-variant-numeric:tabular-nums;}
+  .nu-meal-add{width:32px; height:32px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--herb); font-size:1.2rem; cursor:pointer; line-height:1;}
+  .nu-entry{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:6px; display:flex; flex-wrap:wrap; gap:8px; cursor:pointer;}
+  .nu-entry.pending{border-style:dashed; cursor:default;}
+  .nu-entry .nm{flex:1; min-width:0; font-size:0.95rem; overflow-wrap:anywhere;}
+  .nu-entry small{display:block; color:var(--ink-soft); font-size:0.78rem; margin-top:2px;}
+  .nu-entry .kc{text-align:right; font-size:0.9rem; font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .nu-pending-btns{flex-basis:100%; display:flex; gap:6px;}
+  .nu-pending-btns button, .nu-tools button, .nu-quick-qty button, .nu-links button, .nu-mini, .nu-code-row button{
+    flex:1; padding:8px 6px; border-radius:9px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:0.85rem; cursor:pointer;}
+  .nu-pending-btns button:first-child{background:var(--herb); color:#fff; border-color:var(--herb);}
+  .nu-skipped{font-size:0.82rem; color:var(--ink-soft); padding:2px;}
+  .nu-skipped .nu-link{padding:0; font-size:0.82rem;}
+  .nu-week-cols{display:flex; gap:4px;}
+  .nu-wday{flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding:6px 0; border:1px solid transparent; border-radius:10px; background:none; color:var(--ink); cursor:pointer; font-size:0.78rem;}
+  .nu-wday.sel{border-color:var(--herb);}
+  .nu-wday.today .d{color:var(--herb); font-weight:600;}
+  .nu-wday .d{color:var(--ink-soft);}
+  .nu-wday .v{font-variant-numeric:tabular-nums;}
+  .nu-wday .wb{width:10px; height:38px; border-radius:5px; background:var(--line); display:flex; align-items:flex-end; overflow:hidden;}
+  .nu-wday .wb i{display:block; width:100%; background:var(--herb);}
+  .nu-wday .wb i.over{background:var(--paprika);}
+  .nu-links{display:flex; gap:6px; margin:4px 0 16px; flex-wrap:wrap;}
+  #nuModal .modal{max-height:90vh; overflow-y:auto;}
+  #nuModal h2 select{font:inherit; font-size:1.05rem; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); padding:2px 4px;}
+  #nuModal select, #nuModal input[type=text], #nuModal input[type=search], #nuModal input[type=number]{
+    width:100%; padding:10px 11px; border-radius:10px; border:1px solid var(--line); font-size:1rem; background:var(--card); color:var(--ink);}
+  .nu-tools{display:flex; gap:6px; margin:6px 0 10px;}
+  .nu-results, .nu-data-list{margin:10px 0; display:flex; flex-direction:column; gap:6px;}
+  .nu-result{text-align:left; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:10px; padding:9px 11px; font-size:0.92rem; cursor:pointer;}
+  .nu-result small{display:block; color:var(--ink-soft); font-size:0.78rem; margin-top:2px;}
+  .nu-data-missing{border-left:4px solid var(--brick);} .nu-data-weight{border-left:4px solid var(--paprika);}
+  .nu-data-est{border-left:4px solid var(--line);} .nu-data-ok{border-left:4px solid var(--herb);}
+  .nu-empty{color:var(--ink-soft); font-size:0.85rem; margin:8px 0;}
+  .nu-amount{display:flex; gap:8px; margin:8px 0;}
+  .nu-amount .nu-qty{flex:0 0 38%;}
+  .nu-unit-text{align-self:center; color:var(--ink-soft);}
+  .nu-quick-qty{display:flex; gap:6px; margin-bottom:12px;}
+  .nu-preview{background:var(--oat); border-radius:10px; padding:10px 12px; font-size:0.9rem; margin:6px 0 12px; font-variant-numeric:tabular-nums;}
+  .nu-preview small{display:block; color:var(--ink-soft); margin-top:3px; font-size:0.78rem;}
+  .nu-grid2{display:grid; grid-template-columns:1fr 1fr; gap:0 10px;}
+  .nu-tight{margin:-4px 0 10px; font-size:0.8rem; color:var(--ink-soft);}
+  .nu-mode{margin:4px 0 10px;}
+  .nu-check{display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-top:1px solid var(--line); font-size:0.92rem;}
+  .nu-check input{width:auto !important; margin-top:3px;}
+  .nu-check small{display:block; color:var(--ink-soft); font-size:0.78rem;}
+  .nu-sub-title{font-size:0.8rem; color:var(--ink-soft); margin:14px 0 4px;}
+  .nu-list-row{display:flex; gap:6px; align-items:center; padding:8px 0; border-top:1px solid var(--line); font-size:0.92rem;}
+  .nu-list-row > div{flex:1; min-width:0;}
+  .nu-list-row small{display:block; color:var(--ink-soft); font-size:0.78rem;}
+  .nu-mini{flex:0 0 auto !important; padding:5px 9px !important; font-size:0.78rem !important;}
+  .nu-danger{color:var(--brick) !important;}
+  .nu-video-wrap{position:relative; border-radius:12px; overflow:hidden; background:#000; aspect-ratio:4/3; margin:8px 0;}
+  .nu-video{width:100%; height:100%; object-fit:cover; display:block;}
+  .nu-frame{position:absolute; left:12%; right:12%; top:32%; bottom:32%; border:2px solid rgba(255,255,255,0.85); border-radius:8px; box-shadow:0 0 0 999px rgba(0,0,0,0.25);}
+  .nu-photo-btn{display:block; text-align:center; padding:11px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:0.92rem; cursor:pointer; margin:8px 0;}
+  .nu-code-row{display:flex; gap:6px; margin-bottom:10px;}
+  .nu-code-row button{flex:0 0 auto;}
+  .nu-recipe-line{font-size:0.88rem; margin:6px 0 0;}
+  .nu-recipe-miss{font-size:0.78rem; color:var(--ink-soft); margin:4px 0 0;}
+  .nu-slices-btn{border:none; background:none; color:var(--herb); text-decoration:underline; font:inherit; padding:0; cursor:pointer;}
+  `;
+  document.head.appendChild(css);
+
+  const main = document.querySelector("main");
+  const view = document.createElement("div");
+  view.id = "foodView";
+  view.className = "hidden";
+  view.innerHTML = `<div class="nu-datebar"><button type="button" id="nuPrev" aria-label="Previous day">‹</button>
+    <button type="button" id="nuDateLabel">Today</button><button type="button" id="nuNext" aria-label="Next day">›</button></div>
+    <div id="nuBody"></div>`;
+  main.appendChild(view);
+
+  const footer = document.createElement("div");
+  footer.id = "foodFooter";
+  footer.className = "adjust-bar hidden";
+  footer.innerHTML = `<button type="button" id="nuScanBtn" class="recipe-footer-btn">Scan barcode</button>
+    <button type="button" id="nuAddBtn" class="recipe-footer-btn">+ Add food</button>`;
+  const after = document.getElementById("dinnerFooter") || main;
+  after.parentNode.insertBefore(footer, after.nextSibling);
+
+  const modal = document.createElement("div");
+  modal.id = "nuModal";
+  modal.className = "modal-backdrop hidden";
+  modal.innerHTML = `<div class="modal recipe-modal"></div>`;
+  modal.addEventListener("click", ev => { if(ev.target === modal){ nuClose(); renderFood(); } });
+  document.body.appendChild(modal);
+
+  document.getElementById("nuPrev").onclick = () => { nuDate = nuAddDays(nuDate || nuToday(), -1); renderFood(); };
+  document.getElementById("nuNext").onclick = () => { nuDate = nuAddDays(nuDate || nuToday(), 1); renderFood(); };
+  document.getElementById("nuDateLabel").onclick = () => { nuDate = nuToday(); renderFood(); };
+  document.getElementById("nuScanBtn").onclick = () => nuShowScan(nuDefaultMeal());
+  document.getElementById("nuAddBtn").onclick = () => nuShowAdd(nuDefaultMeal());
+
+  document.getElementById("nuBody").addEventListener("click", ev => {
+    const el = ev.target.closest("[data-act]");
+    if(!el || !el.dataset.act) return;
+    const act = el.dataset.act;
+    if(act === "add") nuShowAdd(el.dataset.meal);
+    else if(act === "targets") nuShowTargets();
+    else if(act === "foods") nuShowFoods();
+    else if(act === "data") nuShowData();
+    else if(act === "goto"){ nuDate = el.dataset.date; renderFood(); }
+    else if(act === "savecombo") nuSaveMealAsCombo(el.dataset.meal);
+    else if(act === "entry") nuShowEntry(el.dataset.id);
+    else if(act === "hadit" || act === "skipdinner"){
+      ev.stopPropagation();
+      const plan = nuPlannedDinner(nuDate);
+      nuUndoPoint(act === "hadit" ? "had dinner" : "skipped dinner");
+      const day = nuDay(nuDate, true);
+      if(act === "hadit" && plan){ nuMarkStarted(); day.entries.push(Object.assign({id: nuId()}, nuDinnerEntry(plan))); }
+      day.auto = act === "hadit" ? "logged" : "skip";
+      nuSaveDay(nuDate, act === "hadit" ? `Ate ${plan ? plan.din.name : "dinner"}` : "Skipped planned dinner");
+      renderFood();
+    }else if(act === "unskip"){
+      nuUndoPoint("unskip dinner");
+      const day = nuDay(nuDate, true);
+      delete day.auto;
+      if(nuDate < nuToday()){
+        const plan = nuPlannedDinner(nuDate);
+        if(plan){ day.entries.push(Object.assign({id: nuId()}, nuDinnerEntry(plan))); day.auto = "logged"; }
+      }
+      nuSaveDay(nuDate, "Planned dinner back on");
+      renderFood();
+    }
+  });
+
+  // A new day while the app sits open: log last night's dinner and show today.
+  let lastDay = nuToday();
+  document.addEventListener("visibilitychange", () => {
+    if(document.visibilityState !== "visible" || !nuLoaded) return;
+    const t = nuToday();
+    if(t === lastDay) return;
+    if(nuDate === lastDay) nuDate = t;
+    lastDay = t;
+    nuEnsureMonth(t).then(() => { nuFinalisePastDinners(); if(currentView === "food") renderFood(); });
+  });
+}
+
+nuInit();

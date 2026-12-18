@@ -1527,6 +1527,7 @@ function dnRecipeHtml(din){
     <div class="recipe-block"><div class="recipe-block-title">${escapeHtml(meta)}</div>
       ${avoid.length ? `<p class="dn-warn">Contains ${escapeHtml(avoid.join(", "))}, which is on your avoid list</p>` : ""}
       ${din.boost ? `<p class="dn-boost">Boost it: ${escapeHtml(din.boost)}</p>` : ""}
+      ${typeof nuDinnerHtml === "function" ? nuDinnerHtml(din) : ""}
     </div>
     <div class="recipe-block"><div class="recipe-block-title">Ingredients</div>
       <ul class="dn-ings">${din.ingredients.map(i => `<li>${escapeHtml(dnIngText(i, din.serves))}</li>`).join("")}</ul>
