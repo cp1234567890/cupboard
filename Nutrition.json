@@ -156,16 +156,16 @@
       "src": "est"
     },
     "chicken thigh": {
-      "kcal": 140,
-      "protein": 19,
+      "kcal": 220,
+      "protein": 17,
       "carbs": 0,
       "sugar": 0,
-      "fat": 7,
-      "sat": 2,
+      "fat": 16,
+      "sat": 4.5,
       "fibre": 0,
       "salt": 0.2,
-      "pcs": 120,
-      "src": "est"
+      "pcs": 115,
+      "src": "you"
     },
     "chickpeas": {
       "kcal": 120,
