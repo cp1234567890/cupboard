@@ -158,6 +158,25 @@
             "salt": 0.0007000000000000001
           },
           "meal": "snacks"
+        },
+        {
+          "id": "mxuncnzrq6ym",
+          "kind": "ingredient",
+          "ref": "milk",
+          "name": "Milk",
+          "unit": "g",
+          "qty": 50,
+          "u": {
+            "kcal": 0.47000000000000003,
+            "protein": 0.035,
+            "carbs": 0.048,
+            "sugar": 0.048,
+            "fat": 0.017,
+            "sat": 0.011000000000000001,
+            "fibre": 0,
+            "salt": 0.001
+          },
+          "meal": "snacks"
         }
       ]
     }
