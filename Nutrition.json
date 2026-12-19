@@ -1437,6 +1437,37 @@
       "barcode": "5060811383483",
       "id": "mxudt8kzhqnd",
       "src": "off"
+    },
+    {
+      "per": {
+        "kcal": 218,
+        "protein": 35,
+        "carbs": 17.8,
+        "sugar": 16.8,
+        "fat": 0.7,
+        "sat": 0.3,
+        "fibre": 0,
+        "salt": 0.36
+      },
+      "serve": {
+        "label": "pack",
+        "g": 330
+      },
+      "per100": {
+        "kcal": 66.06060606060606,
+        "protein": 10.606060606060606,
+        "carbs": 5.3939393939393945,
+        "sugar": 5.090909090909091,
+        "fat": 0.21212121212121213,
+        "sat": 0.09090909090909091,
+        "fibre": 0,
+        "salt": 0.10909090909090909
+      },
+      "name": "Strawberry Protein Shake",
+      "brand": "For Goodness Shakes",
+      "barcode": "5060075672781",
+      "id": "mxudut6n23gy",
+      "src": "off"
     }
   ],
   "combos": [
