@@ -1376,6 +1376,36 @@
       "barcode": "10043240",
       "id": "mxucsgevgard",
       "src": "off"
+    },
+    {
+      "per": {
+        "kcal": 77,
+        "protein": 0,
+        "carbs": 0,
+        "sugar": 0,
+        "fat": 0,
+        "sat": 0,
+        "fibre": 0,
+        "salt": 0
+      },
+      "serve": {
+        "label": "item",
+        "g": 150
+      },
+      "per100": {
+        "kcal": 51.33333333333333,
+        "protein": 0,
+        "carbs": 0,
+        "sugar": 0,
+        "fat": 0,
+        "sat": 0,
+        "fibre": 0,
+        "salt": 0
+      },
+      "name": "Apple",
+      "brand": "",
+      "barcode": "",
+      "id": "mxucv6tewjf5"
     }
   ],
   "combos": [],
