@@ -255,6 +255,25 @@
           ],
           "edits": "no basmati rice · no pak choi · + brown rice · honey 5 g · butter 15 g · + frozen edamame",
           "planned": true
+        },
+        {
+          "id": "mxut7q2k91ha",
+          "kind": "food",
+          "ref": "mxun73p8d8rz",
+          "name": "GREEK STYLE NATURAL YOGURT (Sainsbury's)",
+          "unit": "g",
+          "qty": 200,
+          "u": {
+            "kcal": 1.03,
+            "protein": 0.04,
+            "carbs": 0.042,
+            "sugar": 0.042,
+            "fat": 0.076,
+            "sat": 0.051,
+            "fibre": 0,
+            "salt": 0.0025
+          },
+          "meal": "snacks"
         }
       ],
       "auto": "logged"
