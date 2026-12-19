@@ -19,6 +19,8 @@ const NU_LABEL = {kcal: "Calories", protein: "Protein", carbs: "Carbs", sugar: "
   fat: "Fat", sat: "Saturates", fibre: "Fibre", salt: "Salt"};
 const NU_LIMIT = {sugar: true, sat: true, salt: true};         // targets that are a maximum
 const NU_MEALS = ["breakfast", "lunch", "dinner", "snacks"];
+const NU_SHORT = {protein: "protein", carbs: "carbs", sugar: "sugar", fat: "fat", sat: "sat fat", fibre: "fibre", salt: "salt"};
+const NU_SHOW_MAX = 3;
 const NU_MEAL_LABEL = {breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner", snacks: "Snacks"};
 const NU_SPOON = {ml: 1, l: 1000, tsp: 5, tbsp: 15, cups: 250};
 const NU_PIECE_DEFAULT = {clove: 5, pinch: 0.4, handful: 30};
@@ -26,7 +28,7 @@ const NU_SERVE_LABELS = ["pack", "serving", "item", "bar", "bottle", "can", "sli
 const NU_OFF = "https://world.openfoodfacts.org";
 const NU_OFF_FIELDS = "code,product_name,product_name_en,generic_name,brands,quantity,product_quantity,product_quantity_unit,serving_size,serving_quantity,nutriments";
 
-let nuData = {version: 1, targets: {}, ingredients: {}, foods: [], combos: [], bakes: {}};
+let nuData = {version: 1, targets: {}, ingredients: {}, foods: [], combos: [], bakes: {}, show: ["protein"]};
 let nuSha = null;
 let nuLogs = {};           // "2027-01" -> {days: {"2027-01-05": {entries: [], auto: "logged"|"skip"}}}
 let nuLogSha = {};
@@ -80,7 +82,8 @@ function nuNormaliseData(raw){
     ingredients: d.ingredients && typeof d.ingredients === "object" ? d.ingredients : {},
     foods: Array.isArray(d.foods) ? d.foods : [],
     combos: Array.isArray(d.combos) ? d.combos : [],
-    bakes: d.bakes && typeof d.bakes === "object" ? d.bakes : {}
+    bakes: d.bakes && typeof d.bakes === "object" ? d.bakes : {},
+    show: Array.isArray(d.show) ? d.show.filter(k => NU_KEYS.includes(k) && k !== "kcal") : ["protein"]
   };
 }
 
@@ -597,6 +600,7 @@ function renderFood(){
     ${hasTargets ? "" : `<button type="button" class="nu-link" data-act="targets">Set daily targets</button>`}
   </div>`;
 
+  html += nuShowPicker();
   const day = nuDay(nuDate, false);
   NU_MEALS.forEach(meal => {
     const list = entries.filter(e => e.meal === meal);
@@ -605,7 +609,7 @@ function renderFood(){
     const foodsInMeal = list.filter(e => e.kind === "food" && nuFood(e.ref));
     html += `<div class="nu-meal">
       <div class="nu-meal-head"><span class="t">${NU_MEAL_LABEL[meal]}</span>
-        <span class="k">${list.length ? nuFmt(mt.kcal, "kcal") : ""}</span>
+        <span class="k">${list.length ? [nuFmt(mt.kcal, "kcal"), ...nuShown().map(k => `${nuFmt(mt[k], k)} ${NU_SHORT[k]}`)].map(nuEsc).join(" · ") : ""}</span>
         <button type="button" class="nu-meal-add" data-act="add" data-meal="${meal}" aria-label="Add to ${NU_MEAL_LABEL[meal]}">+</button></div>
       ${list.map(e => nuEntryRow(e)).join("")}
       ${skipped ? `<div class="nu-skipped">Skipped the planned dinner · <button type="button" class="nu-link" data-act="unskip">undo</button></div>` : ""}
@@ -621,6 +625,16 @@ function renderFood(){
   host.innerHTML = html;
 }
 
+// The nutrients you picked to show under calories ("31 g protein", "12 g fat").
+function nuShown(){ return (nuData.show || ["protein"]).filter(k => NU_SHORT[k]); }
+function nuShownLines(n){ return nuShown().map(k => `<small>${nuEsc(`${nuFmt(n[k], k)} ${NU_SHORT[k]}`)}</small>`).join(""); }
+
+function nuShowPicker(){
+  const on = nuShown();
+  return `<div class="nu-show"><span>Show</span>${Object.keys(NU_SHORT).map(k =>
+    `<button type="button" class="nu-show-chip ${on.includes(k) ? "on" : ""}" data-act="show" data-k="${k}" aria-pressed="${on.includes(k)}">${NU_SHORT[k]}</button>`).join("")}</div>`;
+}
+
 function nuEntryRow(e){
   const n = nuEntryN(e);
   const amount = e.unit === "g" ? `${nuRound(e.qty, "protein")} g` : `${nuRound(e.qty, "protein")} ${e.unit}${Number(e.qty) === 1 || /s$/.test(e.unit) ? "" : "s"}`;
@@ -633,7 +647,7 @@ function nuEntryRow(e){
   const sub = [amount, e.combo ? e.combo : null, e.edits || null, e.pending ? "planned · tap to change what's in it" : null, gap].filter(Boolean).join(" · ");
   return `<div class="nu-entry ${e.pending ? "pending" : ""}" data-act="${e.pending ? "planned" : "entry"}" data-id="${e.id}">
     <div class="nm">${nuEsc(e.name)}<small>${nuEsc(sub)}</small></div>
-    <div class="kc">${nuFmt(n.kcal, "kcal")}<small>${nuFmt(n.protein, "protein")} protein</small></div>
+    <div class="kc">${nuFmt(n.kcal, "kcal")}${nuShownLines(n)}</div>
     ${e.pending ? `<div class="nu-pending-btns"><button type="button" data-act="hadit">Had it</button><button type="button" data-act="skipdinner">Didn't have it</button></div>` : ""}
   </div>`;
 }
@@ -1471,6 +1485,11 @@ function nuInit(){
   .nu-macro-top small{color:var(--ink-soft);}
   .nu-note{color:var(--ink-soft); font-size:0.8rem; margin:10px 0 0;}
   .nu-link{background:none; border:none; color:var(--herb); font-size:0.88rem; padding:8px 0 2px; cursor:pointer; text-align:left;}
+  .nu-show{display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin:0 0 12px; font-size:0.8rem; color:var(--ink-soft);}
+  .nu-show > span{margin-right:2px;}
+  .nu-show-chip{border:1px solid var(--line); background:var(--card); color:var(--ink-soft); border-radius:999px; padding:4px 10px; font-size:0.78rem; cursor:pointer;}
+  .nu-show-chip.on{background:var(--herb); border-color:var(--herb); color:#fff;}
+  .nu-meal-head .k{text-align:right;}
   .nu-meal{margin:0 0 12px;}
   .nu-meal-head{display:flex; align-items:center; gap:8px; padding:4px 2px 6px;}
   .nu-meal-head .t{font-weight:600; font-size:0.95rem;}
@@ -1589,6 +1608,16 @@ function nuInit(){
     else if(act === "foods") nuShowFoods();
     else if(act === "data") nuShowData();
     else if(act === "goto"){ nuDate = el.dataset.date; renderFood(); }
+    else if(act === "show"){
+      const k = el.dataset.k;
+      let on = nuShown();
+      if(on.includes(k)) on = on.filter(x => x !== k);
+      else{ on.push(k); if(on.length > NU_SHOW_MAX) on.shift(); }
+      on = Object.keys(NU_SHORT).filter(x => on.includes(x));      // keep a steady order
+      nuData.show = on;
+      nuQueueSave("data", "Food tab: show " + (on.join(", ") || "calories only"));
+      renderFood();
+    }
     else if(act === "savecombo") nuSaveMealAsCombo(el.dataset.meal);
     else if(act === "entry") nuShowEntry(el.dataset.id);
     else if(act === "planned"){
