@@ -1654,6 +1654,7 @@
     "Triple Chocolate Brownies": 16
   },
   "show": [
+    "protein",
     "carbs",
     "sugar"
   ]
