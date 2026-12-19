@@ -1468,6 +1468,37 @@
       "barcode": "5060075672781",
       "id": "mxudut6n23gy",
       "src": "off"
+    },
+    {
+      "per": {
+        "kcal": 221,
+        "protein": 20.5,
+        "carbs": 25.2,
+        "sugar": 20.9,
+        "fat": 3.8,
+        "sat": 2.3,
+        "fibre": 0,
+        "salt": 0.4
+      },
+      "serve": {
+        "label": "serving",
+        "g": 180
+      },
+      "per100": {
+        "kcal": 122.77777777777779,
+        "protein": 11.38888888888889,
+        "carbs": 14,
+        "sugar": 11.61111111111111,
+        "fat": 2.111111111111111,
+        "sat": 1.2777777777777777,
+        "fibre": 0,
+        "salt": 0.22222222222222224
+      },
+      "name": "CRUNCH Vanilla Yogurt",
+      "brand": "müller x MYPROTEIN",
+      "barcode": "4025500297060",
+      "id": "mxufh9hmmv05",
+      "src": "off"
     }
   ],
   "combos": [
