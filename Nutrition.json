@@ -1408,7 +1408,24 @@
       "id": "mxucv6tewjf5"
     }
   ],
-  "combos": [],
+  "combos": [
+    {
+      "id": "mxuczs42casl",
+      "name": "Kiwi + Apple",
+      "items": [
+        {
+          "food": "mxucsgevgard",
+          "qty": 1,
+          "unit": "serve"
+        },
+        {
+          "food": "mxucv6tewjf5",
+          "qty": 1,
+          "unit": "serve"
+        }
+      ]
+    }
+  ],
   "bakes": {
     "Gingerbread and White Chocolate Cookies": 16,
     "Flapjacks": 9,
