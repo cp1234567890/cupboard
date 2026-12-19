@@ -44,6 +44,25 @@
           },
           "meal": "breakfast",
           "combo": "Kiwi + Apple"
+        },
+        {
+          "id": "mxudtw13i5r3",
+          "kind": "food",
+          "ref": "mxudt8kzhqnd",
+          "name": "Roasted Peanut Flavour Protein Bar with Roasted Peanut Pieces in White Chocolate with Sweeteners (Grenade)",
+          "unit": "pack",
+          "qty": 1,
+          "u": {
+            "kcal": 141,
+            "protein": 12,
+            "carbs": 11,
+            "sugar": 1.2,
+            "fat": 7,
+            "sat": 3.4,
+            "fibre": 1.4,
+            "salt": 0.18
+          },
+          "meal": "lunch"
         }
       ]
     }
