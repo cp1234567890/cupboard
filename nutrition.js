@@ -597,6 +597,7 @@ function renderFood(){
     <div class="nu-macros">${["protein", "carbs", "fat", "fibre"].map(macroRow).join("")}</div>
     <div class="nu-macros minor">${["sugar", "sat", "salt"].map(macroRow).join("")}</div>
     ${pending ? `<p class="nu-note">Includes the planned dinner (${nuEsc(pending.name)})</p>` : ""}
+    ${nuDate === nuToday() && hasTargets ? `<button type="button" class="nu-gap-btn" data-act="gap">What fills the gap?</button>` : ""}
     ${hasTargets ? "" : `<button type="button" class="nu-link" data-act="targets">Set daily targets</button>`}
   </div>`;
 
@@ -771,6 +772,122 @@ function nuShowDrivers(k, scope = "day", all = false){
     if(more) more.onclick = () => nuShowDrivers(k, scope, true);
     if(less) less.onclick = () => nuShowDrivers(k, scope, false);
     box.querySelectorAll(".nu-drv-keys [data-k]").forEach(b => b.onclick = () => nuShowDrivers(b.dataset.k, scope));
+  });
+}
+
+/* ---------------- What fills the gap? ---------------- */
+
+// Things you could eat now: saved foods, bake slices, and cupboard ingredients
+// that have a portion or piece size. Each is one serving.
+function nuGapCandidates(){
+  const out = [];
+  // A saved food is suggested in the amount you last logged it (5 g of chia,
+  // not the 200 g pack), or one serving if you never have.
+  const lastAmount = new Map();
+  Object.keys(nuLogs).sort().forEach(m => Object.keys(nuLogs[m].days || {}).sort().forEach(iso =>
+    (nuLogs[m].days[iso].entries || []).forEach(e => { if(e.kind === "food" && e.ref && Number(e.qty) > 0) lastAmount.set(e.ref, e); })));
+  nuData.foods.forEach(f => {
+    const last = lastAmount.get(f.id);
+    const unit = last && last.unit === "g" ? "g" : "serve";
+    const qty = last ? Number(last.qty) : 1;
+    out.push({c: {type: "food", ref: f.id, name: nuFoodTitle(f)}, name: nuFoodTitle(f), unit, qty,
+      amount: unit === "g" ? `${nuRound(qty, "protein")} g` : qty === 1 ? nuServeText(f) : `${nuRound(qty, "protein")} ${(f.serve && f.serve.label) || "serving"}s`,
+      n: nuScale(nuFoodUnitN(f, unit), qty)});
+  });
+  if(typeof recipes !== "undefined") recipes.forEach(r => {
+    const n = nuBakeSlice(r).n;
+    if(n.kcal > 0) out.push({c: {type: "bake", ref: r.name, name: r.name}, name: r.name, unit: "slice", qty: 1, amount: "1 slice", n});
+  });
+  if(typeof items !== "undefined"){
+    // Leave out what the next week's planned dinners need (the salmon for Sunday).
+    const seen = new Set();
+    for(let i = 0; i < 7; i++){
+      const plan = nuPlannedDinner(nuAddDays(nuToday(), i));
+      if(plan) plan.din.ingredients.forEach(x => { const f = nuIngredient(x.name); if(f) seen.add(f.key); });
+    }
+    items.filter(i => i.staple || Number(i.quantity) > 0).forEach(i => {
+      const f = nuIngredient(i.name);
+      if(!f || seen.has(f.key)) return;
+      const g = Number(f.d.portion) > 0 ? Number(f.d.portion) : nuGrams(f.key, 1, "pcs", f.d);
+      if(!g) return;
+      seen.add(f.key);
+      const per = {}; NU_KEYS.forEach(k => per[k] = (Number(f.d[k]) || 0) * g / 100);
+      out.push({c: {type: "ingredient", ref: f.key, name: i.name}, name: i.name, unit: Number(f.d.portion) > 0 ? "portion" : "pcs", qty: 1,
+        amount: Number(f.d.portion) > 0 ? `1 portion (${Math.round(g)} g)` : `1 (${Math.round(g)} g)`, n: per});
+    });
+  }
+  return out.filter(x => x.n.kcal >= 30);
+}
+
+// How well one serving fits what's left: protein and fibre count towards
+// their gaps; going over the calories left or the sugar/sat/salt limits costs.
+function nuGapScore(n, left){
+  let s = 0;
+  if(left.protein > 0) s += 3 * Math.min(n.protein, left.protein) / left.protein;
+  if(left.fibre > 0) s += Math.min(n.fibre, left.fibre) / left.fibre;
+  s += 0.15 * n.protein / Math.max(n.kcal, 1) * 10;              // protein per 100 kcal
+  if(n.kcal > left.kcal) s -= 2 * (n.kcal - Math.max(left.kcal, 0)) / 100;
+  ["sugar", "sat", "salt"].forEach(k => { if(left[k] !== null && n[k] > left[k]) s -= (n[k] - Math.max(left[k], 0)) / (k === "salt" ? 1 : 10); });
+  return s;
+}
+
+function nuGapLeft(total){
+  const t = nuData.targets || {};
+  const left = {};
+  left.kcal = (Number(t.kcal) || total.kcal + 600) - total.kcal;
+  left.protein = Math.max(0, (Number(t.protein) || 0) - total.protein);
+  left.fibre = Math.max(0, (Number(t.fibre) || 0) - total.fibre);
+  ["sugar", "sat", "salt"].forEach(k => left[k] = Number(t[k]) ? Number(t[k]) - total[k] : null);
+  return left;
+}
+
+function nuShowGap(){
+  const total = nuDayTotal(nuDate);
+  const left = nuGapLeft(total);
+  const cands = nuGapCandidates();
+  const ranked = cands.map(x => Object.assign({score: nuGapScore(x.n, left)}, x)).sort((a, b) => b.score - a.score);
+  const top = ranked.filter(x => x.score > 0).slice(0, 5);
+  // The best pair: the top pick, then the best fit for what it leaves.
+  let pair = null;
+  if(top.length >= 2 && (left.protein > 0 || left.fibre > 0)){
+    const a = top[0];
+    const after = nuGapLeft(nuAddTo(Object.assign({}, total), a.n));
+    const b = ranked.filter(x => x !== a).map(x => Object.assign({}, x, {score: nuGapScore(x.n, after)})).sort((p, q) => q.score - p.score)[0];
+    if(b && b.score > 0) pair = [a, b];
+  }
+  const leftBits = [`${nuFmt(Math.max(left.kcal, 0), "kcal")} left`];
+  if(left.kcal < 0) leftBits[0] = `${nuFmt(-left.kcal, "kcal")} over`;
+  if(left.protein > 0) leftBits.push(`${nuFmt(left.protein, "protein")} protein to go`);
+  if(left.fibre > 0) leftBits.push(`${nuFmt(left.fibre, "fibre")} fibre to go`);
+  ["sugar", "sat", "salt"].forEach(k => { if(left[k] !== null && left[k] < 0) leftBits.push(`${NU_SHORT[k]} already over`); });
+  const nLine = n => `${nuFmt(n.kcal, "kcal")} · ${nuFmt(n.protein, "protein")} protein${n.fibre >= 1 ? ` · ${nuFmt(n.fibre, "fibre")} fibre` : ""}`;
+  const done = left.protein <= 0 && left.fibre <= 0;
+  nuOpen(`<h2>What fills the gap?</h2>
+    <p class="nu-drv-head">${nuEsc(leftBits.join(" · "))}${nuDayEntries(nuDate).some(e => e.pending) ? `<br><small class="nu-tight">Counting tonight's planned dinner.</small>` : ""}</p>
+    ${left.kcal <= 0 ? `<p class="hint">You're already at your calories for today, so nothing is suggested.</p>` : ""}
+    ${done && left.kcal > 0 ? `<p class="hint">Protein and fibre are both hit for today.${left.kcal > 0 ? ` These fit the ${nuFmt(left.kcal, "kcal")} you have left without going over your limits.` : ""}</p>` : ""}
+    ${pair ? `<div class="nu-sub-title">Best together</div>
+      <div class="nu-gap-pair"><div><b>${nuEsc(pair[0].name)}</b> + <b>${nuEsc(pair[1].name)}</b>
+        <small>${nuEsc(nLine(nuAddTo(nuAddTo(nuZero(), pair[0].n), pair[1].n)))}</small></div>
+        <button type="button" class="btn-primary nu-gap-add">Add both</button></div>` : ""}
+    ${left.kcal > 0 ? `<div class="nu-sub-title">On their own</div>` : ""}
+    <div class="nu-results">${top.length ? top.map((x, i) => `<button type="button" class="nu-result" data-i="${i}"><span>${nuEsc(x.name)}</span>
+      <small>${nuEsc(x.amount)} · ${nuEsc(nLine(x.n))}</small></button>`).join("")
+      : left.kcal <= 0 ? "" : `<p class="nu-empty">Nothing saved fits well. Foods you scan or save, and cupboard items with a portion size, are what this picks from.</p>`}</div>
+    <p class="hint">From your saved foods, bakes and what's in the cupboard. Tap one to choose how much.</p>
+    <div class="modal-actions"><button type="button" class="btn-secondary" data-act="close">Close</button></div>`, box => {
+    box.querySelector('[data-act="close"]').onclick = nuClose;
+    box.querySelectorAll(".nu-results .nu-result").forEach(b => b.onclick = () => nuShowAmount(top[Number(b.dataset.i)].c, nuDefaultMeal()));
+    const add = box.querySelector(".nu-gap-add");
+    if(add) add.onclick = () => {
+      nuUndoPoint("fill the gap");
+      const meal = nuDefaultMeal() === "breakfast" ? "breakfast" : "snacks";
+      pair.forEach(x => {
+        const e = nuBuildEntry(x.c, x.unit, x.qty, null);
+        if(e){ e.meal = meal; nuAddEntry(nuDate, e); }
+      });
+      nuClose(); renderFood();
+    };
   });
 }
 
@@ -1588,6 +1705,11 @@ function nuInit(){
   .nu-show-chip.on{background:var(--herb); border-color:var(--herb); color:#fff;}
   .nu-meal-head .k{text-align:right;}
   .nu-meal{margin:0 0 12px;}
+  .nu-gap-btn{display:block; width:100%; margin-top:12px; padding:9px; border-radius:10px; border:1px solid var(--herb); background:none; color:var(--herb); font-size:0.9rem; cursor:pointer;}
+  .nu-gap-pair{display:flex; gap:10px; align-items:center; padding:4px 0 6px; font-size:0.92rem;}
+  .nu-gap-pair > div{flex:1; min-width:0; overflow-wrap:anywhere;}
+  .nu-gap-pair small{display:block; color:var(--ink-soft); font-size:0.78rem; margin-top:2px;}
+  .nu-gap-pair .btn-primary{flex:0 0 auto; padding:9px 14px;}
   .nu-repeat{display:block; width:100%; text-align:left; border:1px dashed var(--line); background:none; color:var(--herb); border-radius:12px; padding:9px 12px; font-size:0.9rem; cursor:pointer;}
   .nu-repeat small{display:block; color:var(--ink-soft); font-size:0.78rem; margin-top:2px; overflow-wrap:anywhere;}
   .nu-macro, .nu-kcal{cursor:pointer;}
@@ -1719,6 +1841,7 @@ function nuInit(){
     else if(act === "goto"){ nuDate = el.dataset.date; renderFood(); }
     else if(act === "repeat") nuRepeatMeal(el.dataset.meal, el.dataset.from);
     else if(act === "drivers") nuShowDrivers(el.dataset.k);
+    else if(act === "gap") nuShowGap();
     else if(act === "show"){
       const k = el.dataset.k;
       let on = nuShown();
