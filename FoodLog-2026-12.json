@@ -206,13 +206,13 @@
           "meal": "dinner",
           "qty": 1,
           "u": {
-            "kcal": 752.8650000000001,
-            "protein": 32.635,
-            "carbs": 67.69200000000001,
-            "sugar": 5.260000000000001,
-            "fat": 39.083999999999996,
-            "sat": 12.568999999999999,
-            "fibre": 3.2382500000000003,
+            "kcal": 921.065,
+            "protein": 43.655,
+            "carbs": 85.77199999999999,
+            "sugar": 7.200000000000001,
+            "fat": 43.804,
+            "sat": 13.168999999999999,
+            "fibre": 7.9982500000000005,
             "salt": 3.10625
           },
           "ings": [
@@ -253,7 +253,7 @@
             },
             {
               "name": "Brown rice",
-              "quantity": 80,
+              "quantity": 100,
               "unit": "g"
             },
             {
@@ -265,9 +265,14 @@
               "name": "Butter",
               "quantity": 15,
               "unit": "g"
+            },
+            {
+              "name": "Frozen edamame",
+              "quantity": 80,
+              "unit": "g"
             }
           ],
-          "edits": "no basmati rice · no pak choi · + brown rice · honey 5 g · butter 15 g",
+          "edits": "no basmati rice · no pak choi · + brown rice · honey 5 g · butter 15 g · + frozen edamame",
           "planned": true
         }
       ],
