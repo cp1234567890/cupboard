@@ -1655,7 +1655,6 @@
   },
   "show": [
     "protein",
-    "carbs",
-    "sugar"
+    "carbs"
   ]
 }
