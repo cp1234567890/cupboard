@@ -2,6 +2,29 @@
   "days": {
     "2026-12-18": {
       "entries": []
+    },
+    "2026-12-19": {
+      "entries": [
+        {
+          "id": "mxuczf260mgd",
+          "kind": "food",
+          "ref": "mxucsgevgard",
+          "name": "Kiwi",
+          "unit": "item",
+          "qty": 1,
+          "u": {
+            "kcal": 43,
+            "protein": 0.8,
+            "carbs": 10,
+            "sugar": 4.5,
+            "fat": 0.4,
+            "sat": 0,
+            "fibre": 2,
+            "salt": 0
+          },
+          "meal": "breakfast"
+        }
+      ]
     }
   }
 }
