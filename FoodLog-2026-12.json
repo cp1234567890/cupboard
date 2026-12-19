@@ -82,6 +82,25 @@
             "salt": 0.36
           },
           "meal": "lunch"
+        },
+        {
+          "id": "mxufheb6sr9h",
+          "kind": "food",
+          "ref": "mxufh9hmmv05",
+          "name": "CRUNCH Vanilla Yogurt (müller x MYPROTEIN)",
+          "unit": "serving",
+          "qty": 1,
+          "u": {
+            "kcal": 221,
+            "protein": 20.5,
+            "carbs": 25.2,
+            "sugar": 20.9,
+            "fat": 3.8,
+            "sat": 2.3,
+            "fibre": 0,
+            "salt": 0.4
+          },
+          "meal": "lunch"
         }
       ]
     }
