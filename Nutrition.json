@@ -1348,27 +1348,27 @@
   "foods": [
     {
       "per": {
-        "kcal": 27,
-        "protein": 0.5,
-        "carbs": 4.7,
+        "kcal": 43,
+        "protein": 0.8,
+        "carbs": 10,
         "sugar": 4.5,
-        "fat": 0.5,
+        "fat": 0.4,
         "sat": 0,
-        "fibre": 1,
+        "fibre": 2,
         "salt": 0
       },
       "serve": {
         "label": "item",
-        "g": 75
+        "g": 70
       },
       "per100": {
-        "kcal": 36,
-        "protein": 0.6666666666666666,
-        "carbs": 6.266666666666667,
-        "sugar": 6,
-        "fat": 0.6666666666666666,
+        "kcal": 61.42857142857143,
+        "protein": 1.1428571428571428,
+        "carbs": 14.285714285714286,
+        "sugar": 6.428571428571429,
+        "fat": 0.5714285714285714,
         "sat": 0,
-        "fibre": 1.3333333333333333,
+        "fibre": 2.857142857142857,
         "salt": 0
       },
       "name": "Kiwi",
@@ -1380,12 +1380,12 @@
     {
       "per": {
         "kcal": 77,
-        "protein": 0,
-        "carbs": 0,
-        "sugar": 0,
-        "fat": 0,
+        "protein": 0.9,
+        "carbs": 17.4,
+        "sugar": 17.4,
+        "fat": 0.8,
         "sat": 0,
-        "fibre": 0,
+        "fibre": 1.8,
         "salt": 0
       },
       "serve": {
@@ -1394,12 +1394,12 @@
       },
       "per100": {
         "kcal": 51.33333333333333,
-        "protein": 0,
-        "carbs": 0,
-        "sugar": 0,
-        "fat": 0,
+        "protein": 0.6,
+        "carbs": 11.6,
+        "sugar": 11.6,
+        "fat": 0.5333333333333333,
         "sat": 0,
-        "fibre": 0,
+        "fibre": 1.2,
         "salt": 0
       },
       "name": "Apple",
