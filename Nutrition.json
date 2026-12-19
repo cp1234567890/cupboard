@@ -1406,6 +1406,37 @@
       "brand": "",
       "barcode": "",
       "id": "mxucv6tewjf5"
+    },
+    {
+      "per": {
+        "kcal": 141,
+        "protein": 12,
+        "carbs": 11,
+        "sugar": 1.2,
+        "fat": 7,
+        "sat": 3.4,
+        "fibre": 1.4,
+        "salt": 0.18
+      },
+      "serve": {
+        "label": "pack",
+        "g": 35
+      },
+      "per100": {
+        "kcal": 402.8571428571429,
+        "protein": 34.285714285714285,
+        "carbs": 31.42857142857143,
+        "sugar": 3.4285714285714284,
+        "fat": 20,
+        "sat": 9.714285714285714,
+        "fibre": 4,
+        "salt": 0.5142857142857142
+      },
+      "name": "Roasted Peanut Flavour Protein Bar with Roasted Peanut Pieces in White Chocolate with Sweeteners",
+      "brand": "Grenade",
+      "barcode": "5060811383483",
+      "id": "mxudt8kzhqnd",
+      "src": "off"
     }
   ],
   "combos": [
