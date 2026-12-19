@@ -23,6 +23,25 @@
             "salt": 0
           },
           "meal": "breakfast"
+        },
+        {
+          "id": "mxuczlfpo9fq",
+          "kind": "food",
+          "ref": "mxucv6tewjf5",
+          "name": "Apple",
+          "unit": "item",
+          "qty": 1,
+          "u": {
+            "kcal": 77,
+            "protein": 0.9,
+            "carbs": 17.4,
+            "sugar": 17.4,
+            "fat": 0.8,
+            "sat": 0,
+            "fibre": 1.8,
+            "salt": 0
+          },
+          "meal": "breakfast"
         }
       ]
     }
