@@ -717,7 +717,7 @@ function nuRepeatMeal(meal, fromIso){
 
 /* ---------------- What's driving a nutrient ---------------- */
 
-function nuShowDrivers(k, scope = "day"){
+function nuShowDrivers(k, scope = "day", all = false){
   const today = nuToday();
   let isos = [nuDate];
   if(scope === "week"){
@@ -741,7 +741,8 @@ function nuShowDrivers(k, scope = "day"){
     });
   });
   const rows = [...byName.values()].sort((a, b) => b.v - a.v);
-  const top = rows.slice(0, 12), rest = rows.slice(12).reduce((s, r) => s + r.v, 0);
+  const TOP = 5;
+  const top = all ? rows : rows.slice(0, TOP), others = all ? [] : rows.slice(TOP), rest = others.reduce((s, r) => s + r.v, 0);
   const t = Number((nuData.targets || {})[k]) || 0;
   const avg = scope === "week" && daysLogged ? total / daysLogged : null;
   const unitOf = v => nuFmt(v, k);
@@ -760,11 +761,15 @@ function nuShowDrivers(k, scope = "day"){
     <div class="nu-drv">${top.length ? top.map(r => `<div class="nu-drv-row">
         <div class="nu-drv-top"><span>${nuEsc(r.name)}${r.times > 1 ? ` <small>×${r.times}</small>` : ""}${r.pending ? ` <small>planned</small>` : ""}</span><span>${nuEsc(unitOf(r.v))} <small>${pct(r.v)}%</small></span></div>
         <div class="nu-bar"><i style="width:${(r.v / top[0].v * 100).toFixed(1)}%"></i></div></div>`).join("")
-      + (rest > 0 ? `<div class="nu-drv-row"><div class="nu-drv-top"><span>Everything else</span><span>${nuEsc(unitOf(rest))} <small>${pct(rest)}%</small></span></div></div>` : "")
+      + (others.length ? `<button type="button" class="nu-drv-rest" data-act="all"><span>${others.length} other item${others.length === 1 ? "" : "s"} <small>Show all</small></span><span>${nuEsc(unitOf(rest))} <small>${pct(rest)}%</small></span></button>` : "")
+      + (all && rows.length > TOP ? `<button type="button" class="nu-link" data-act="less">Show top ${TOP} only</button>` : "")
       : `<p class="nu-empty">Nothing logged with any ${NU_LABEL[k].toLowerCase()} ${scope === "day" ? "on this day" : "this week"}.</p>`}</div>
     <div class="modal-actions"><button type="button" class="btn-secondary" data-act="close">Done</button></div>`, box => {
     box.querySelector('[data-act="close"]').onclick = nuClose;
     box.querySelectorAll("[data-scope]").forEach(b => b.onclick = () => nuShowDrivers(k, b.dataset.scope));
+    const more = box.querySelector('[data-act="all"]'), less = box.querySelector('[data-act="less"]');
+    if(more) more.onclick = () => nuShowDrivers(k, scope, true);
+    if(less) less.onclick = () => nuShowDrivers(k, scope, false);
     box.querySelectorAll(".nu-drv-keys [data-k]").forEach(b => b.onclick = () => nuShowDrivers(b.dataset.k, scope));
   });
 }
@@ -1593,6 +1598,8 @@ function nuInit(){
   .nu-drv-top > span:first-child{min-width:0; overflow-wrap:anywhere;}
   .nu-drv-top > span:last-child{white-space:nowrap;}
   .nu-drv-top small{color:var(--ink-soft); font-size:0.78rem;}
+  .nu-drv-rest{display:flex; justify-content:space-between; gap:10px; border:none; border-top:1px solid var(--line); background:none; color:var(--ink-soft); padding:9px 0 0; font-size:0.88rem; cursor:pointer; text-align:left; font-variant-numeric:tabular-nums;}
+  .nu-drv-rest small{color:var(--herb); margin-left:4px;}
   .nu-meal-head{display:flex; align-items:center; gap:8px; padding:4px 2px 6px;}
   .nu-meal-head .t{font-weight:600; font-size:0.95rem;}
   .nu-meal-head .k{margin-left:auto; color:var(--ink-soft); font-size:0.85rem; font-variant-numeric:tabular-nums;}
