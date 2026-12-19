@@ -1592,6 +1592,37 @@
       "barcode": "29434718",
       "id": "mxunay9cxmq7",
       "src": "off"
+    },
+    {
+      "per100": {
+        "kcal": 251,
+        "protein": 0.3,
+        "carbs": 61.6,
+        "sugar": 61.6,
+        "fat": 0.1,
+        "sat": 0.1,
+        "fibre": 1.1,
+        "salt": 0.05
+      },
+      "serve": {
+        "label": "serving",
+        "g": 100
+      },
+      "per": {
+        "kcal": 251,
+        "protein": 0.3,
+        "carbs": 61.6,
+        "sugar": 61.6,
+        "fat": 0.1,
+        "sat": 0.1,
+        "fibre": 1.1,
+        "salt": 0.05
+      },
+      "name": "Strawberry Jam",
+      "brand": "Simply M&S",
+      "barcode": "00881944",
+      "id": "mxunczg536dj",
+      "src": "off"
     }
   ],
   "combos": [
