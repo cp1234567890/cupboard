@@ -1652,5 +1652,9 @@
     "Pistachio Stuffed Cookies": 6,
     "Salted Caramel Brownies": 16,
     "Triple Chocolate Brownies": 16
-  }
+  },
+  "show": [
+    "protein",
+    "sugar"
+  ]
 }
