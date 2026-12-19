@@ -63,6 +63,25 @@
             "salt": 0.18
           },
           "meal": "lunch"
+        },
+        {
+          "id": "mxuduufia5gk",
+          "kind": "food",
+          "ref": "mxudut6n23gy",
+          "name": "Strawberry Protein Shake (For Goodness Shakes)",
+          "unit": "pack",
+          "qty": 1,
+          "u": {
+            "kcal": 218,
+            "protein": 35,
+            "carbs": 17.8,
+            "sugar": 16.8,
+            "fat": 0.7,
+            "sat": 0.3,
+            "fibre": 0,
+            "salt": 0.36
+          },
+          "meal": "lunch"
         }
       ]
     }
