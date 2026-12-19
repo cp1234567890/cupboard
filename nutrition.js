@@ -584,13 +584,13 @@ function renderFood(){
   const left = kcalT ? kcalT - total.kcal : null;
   const macroRow = k => {
     const tv = Number(t[k]) || 0;
-    return `<div class="nu-macro"><div class="nu-macro-top"><span>${NU_LABEL[k]}</span>
+    return `<div class="nu-macro" data-act="drivers" data-k="${k}" role="button" aria-label="What's in today's ${NU_LABEL[k].toLowerCase()}"><div class="nu-macro-top"><span>${NU_LABEL[k]}</span>
       <span>${nuFmt(total[k], k)}${tv ? ` <small>/ ${nuFmt(tv, k)}${NU_LIMIT[k] ? " max" : ""}</small>` : ""}</span></div>
       ${nuBar(total[k], tv, NU_LIMIT[k])}</div>`;
   };
 
   let html = `<div class="nu-card nu-summary">
-    <div class="nu-kcal"><span class="big">${Math.round(total.kcal).toLocaleString("en-GB")}</span>
+    <div class="nu-kcal" data-act="drivers" data-k="kcal" role="button" aria-label="What's in today's calories"><span class="big">${Math.round(total.kcal).toLocaleString("en-GB")}</span>
       <span class="of">${kcalT ? `/ ${kcalT.toLocaleString("en-GB")} kcal` : "kcal"}</span>
       ${left !== null ? `<span class="left ${left < 0 ? "over" : ""}">${Math.abs(Math.round(left)).toLocaleString("en-GB")} ${left < 0 ? "over" : "left"}</span>` : ""}</div>
     ${nuBar(total.kcal, kcalT, false)}
@@ -607,11 +607,14 @@ function renderFood(){
     const mt = nuZero(); list.forEach(e => nuAddTo(mt, nuEntryN(e)));
     const skipped = meal === "dinner" && day && day.auto === "skip" && nuPlannedDinner(nuDate);
     const foodsInMeal = list.filter(e => e.kind === "food" && nuFood(e.ref));
+    const last = list.length ? null : nuLastMeal(nuDate, meal);
     html += `<div class="nu-meal">
       <div class="nu-meal-head"><span class="t">${NU_MEAL_LABEL[meal]}</span>
         <span class="k">${list.length ? [nuFmt(mt.kcal, "kcal"), ...nuShown().map(k => `${nuFmt(mt[k], k)} ${NU_SHORT[k]}`)].map(nuEsc).join(" · ") : ""}</span>
         <button type="button" class="nu-meal-add" data-act="add" data-meal="${meal}" aria-label="Add to ${NU_MEAL_LABEL[meal]}">+</button></div>
       ${list.map(e => nuEntryRow(e)).join("")}
+      ${last ? `<button type="button" class="nu-repeat" data-act="repeat" data-meal="${meal}" data-from="${last.iso}">
+        <span>Same as ${nuEsc(last.label)}</span><small>${nuEsc(last.entries.map(e => e.name).join(", "))} · ${nuEsc(nuFmt(last.total.kcal, "kcal"))}</small></button>` : ""}
       ${skipped ? `<div class="nu-skipped">Skipped the planned dinner · <button type="button" class="nu-link" data-act="unskip">undo</button></div>` : ""}
       ${foodsInMeal.length >= 2 ? `<button type="button" class="nu-link nu-combo-link" data-act="savecombo" data-meal="${meal}">Save ${NU_MEAL_LABEL[meal].toLowerCase()} as a combo</button>` : ""}
     </div>`;
@@ -675,6 +678,95 @@ function nuWeekHtml(){
   }
   const avgText = logged ? `Average over ${logged} logged day${logged === 1 ? "" : "s"}: ${nuLine(nuScale(avg, 1 / logged), ["kcal", "protein", "fibre"])}` : "Nothing logged this week yet";
   return `<div class="nu-card nu-week"><div class="nu-week-cols">${cols.join("")}</div><p class="nu-note">${nuEsc(avgText)}</p></div>`;
+}
+
+/* ---------------- Repeat a meal ---------------- */
+
+// The most recent day in the last week with something logged for this meal.
+function nuLastMeal(iso, meal){
+  for(let i = 1; i <= 7; i++){
+    const d = nuAddDays(iso, -i);
+    const day = nuDay(d, false);
+    const entries = day ? day.entries.filter(e => e.meal === meal) : [];
+    if(entries.length){
+      const total = nuZero(); entries.forEach(e => nuAddTo(total, nuEntryN(e)));
+      const label = i === 1 ? "yesterday" : nuFromIso(d).toLocaleDateString("en-GB", {weekday: "long"});
+      return {iso: d, entries, total, label};
+    }
+  }
+  return null;
+}
+
+function nuRepeatMeal(meal, fromIso){
+  const from = nuDay(fromIso, false);
+  const entries = from ? from.entries.filter(e => e.meal === meal) : [];
+  if(!entries.length) return;
+  nuUndoPoint(`repeat ${NU_MEAL_LABEL[meal].toLowerCase()}`);
+  nuMarkStarted();
+  const day = nuDay(nuDate, true);
+  entries.forEach(e => {
+    const copy = JSON.parse(JSON.stringify(e));
+    copy.id = nuId();
+    delete copy.planned; delete copy.pending;
+    day.entries.push(copy);
+  });
+  if(entries.some(e => e.kind === "dinner")) day.auto = "logged";
+  nuSaveDay(nuDate, `Same ${NU_MEAL_LABEL[meal].toLowerCase()} as ${fromIso}`);
+  renderFood();
+}
+
+/* ---------------- What's driving a nutrient ---------------- */
+
+function nuShowDrivers(k, scope = "day"){
+  const today = nuToday();
+  let isos = [nuDate];
+  if(scope === "week"){
+    const start = nuMonday(nuDate);
+    isos = Array.from({length: 7}, (_, i) => nuAddDays(start, i)).filter(d => d <= today);
+  }
+  const byName = new Map();
+  let total = 0, daysLogged = 0;
+  isos.forEach(iso => {
+    // The week counts only what was eaten; a single day also shows tonight's plan.
+    const entries = scope === "week" ? nuDayEntries(iso).filter(e => !e.pending) : nuDayEntries(iso);
+    if(entries.length) daysLogged++;
+    entries.forEach(e => {
+      const v = Number(nuEntryN(e)[k]) || 0;
+      if(v <= 0) return;
+      total += v;
+      const key = e.name;
+      const row = byName.get(key) || {name: e.name, v: 0, times: 0, pending: false};
+      row.v += v; row.times++; if(e.pending) row.pending = true;
+      byName.set(key, row);
+    });
+  });
+  const rows = [...byName.values()].sort((a, b) => b.v - a.v);
+  const top = rows.slice(0, 12), rest = rows.slice(12).reduce((s, r) => s + r.v, 0);
+  const t = Number((nuData.targets || {})[k]) || 0;
+  const avg = scope === "week" && daysLogged ? total / daysLogged : null;
+  const unitOf = v => nuFmt(v, k);
+  const pct = v => total ? Math.round(v / total * 100) : 0;
+  const headline = scope === "day"
+    ? `${unitOf(total)}${t ? ` of ${unitOf(t)}${NU_LIMIT[k] ? " max" : ""}` : ""} on ${nuPretty(nuDate).replace(/^.* · /, "")}`
+    : `${unitOf(total)} this week${avg !== null ? ` · ${unitOf(avg)} a day on average${t ? ` (target ${unitOf(t)})` : ""}` : ""}`;
+  const keys = ["kcal", "protein", "carbs", "sugar", "fat", "sat", "fibre", "salt"];
+  nuOpen(`<h2>What's in your ${NU_LABEL[k].toLowerCase()}</h2>
+    <div class="chips nu-mode">
+      <button type="button" class="chip ${scope === "day" ? "active" : ""}" data-scope="day">${nuDate === today ? "Today" : "This day"}</button>
+      <button type="button" class="chip ${scope === "week" ? "active" : ""}" data-scope="week">This week</button>
+    </div>
+    <div class="chips nu-mode nu-drv-keys">${keys.map(x => `<button type="button" class="chip ${x === k ? "active" : ""}" data-k="${x}">${x === "kcal" ? "calories" : NU_SHORT[x]}</button>`).join("")}</div>
+    <p class="nu-drv-head">${nuEsc(headline)}</p>
+    <div class="nu-drv">${top.length ? top.map(r => `<div class="nu-drv-row">
+        <div class="nu-drv-top"><span>${nuEsc(r.name)}${r.times > 1 ? ` <small>×${r.times}</small>` : ""}${r.pending ? ` <small>planned</small>` : ""}</span><span>${nuEsc(unitOf(r.v))} <small>${pct(r.v)}%</small></span></div>
+        <div class="nu-bar"><i style="width:${(r.v / top[0].v * 100).toFixed(1)}%"></i></div></div>`).join("")
+      + (rest > 0 ? `<div class="nu-drv-row"><div class="nu-drv-top"><span>Everything else</span><span>${nuEsc(unitOf(rest))} <small>${pct(rest)}%</small></span></div></div>` : "")
+      : `<p class="nu-empty">Nothing logged with any ${NU_LABEL[k].toLowerCase()} ${scope === "day" ? "on this day" : "this week"}.</p>`}</div>
+    <div class="modal-actions"><button type="button" class="btn-secondary" data-act="close">Done</button></div>`, box => {
+    box.querySelector('[data-act="close"]').onclick = nuClose;
+    box.querySelectorAll("[data-scope]").forEach(b => b.onclick = () => nuShowDrivers(k, b.dataset.scope));
+    box.querySelectorAll(".nu-drv-keys [data-k]").forEach(b => b.onclick = () => nuShowDrivers(b.dataset.k, scope));
+  });
 }
 
 /* ---------------- Modal ---------------- */
@@ -1491,6 +1583,16 @@ function nuInit(){
   .nu-show-chip.on{background:var(--herb); border-color:var(--herb); color:#fff;}
   .nu-meal-head .k{text-align:right;}
   .nu-meal{margin:0 0 12px;}
+  .nu-repeat{display:block; width:100%; text-align:left; border:1px dashed var(--line); background:none; color:var(--herb); border-radius:12px; padding:9px 12px; font-size:0.9rem; cursor:pointer;}
+  .nu-repeat small{display:block; color:var(--ink-soft); font-size:0.78rem; margin-top:2px; overflow-wrap:anywhere;}
+  .nu-macro, .nu-kcal{cursor:pointer;}
+  .nu-drv-keys{flex-wrap:wrap;}
+  .nu-drv-head{font-size:0.92rem; margin:6px 0 10px; font-variant-numeric:tabular-nums;}
+  .nu-drv{display:flex; flex-direction:column; gap:9px; margin-bottom:8px;}
+  .nu-drv-top{display:flex; justify-content:space-between; gap:10px; font-size:0.9rem; font-variant-numeric:tabular-nums;}
+  .nu-drv-top > span:first-child{min-width:0; overflow-wrap:anywhere;}
+  .nu-drv-top > span:last-child{white-space:nowrap;}
+  .nu-drv-top small{color:var(--ink-soft); font-size:0.78rem;}
   .nu-meal-head{display:flex; align-items:center; gap:8px; padding:4px 2px 6px;}
   .nu-meal-head .t{font-weight:600; font-size:0.95rem;}
   .nu-meal-head .k{margin-left:auto; color:var(--ink-soft); font-size:0.85rem; font-variant-numeric:tabular-nums;}
@@ -1608,6 +1710,8 @@ function nuInit(){
     else if(act === "foods") nuShowFoods();
     else if(act === "data") nuShowData();
     else if(act === "goto"){ nuDate = el.dataset.date; renderFood(); }
+    else if(act === "repeat") nuRepeatMeal(el.dataset.meal, el.dataset.from);
+    else if(act === "drivers") nuShowDrivers(el.dataset.k);
     else if(act === "show"){
       const k = el.dataset.k;
       let on = nuShown();
