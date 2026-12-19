@@ -206,14 +206,14 @@
           "meal": "dinner",
           "qty": 1,
           "u": {
-            "kcal": 694.892,
-            "protein": 32.61019999999999,
-            "carbs": 80.968,
-            "sugar": 18.535999999999994,
-            "fat": 26.784,
-            "sat": 4.768999999999998,
+            "kcal": 752.8650000000001,
+            "protein": 32.635,
+            "carbs": 67.69200000000001,
+            "sugar": 5.260000000000001,
+            "fat": 39.083999999999996,
+            "sat": 12.568999999999999,
             "fibre": 3.2382500000000003,
-            "salt": 2.88125
+            "salt": 3.10625
           },
           "ings": [
             {
@@ -223,11 +223,6 @@
             },
             {
               "name": "soy sauce",
-              "unit": "tbsp",
-              "quantity": 1
-            },
-            {
-              "name": "honey",
               "unit": "tbsp",
               "quantity": 1
             },
@@ -260,9 +255,19 @@
               "name": "Brown rice",
               "quantity": 80,
               "unit": "g"
+            },
+            {
+              "name": "Honey",
+              "quantity": 5,
+              "unit": "g"
+            },
+            {
+              "name": "Butter",
+              "quantity": 15,
+              "unit": "g"
             }
           ],
-          "edits": "no butter · no basmati rice · no pak choi · + brown rice",
+          "edits": "no basmati rice · no pak choi · + brown rice · honey 5 g · butter 15 g",
           "planned": true
         }
       ],
