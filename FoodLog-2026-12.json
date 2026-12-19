@@ -196,8 +196,77 @@
             "salt": 0.0005
           },
           "meal": "snacks"
+        },
+        {
+          "id": "mxuobgqb8frr",
+          "kind": "dinner",
+          "ref": "Chilli & Ginger Salmon with Basmati Rice & Steamed Pak Choi",
+          "name": "Chilli & Ginger Salmon with Basmati Rice & Steamed Pak Choi",
+          "unit": "portion",
+          "meal": "dinner",
+          "qty": 1,
+          "u": {
+            "kcal": 694.892,
+            "protein": 32.61019999999999,
+            "carbs": 80.968,
+            "sugar": 18.535999999999994,
+            "fat": 26.784,
+            "sat": 4.768999999999998,
+            "fibre": 3.2382500000000003,
+            "salt": 2.88125
+          },
+          "ings": [
+            {
+              "name": "salmon fillet",
+              "unit": "pcs",
+              "quantity": 1
+            },
+            {
+              "name": "soy sauce",
+              "unit": "tbsp",
+              "quantity": 1
+            },
+            {
+              "name": "honey",
+              "unit": "tbsp",
+              "quantity": 1
+            },
+            {
+              "name": "fresh ginger",
+              "unit": "tsp",
+              "quantity": 1
+            },
+            {
+              "name": "chilli flakes",
+              "unit": "tsp",
+              "quantity": 0.5
+            },
+            {
+              "name": "garlic",
+              "unit": "clove",
+              "quantity": 1
+            },
+            {
+              "name": "sesame oil",
+              "unit": "tsp",
+              "quantity": 1
+            },
+            {
+              "name": "sesame seeds",
+              "unit": "tsp",
+              "quantity": 1
+            },
+            {
+              "name": "Brown rice",
+              "quantity": 80,
+              "unit": "g"
+            }
+          ],
+          "edits": "no butter · no basmati rice · no pak choi · + brown rice",
+          "planned": true
         }
-      ]
+      ],
+      "auto": "logged"
     }
   }
 }
