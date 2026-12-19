@@ -22,7 +22,8 @@
             "fibre": 2,
             "salt": 0
           },
-          "meal": "breakfast"
+          "meal": "breakfast",
+          "combo": "Kiwi + Apple"
         },
         {
           "id": "mxuczlfpo9fq",
@@ -41,7 +42,8 @@
             "fibre": 1.8,
             "salt": 0
           },
-          "meal": "breakfast"
+          "meal": "breakfast",
+          "combo": "Kiwi + Apple"
         }
       ]
     }
