@@ -1499,6 +1499,37 @@
       "barcode": "4025500297060",
       "id": "mxufh9hmmv05",
       "src": "off"
+    },
+    {
+      "per100": {
+        "kcal": 391,
+        "protein": 32.8,
+        "carbs": 34.4,
+        "sugar": 1.9,
+        "fat": 14.4,
+        "sat": 5.3,
+        "fibre": 0,
+        "salt": 0.4
+      },
+      "serve": {
+        "label": "bar",
+        "g": 64
+      },
+      "per": {
+        "kcal": 250.24,
+        "protein": 20.991999999999997,
+        "carbs": 22.016,
+        "sugar": 1.216,
+        "fat": 9.216000000000001,
+        "sat": 3.392,
+        "fibre": 0,
+        "salt": 0.256
+      },
+      "name": "Chocolate Brownie Smart Protein Bar",
+      "brand": "PhD",
+      "barcode": "5025324013203",
+      "id": "mxuipg1btb48",
+      "src": "off"
     }
   ],
   "combos": [
