@@ -101,6 +101,25 @@
             "salt": 0.4
           },
           "meal": "lunch"
+        },
+        {
+          "id": "mxuiphuq3kb8",
+          "kind": "food",
+          "ref": "mxuipg1btb48",
+          "name": "Chocolate Brownie Smart Protein Bar (PhD)",
+          "unit": "bar",
+          "qty": 1,
+          "u": {
+            "kcal": 250.24,
+            "protein": 20.991999999999997,
+            "carbs": 22.016,
+            "sugar": 1.216,
+            "fat": 9.216000000000001,
+            "sat": 3.392,
+            "fibre": 0,
+            "salt": 0.256
+          },
+          "meal": "breakfast"
         }
       ]
     }
