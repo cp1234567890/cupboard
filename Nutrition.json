@@ -1530,6 +1530,37 @@
       "barcode": "5025324013203",
       "id": "mxuipg1btb48",
       "src": "off"
+    },
+    {
+      "per100": {
+        "kcal": 103,
+        "protein": 4,
+        "carbs": 4.2,
+        "sugar": 4.2,
+        "fat": 7.6,
+        "sat": 5.1,
+        "fibre": 4.2,
+        "salt": 0.25
+      },
+      "serve": {
+        "label": "serving",
+        "g": 1000
+      },
+      "per": {
+        "kcal": 1030,
+        "protein": 40,
+        "carbs": 42,
+        "sugar": 42,
+        "fat": 76,
+        "sat": 51,
+        "fibre": 42,
+        "salt": 2.5
+      },
+      "name": "GREEK STYLE NATURAL YOGURT",
+      "brand": "Sainsbury's",
+      "barcode": "00277679",
+      "id": "mxun73p8d8rz",
+      "src": "off"
     }
   ],
   "combos": [
