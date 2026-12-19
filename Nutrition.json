@@ -1345,7 +1345,39 @@
       "src": "est"
     }
   },
-  "foods": [],
+  "foods": [
+    {
+      "per": {
+        "kcal": 27,
+        "protein": 0.5,
+        "carbs": 4.7,
+        "sugar": 4.5,
+        "fat": 0.5,
+        "sat": 0,
+        "fibre": 1,
+        "salt": 0
+      },
+      "serve": {
+        "label": "item",
+        "g": 75
+      },
+      "per100": {
+        "kcal": 36,
+        "protein": 0.6666666666666666,
+        "carbs": 6.266666666666667,
+        "sugar": 6,
+        "fat": 0.6666666666666666,
+        "sat": 0,
+        "fibre": 1.3333333333333333,
+        "salt": 0
+      },
+      "name": "Kiwi",
+      "brand": "",
+      "barcode": "10043240",
+      "id": "mxucsgevgard",
+      "src": "off"
+    }
+  ],
   "combos": [],
   "bakes": {
     "Gingerbread and White Chocolate Cookies": 16,
