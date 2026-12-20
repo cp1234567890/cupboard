@@ -1732,8 +1732,8 @@
     "Triple Chocolate Brownies": 16
   },
   "show": [
-    "sugar",
     "fat",
+    "sat",
     "fibre"
   ]
 }
