@@ -378,6 +378,25 @@
           },
           "meal": "snacks",
           "combo": "Impact Whey Protein + Collagen + Milk"
+        },
+        {
+          "id": "mxvwf9bbqfq0",
+          "kind": "food",
+          "ref": "mxun73p8d8rz",
+          "name": "GREEK STYLE NATURAL YOGURT (Sainsbury's)",
+          "unit": "g",
+          "qty": 300,
+          "u": {
+            "kcal": 1.03,
+            "protein": 0.04,
+            "carbs": 0.042,
+            "sugar": 0.042,
+            "fat": 0.076,
+            "sat": 0.051,
+            "fibre": 0,
+            "salt": 0.0025
+          },
+          "meal": "lunch"
         }
       ]
     }
