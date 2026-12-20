@@ -454,8 +454,72 @@
             "salt": 0.0007000000000000001
           },
           "meal": "lunch"
+        },
+        {
+          "id": "mxvxbnovzew9",
+          "kind": "dinner",
+          "ref": "Gochujang-Glazed Salmon with Sesame Rice & Steamed Pak Choi",
+          "name": "Gochujang-Glazed Salmon with Sesame Rice & Steamed Pak Choi",
+          "unit": "portion",
+          "meal": "dinner",
+          "qty": 1,
+          "u": {
+            "kcal": 649.1099999999999,
+            "protein": 40.2865,
+            "carbs": 36.975,
+            "sugar": 3.807,
+            "fat": 36.175,
+            "sat": 11.524,
+            "fibre": 8.308250000000001,
+            "salt": 3.15375
+          },
+          "ings": [
+            {
+              "name": "salmon fillet",
+              "unit": "pcs",
+              "quantity": 1
+            },
+            {
+              "name": "soy sauce",
+              "unit": "tbsp",
+              "quantity": 1
+            },
+            {
+              "name": "garlic",
+              "unit": "clove",
+              "quantity": 1
+            },
+            {
+              "name": "butter",
+              "unit": "tbsp",
+              "quantity": 1
+            },
+            {
+              "name": "sesame seeds",
+              "unit": "tsp",
+              "quantity": 1
+            },
+            {
+              "name": "Potatoes",
+              "quantity": 200,
+              "unit": "g"
+            },
+            {
+              "name": "Spinach",
+              "quantity": 20,
+              "unit": "g"
+            },
+            {
+              "name": "Frozen edamame",
+              "quantity": 80,
+              "unit": "g"
+            }
+          ],
+          "edits": "no basmati rice · no pak choi · no gochujang paste · no honey · no sesame oil · no rice vinegar · + potatoes · + spinach · + frozen edamame",
+          "planned": true
         }
-      ]
+      ],
+      "auto": "logged"
     }
   }
 }
