@@ -403,9 +403,37 @@ function nuRecent(limit = 12){
   return out;
 }
 
+// A combo item is a saved food ({food, qty, unit: "serve"|"g"}) or an
+// ingredient ({ing, qty, unit: "g"|"each"|"portion"}), e.g. a shake + 400 g milk.
+function nuComboItemOk(it){ return it.ing ? !!nuData.ingredients[it.ing] : !!nuFood(it.food); }
+function nuComboItemName(it){
+  if(it.ing) return it.ing.replace(/^./, c => c.toUpperCase());
+  const f = nuFood(it.food); return f ? nuFoodTitle(f) : "?";
+}
+function nuComboItemUnit(it){
+  if(it.ing || it.unit === "g") return it.unit === "g" ? "g" : it.unit;
+  const f = nuFood(it.food); return (f && f.serve && f.serve.label) || "serving";
+}
+// Nutrition of one unit of a combo item.
+function nuComboItemN(it){
+  if(it.ing){
+    const e = nuBuildEntry({type: "ingredient", ref: it.ing, name: nuComboItemName(it)}, it.unit === "each" ? "pcs" : it.unit, 1, null);
+    return e ? e.u : nuZero();
+  }
+  const f = nuFood(it.food);
+  return f ? nuFoodUnitN(f, it.unit) : nuZero();
+}
+function nuComboEntry(it, meal, comboName){
+  const name = nuComboItemName(it);
+  if(it.ing) return {meal, kind: "ingredient", ref: it.ing, name, combo: comboName, unit: it.unit, qty: it.qty, u: nuComboItemN(it)};
+  return {meal, kind: "food", ref: it.food, name, combo: comboName, unit: nuComboItemUnit(it), qty: it.qty, u: nuComboItemN(it)};
+}
+// Logged entries that can go into a combo: saved foods and ingredients.
+function nuComboable(e){ return (e.kind === "food" && nuFood(e.ref)) || (e.kind === "ingredient" && nuData.ingredients[e.ref]); }
+
 function nuComboTotal(c){
   const t = nuZero();
-  c.items.forEach(it => { const f = nuFood(it.food); if(f) nuAddTo(t, nuFoodUnitN(f, it.unit), it.qty); });
+  c.items.forEach(it => { if(nuComboItemOk(it)) nuAddTo(t, nuComboItemN(it), it.qty); });
   return t;
 }
 
@@ -607,7 +635,7 @@ function renderFood(){
     const list = entries.filter(e => e.meal === meal);
     const mt = nuZero(); list.forEach(e => nuAddTo(mt, nuEntryN(e)));
     const skipped = meal === "dinner" && day && day.auto === "skip" && nuPlannedDinner(nuDate);
-    const foodsInMeal = list.filter(e => e.kind === "food" && nuFood(e.ref));
+    const foodsInMeal = list.filter(nuComboable);
     const last = list.length ? null : nuLastMeal(nuDate, meal);
     html += `<div class="nu-meal">
       <div class="nu-meal-head"><span class="t">${NU_MEAL_LABEL[meal]}</span>
@@ -1067,11 +1095,10 @@ function nuShowComboAdd(id, meal){
     <div class="field"><label>Meal</label>${nuMealSelect(meal)}</div>
     <p class="hint">Untick anything you didn't have, or change an amount. Add a swap afterwards with +.</p>
     <div class="nu-combo-items">${combo.items.map((it, i) => {
-      const f = nuFood(it.food);
-      if(!f) return "";
-      const n = nuScale(nuFoodUnitN(f, it.unit), it.qty);
-      return `<div class="nu-check"><label class="nu-check-l"><input type="checkbox" checked data-i="${i}"><span>${nuEsc(nuFoodTitle(f))}<small>${nuFmt(n.kcal, "kcal")}</small></span></label>
-        <input type="number" class="nu-combo-q" data-i="${i}" min="0" step="any" inputmode="decimal" value="${it.qty}"><span class="u">${nuEsc(it.unit === "g" ? "g" : (f.serve && f.serve.label) || "serving")}</span></div>`;
+      if(!nuComboItemOk(it)) return "";
+      const n = nuScale(nuComboItemN(it), it.qty);
+      return `<div class="nu-check"><label class="nu-check-l"><input type="checkbox" checked data-i="${i}"><span>${nuEsc(nuComboItemName(it))}<small>${nuFmt(n.kcal, "kcal")}</small></span></label>
+        <input type="number" class="nu-combo-q" data-i="${i}" min="0" step="any" inputmode="decimal" value="${it.qty}"><span class="u">${nuEsc(nuComboItemUnit(it))}</span></div>`;
     }).join("")}</div>
     <div class="nu-prev-host"></div>
     <div class="modal-actions"><button type="button" class="btn-secondary" data-act="back">Back</button>
@@ -1080,8 +1107,8 @@ function nuShowComboAdd(id, meal){
       const it = combo.items[Number(i.dataset.i)];
       const q = nuNum(box.querySelector(`.nu-combo-q[data-i="${i.dataset.i}"]`).value);
       return Object.assign({}, it, {qty: q === null ? it.qty : q});
-    }).filter(it => nuFood(it.food) && it.qty > 0);
-    const draw = () => { const t = nuZero(); chosen().forEach(it => nuAddTo(t, nuFoodUnitN(nuFood(it.food), it.unit), it.qty)); box.querySelector(".nu-prev-host").innerHTML = nuPreview(t); };
+    }).filter(it => nuComboItemOk(it) && it.qty > 0);
+    const draw = () => { const t = nuZero(); chosen().forEach(it => nuAddTo(t, nuComboItemN(it), it.qty)); box.querySelector(".nu-prev-host").innerHTML = nuPreview(t); };
     box.querySelectorAll(".nu-combo-items input").forEach(i => { i.onchange = draw; i.oninput = draw; });
     box.querySelector('[data-act="back"]').onclick = () => nuShowAdd(box.querySelector(".nu-meal-sel").value);
     box.querySelector('[data-act="ok"]').onclick = () => {
@@ -1089,11 +1116,7 @@ function nuShowComboAdd(id, meal){
       if(!items.length) return;
       const m = box.querySelector(".nu-meal-sel").value;
       nuUndoPoint(`add ${combo.name}`);
-      items.forEach(it => {
-        const f = nuFood(it.food);
-        nuAddEntry(nuDate, {meal: m, kind: "food", ref: f.id, name: nuFoodTitle(f), combo: combo.name,
-          unit: it.unit === "g" ? "g" : ((f.serve && f.serve.label) || "serving"), qty: it.qty, u: nuFoodUnitN(f, it.unit)}, `Ate ${combo.name}`);
-      });
+      items.forEach(it => nuAddEntry(nuDate, nuComboEntry(it, m, combo.name), `Ate ${combo.name}`));
       nuClose();
       renderFood();
     };
@@ -1500,7 +1523,7 @@ function nuShowFoods(){
   nuOpen(`<h2>My foods &amp; combos</h2>
     <div class="nu-sub-title">Combos</div>
     ${nuData.combos.length ? nuData.combos.map(c => `<div class="nu-list-row"><div><b>${nuEsc(c.name)}</b>
-      <small>${nuEsc(c.items.map(it => nuFood(it.food) ? nuFood(it.food).name : "?").join(" + "))} · ${nuFmt(nuComboTotal(c).kcal, "kcal")}</small></div>
+      <small>${nuEsc(c.items.map(it => it.ing ? nuComboItemName(it) : nuFood(it.food) ? nuFood(it.food).name : "?").join(" + "))} · ${nuFmt(nuComboTotal(c).kcal, "kcal")}</small></div>
       <button type="button" class="nu-mini" data-combo-del="${c.id}">Delete</button></div>`).join("")
       : `<p class="nu-empty">Log the parts of a meal deal once, then tap “Save lunch as a combo” on the Food tab. Or build one here.</p>`}
     <button type="button" class="nu-link" data-act="newcombo">+ New combo</button>
@@ -1560,12 +1583,14 @@ function nuShowComboBuilder(){
 
 function nuSaveMealAsCombo(meal){
   const day = nuDay(nuDate, false);
-  const items = (day ? day.entries : []).filter(e => e.meal === meal && e.kind === "food" && nuFood(e.ref));
+  const items = (day ? day.entries : []).filter(e => e.meal === meal && nuComboable(e));
   if(items.length < 2) return;
-  const name = prompt("Name this combo (e.g. Meal deal – chicken club)", items.map(e => nuFood(e.ref).name).join(" + ").slice(0, 60));
+  const name = prompt("Name this combo (e.g. Meal deal – chicken club)", items.map(e => e.kind === "food" ? nuFood(e.ref).name : e.name).join(" + ").slice(0, 60));
   if(!name || !name.trim()) return;
   nuUndoPoint(`combo ${name}`);
-  nuData.combos.push({id: nuId(), name: name.trim(), items: items.map(e => ({food: e.ref, qty: e.qty, unit: e.unit === "g" ? "g" : "serve"}))});
+  nuData.combos.push({id: nuId(), name: name.trim(), items: items.map(e => e.kind === "ingredient"
+    ? {ing: e.ref, qty: e.qty, unit: e.unit === "each" || e.unit === "portion" ? e.unit : "g"}
+    : {food: e.ref, qty: e.qty, unit: e.unit === "g" ? "g" : "serve"})});
   items.forEach(e => e.combo = name.trim());
   nuQueueSave("data", `New combo: ${name.trim()}`);
   nuSaveDay(nuDate, `Combo: ${name.trim()}`);
