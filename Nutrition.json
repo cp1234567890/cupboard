@@ -1703,6 +1703,22 @@
           "unit": "serve"
         }
       ]
+    },
+    {
+      "id": "mxvobdt95kox",
+      "name": "Impact Whey Protein + Collagen + Milk",
+      "items": [
+        {
+          "food": "mxvo5mz3foah",
+          "qty": 1,
+          "unit": "serve"
+        },
+        {
+          "ing": "milk",
+          "qty": 400,
+          "unit": "g"
+        }
+      ]
     }
   ],
   "bakes": {
