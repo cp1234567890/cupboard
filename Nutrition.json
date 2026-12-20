@@ -1654,6 +1654,37 @@
       "barcode": "5025324013227",
       "id": "mxviclil6v8l",
       "src": "off"
+    },
+    {
+      "per": {
+        "kcal": 96,
+        "protein": 20,
+        "carbs": 2.6,
+        "sugar": 0.7,
+        "fat": 0.7,
+        "sat": 0.5,
+        "fibre": 0,
+        "salt": 0.1
+      },
+      "serve": {
+        "label": "serving",
+        "g": 25
+      },
+      "per100": {
+        "kcal": 384,
+        "protein": 80,
+        "carbs": 10.4,
+        "sugar": 2.8,
+        "fat": 2.8,
+        "sat": 2,
+        "fibre": 0,
+        "salt": 0.4
+      },
+      "name": "Impact Whey Protein + Collagen",
+      "brand": "MYPROTEIN",
+      "barcode": "5059883593586",
+      "id": "mxvo5mz3foah",
+      "src": "off"
     }
   ],
   "combos": [
