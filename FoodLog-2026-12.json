@@ -277,6 +277,29 @@
         }
       ],
       "auto": "logged"
+    },
+    "2026-12-20": {
+      "entries": [
+        {
+          "id": "mxvicolynanl",
+          "kind": "food",
+          "ref": "mxviclil6v8l",
+          "name": "PhD Smart Bar (PhD)",
+          "unit": "bar",
+          "qty": 1,
+          "u": {
+            "kcal": 259.2,
+            "protein": 20.032,
+            "carbs": 22.976,
+            "sugar": 2.112,
+            "fat": 9.472000000000001,
+            "sat": 3.7119999999999997,
+            "fibre": 0.32,
+            "salt": 0
+          },
+          "meal": "breakfast"
+        }
+      ]
     }
   }
 }
