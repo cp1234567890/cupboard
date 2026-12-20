@@ -1623,6 +1623,37 @@
       "barcode": "00881944",
       "id": "mxunczg536dj",
       "src": "off"
+    },
+    {
+      "per100": {
+        "kcal": 405,
+        "protein": 31.3,
+        "carbs": 35.9,
+        "sugar": 3.3,
+        "fat": 14.8,
+        "sat": 5.8,
+        "fibre": 0.5,
+        "salt": 0
+      },
+      "serve": {
+        "label": "bar",
+        "g": 64
+      },
+      "per": {
+        "kcal": 259.2,
+        "protein": 20.032,
+        "carbs": 22.976,
+        "sugar": 2.112,
+        "fat": 9.472000000000001,
+        "sat": 3.7119999999999997,
+        "fibre": 0.32,
+        "salt": 0
+      },
+      "name": "PhD Smart Bar",
+      "brand": "PhD",
+      "barcode": "5025324013227",
+      "id": "mxviclil6v8l",
+      "src": "off"
     }
   ],
   "combos": [
