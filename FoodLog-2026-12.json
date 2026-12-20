@@ -416,6 +416,25 @@
             "salt": 0.001
           },
           "meal": "lunch"
+        },
+        {
+          "id": "mxvwjdeapx2d",
+          "kind": "food",
+          "ref": "mxunczg536dj",
+          "name": "Strawberry Jam (Simply M&S)",
+          "unit": "g",
+          "qty": 100,
+          "u": {
+            "kcal": 2.5300000000000002,
+            "protein": 0,
+            "carbs": 0.613,
+            "sugar": 0.613,
+            "fat": 0,
+            "sat": 0,
+            "fibre": 0.013000000000000001,
+            "salt": 0.0007000000000000001
+          },
+          "meal": "lunch"
         }
       ]
     }
