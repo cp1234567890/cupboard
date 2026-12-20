@@ -490,7 +490,14 @@
         },
         {
           "mode": "cook",
-          "dinner": "Chilli & Ginger Salmon with Basmati Rice & Steamed Pak Choi"
+          "dinner": "Chilli & Ginger Salmon with Basmati Rice & Steamed Pak Choi",
+          "used": [
+            {
+              "name": "Salmon Fillet",
+              "quantity": 1,
+              "unit": "pcs"
+            }
+          ]
         },
         {
           "mode": "cook",
