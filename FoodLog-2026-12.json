@@ -298,6 +298,46 @@
             "salt": 0
           },
           "meal": "breakfast"
+        },
+        {
+          "id": "mxvid019hoh9",
+          "meal": "breakfast",
+          "kind": "food",
+          "ref": "mxucsgevgard",
+          "name": "Kiwi",
+          "combo": "Kiwi + Apple",
+          "unit": "item",
+          "qty": 1,
+          "u": {
+            "kcal": 42.699999999999996,
+            "protein": 0.77,
+            "carbs": 10.01,
+            "sugar": 4.4799999999999995,
+            "fat": 0.42,
+            "sat": 0,
+            "fibre": 2.03,
+            "salt": 0
+          }
+        },
+        {
+          "id": "mxvid019fex3",
+          "meal": "breakfast",
+          "kind": "food",
+          "ref": "mxucv6tewjf5",
+          "name": "Apple",
+          "combo": "Kiwi + Apple",
+          "unit": "item",
+          "qty": 1,
+          "u": {
+            "kcal": 76.5,
+            "protein": 0.8999999999999999,
+            "carbs": 17.4,
+            "sugar": 17.4,
+            "fat": 0.75,
+            "sat": 0,
+            "fibre": 1.7999999999999998,
+            "salt": 0
+          }
         }
       ]
     }
