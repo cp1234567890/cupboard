@@ -538,7 +538,8 @@
         },
         {
           "mode": "cook",
-          "dinner": "Soy & Sesame Glazed Salmon with Rice & Tenderstem Broccoli"
+          "dinner": "Soy & Sesame Glazed Salmon with Rice & Tenderstem Broccoli",
+          "locked": true
         },
         {
           "mode": "cook",
