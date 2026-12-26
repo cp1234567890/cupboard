@@ -535,8 +535,8 @@
           "dinner": "Soy-Glazed Chicken with Brown Rice & Tenderstem Broccoli"
         },
         {
-          "mode": "free",
-          "locked": false
+          "mode": "cook",
+          "dinner": "Crispy Skin Salmon with Soy & Sesame Rice & Tenderstem Broccoli"
         },
         {
           "mode": "cook",
