@@ -535,8 +535,8 @@
           "dinner": "Cumin & Paprika Chicken with Roasted Courgette & Basmati Rice"
         },
         {
-          "mode": "cook",
-          "dinner": "Cumin Spiced Chicken with Crispy Roasted Potatoes & Basmati Rice"
+          "mode": "free",
+          "locked": false
         },
         {
           "mode": "cook",
