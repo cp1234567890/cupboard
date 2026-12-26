@@ -523,26 +523,27 @@
           "mode": "out"
         },
         {
-          "mode": "leftover",
-          "text": "Leftovers"
-        },
-        {
-          "mode": "free"
-        },
-        {
-          "mode": "out"
-        },
-        {
-          "mode": "leftover",
-          "dinner": "Spiced Coconut Lentil Dal with Basmati Rice"
-        },
-        {
-          "mode": "free",
-          "locked": false
+          "mode": "leftover"
         },
         {
           "mode": "cook",
-          "dinner": "Quinoa & Roasted Veg Bowl with Salmon"
+          "dinner": "Honey Garlic Chicken with Basmati Rice & Wilted Spinach"
+        },
+        {
+          "mode": "cook",
+          "dinner": "Gochujang Chicken with Basmati Rice & Steamed Pak Choi"
+        },
+        {
+          "mode": "cook",
+          "dinner": "Teriyaki Salmon with Basmati Rice & Steamed Pak Choi"
+        },
+        {
+          "mode": "cook",
+          "dinner": "Crispy Skin Salmon with Soy & Sesame Rice & Tenderstem Broccoli"
+        },
+        {
+          "mode": "cook",
+          "dinner": "Garam Masala Lentil & Spinach Daal with Crispy Roasted Potatoes"
         }
       ],
       "officeDays": []
