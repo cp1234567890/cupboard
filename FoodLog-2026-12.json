@@ -522,65 +522,7 @@
       "auto": "logged"
     },
     "2026-12-26": {
-      "entries": [
-        {
-          "id": "my4ifojdlo7r",
-          "kind": "ingredient",
-          "ref": "milk",
-          "name": "Milk",
-          "unit": "g",
-          "qty": 75,
-          "u": {
-            "kcal": 0.47000000000000003,
-            "protein": 0.035,
-            "carbs": 0.048,
-            "sugar": 0.048,
-            "fat": 0.017,
-            "sat": 0.011000000000000001,
-            "fibre": 0,
-            "salt": 0.001
-          },
-          "meal": "lunch"
-        },
-        {
-          "id": "my4ifojdiaao",
-          "kind": "food",
-          "ref": "mxunczg536dj",
-          "name": "Strawberry Jam (Simply M&S)",
-          "unit": "g",
-          "qty": 100,
-          "u": {
-            "kcal": 2.5300000000000002,
-            "protein": 0,
-            "carbs": 0.613,
-            "sugar": 0.613,
-            "fat": 0,
-            "sat": 0,
-            "fibre": 0.013000000000000001,
-            "salt": 0.0007000000000000001
-          },
-          "meal": "lunch"
-        },
-        {
-          "id": "my4ifojd8646",
-          "kind": "food",
-          "ref": "mxunay9cxmq7",
-          "name": "CHIA Seeds (Marks & Spencers)",
-          "unit": "g",
-          "qty": 10,
-          "u": {
-            "kcal": 3.93,
-            "protein": 0.207,
-            "carbs": 0.013000000000000001,
-            "sugar": 0.013000000000000001,
-            "fat": 0.227,
-            "sat": 0.027000000000000003,
-            "fibre": 0.48,
-            "salt": 0.0007000000000000001
-          },
-          "meal": "lunch"
-        }
-      ]
+      "entries": []
     }
   }
 }
