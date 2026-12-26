@@ -523,7 +523,8 @@
           "mode": "out"
         },
         {
-          "mode": "leftover"
+          "mode": "cook",
+          "dinner": "Quinoa & Roasted Veg Bowl with Salmon"
         },
         {
           "mode": "cook",
