@@ -514,6 +514,40 @@
       "officeDays": [
         1
       ]
+    },
+    {
+      "start": "2026-12-28",
+      "onList": true,
+      "days": [
+        {
+          "mode": "out"
+        },
+        {
+          "mode": "cook",
+          "dinner": "Spiced Coconut Lentil Dal with Basmati Rice"
+        },
+        {
+          "mode": "leftover",
+          "dinner": "Spiced Coconut Lentil Dal with Basmati Rice"
+        },
+        {
+          "mode": "cook",
+          "dinner": "Gochujang & Sesame Chicken with Quinoa, Wilted Spinach & Steamed Pak Choi"
+        },
+        {
+          "mode": "cook",
+          "dinner": "Gochujang Chicken with Brown Rice & Steamed Pak Choi"
+        },
+        {
+          "mode": "cook",
+          "dinner": "Soy & Sesame Glazed Salmon with Rice & Tenderstem Broccoli"
+        },
+        {
+          "mode": "cook",
+          "dinner": "Quinoa & Roasted Veg Bowl with Salmon"
+        }
+      ],
+      "officeDays": []
     }
   ],
   "deductFrom": "2026-11-17"
