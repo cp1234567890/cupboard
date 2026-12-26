@@ -524,11 +524,15 @@
         },
         {
           "mode": "cook",
-          "dinner": "Quinoa & Roasted Veg Bowl with Salmon"
+          "dinner": "Chana Saag with Basmati Rice"
+        },
+        {
+          "mode": "leftover",
+          "dinner": "Chana Saag with Basmati Rice"
         },
         {
           "mode": "cook",
-          "dinner": "Honey Garlic Chicken with Basmati Rice & Wilted Spinach"
+          "dinner": "Gochujang & Sesame Chicken with Quinoa, Wilted Spinach & Steamed Pak Choi"
         },
         {
           "mode": "cook",
@@ -536,15 +540,11 @@
         },
         {
           "mode": "cook",
-          "dinner": "Teriyaki Salmon with Basmati Rice & Steamed Pak Choi"
+          "dinner": "Tandoori-Spiced Salmon with Cumin Rice & Tenderstem Broccoli"
         },
         {
           "mode": "cook",
-          "dinner": "Crispy Skin Salmon with Soy & Sesame Rice & Tenderstem Broccoli"
-        },
-        {
-          "mode": "cook",
-          "dinner": "Garam Masala Lentil & Spinach Daal with Crispy Roasted Potatoes"
+          "dinner": "Teriyaki Salmon with Rice & Wilted Spinach with Garlic"
         }
       ],
       "officeDays": []
