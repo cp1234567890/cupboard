@@ -537,9 +537,8 @@
           "dinner": "Spiced Coconut Lentil Dal with Basmati Rice"
         },
         {
-          "mode": "cook",
-          "dinner": "Soy & Sesame Glazed Salmon with Rice & Tenderstem Broccoli",
-          "locked": true
+          "mode": "free",
+          "locked": false
         },
         {
           "mode": "cook",
