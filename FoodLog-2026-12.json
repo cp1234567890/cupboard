@@ -524,26 +524,6 @@
     "2026-12-26": {
       "entries": [
         {
-          "id": "my4ifj4n59uf",
-          "meal": "breakfast",
-          "kind": "food",
-          "ref": "mxucv6tewjf5",
-          "name": "Apple",
-          "combo": "Kiwi + Apple",
-          "unit": "item",
-          "qty": 1,
-          "u": {
-            "kcal": 76.5,
-            "protein": 0.8999999999999999,
-            "carbs": 17.4,
-            "sugar": 17.4,
-            "fat": 0.75,
-            "sat": 0,
-            "fibre": 1.7999999999999998,
-            "salt": 0
-          }
-        },
-        {
           "id": "my4ifojd106z",
           "kind": "food",
           "ref": "mxun73p8d8rz",
