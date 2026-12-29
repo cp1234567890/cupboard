@@ -14,6 +14,11 @@
       "name": "Frozen Fruit",
       "quantity": 1,
       "unit": "l"
+    },
+    {
+      "name": "Sesame Seeds",
+      "quantity": 1,
+      "unit": "l"
     }
   ],
   "checked": {},
