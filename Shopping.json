@@ -3,20 +3,17 @@
     {
       "name": "Milk",
       "quantity": 1,
-      "unit": "l",
-      "checked": true
+      "unit": "l"
     },
     {
       "name": "Jam",
       "quantity": 1,
-      "unit": "l",
-      "checked": true
+      "unit": "l"
     },
     {
       "name": "Frozen Fruit",
       "quantity": 1,
-      "unit": "l",
-      "checked": true
+      "unit": "l"
     },
     {
       "name": "Sesame Seeds",
@@ -25,13 +22,9 @@
     }
   ],
   "checked": {
-    "dinner:2026-11-23+2026-11-30+2026-12-07+2026-12-14+2026-12-28:chicken thigh|pcs": true,
-    "dinner:2026-11-23+2026-11-30+2026-12-07+2026-12-14+2026-12-28:salmon fillet|pcs": true,
-    "dinner:2026-11-23+2026-11-30+2026-12-07+2026-12-14+2026-12-28:onion|pcs": true,
     "dinner:2026-11-23+2026-11-30+2026-12-07+2026-12-14+2026-12-28:spinach|measure": true,
     "dinner:2026-11-23+2026-11-30+2026-12-07+2026-12-14+2026-12-28:spinach|handful": true,
-    "dinner:2026-11-23+2026-11-30+2026-12-07+2026-12-14+2026-12-28:pak choi|pcs": true,
-    "dinner:2026-11-23+2026-11-30+2026-12-07+2026-12-14+2026-12-28:chickpea|tin": true
+    "dinner:2026-11-23+2026-11-30+2026-12-07+2026-12-14+2026-12-28:pak choi|pcs": true
   },
   "aisles": {},
   "aisleOrder": [
