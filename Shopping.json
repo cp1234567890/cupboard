@@ -4,6 +4,11 @@
       "name": "Milk",
       "quantity": 1,
       "unit": "l"
+    },
+    {
+      "name": "Jam",
+      "quantity": 1,
+      "unit": "l"
     }
   ],
   "checked": {},
