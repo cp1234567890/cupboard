@@ -9,12 +9,14 @@
     {
       "name": "Jam",
       "quantity": 1,
-      "unit": "l"
+      "unit": "l",
+      "checked": true
     },
     {
       "name": "Frozen Fruit",
       "quantity": 1,
-      "unit": "l"
+      "unit": "l",
+      "checked": true
     },
     {
       "name": "Sesame Seeds",
