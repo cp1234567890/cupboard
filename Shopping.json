@@ -3,7 +3,8 @@
     {
       "name": "Milk",
       "quantity": 1,
-      "unit": "l"
+      "unit": "l",
+      "checked": true
     },
     {
       "name": "Jam",
