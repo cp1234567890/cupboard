@@ -1198,6 +1198,7 @@ function nuShowDinner(opts){
       });
       if(showAll) list.querySelectorAll(".nu-ing-all").forEach(x => x.classList.remove("hidden"));
       rows();
+      sortRows();
       box.querySelector(".nu-reset").classList.toggle("hidden", !din || !nuEditsText(base, ings));
       preview();
     };
@@ -1229,10 +1230,19 @@ function nuShowDinner(opts){
       box.querySelectorAll(".nu-ing-all").forEach(x => x.classList.toggle("hidden", !showAll));
       box.querySelectorAll(".nu-ing-name").forEach(b => b.setAttribute("aria-expanded", String(showAll)));
     };
+    // Largest first for the nutrient being compared. Rows are only reordered
+    // when the list is drawn or a nutrient is picked, not while you type.
+    const sortRows = () => {
+      const list = box.querySelector(".nu-ings");
+      const val = row => { const i = ings[Number(row.dataset.row)], f = i && nuIngredient(i.name), g = f ? nuGrams(i.name, i.quantity, i.unit, f.d) : null;
+        return f && g !== null ? (Number(f.d[cmp]) || 0) * g / 100 : -1; };
+      [...list.querySelectorAll(".nu-ing-row")].map(r => [r, val(r)]).sort((a, b) => b[1] - a[1]).forEach(([r]) => list.appendChild(r));
+    };
     box.querySelectorAll("[data-cmp]").forEach(b => b.onclick = () => {
       cmp = b.dataset.cmp;
       box.querySelectorAll("[data-cmp]").forEach(x => x.classList.toggle("on", x === b));
       rows();
+      sortRows();
     });
     const preview = () => {
       const r = nuIngsTotal(ings);
@@ -1267,9 +1277,9 @@ function nuShowDinner(opts){
         search.value = "";
         addBox.classList.add("hidden");
         draw();
-        const row = box.querySelectorAll(".nu-ing-row");
         const idx = ings.findIndex(i => nuCanon(i.name) === nuCanon(k));
-        if(row[idx]){ row[idx].scrollIntoView({block: "nearest"}); row[idx].querySelector(".nu-ing-q").select(); }
+        const row = box.querySelector(`.nu-ing-row[data-row="${idx}"]`);
+        if(row){ row.scrollIntoView({block: "nearest"}); row.querySelector(".nu-ing-q").select(); }
       });
     };
     search.oninput = drawSearch;
