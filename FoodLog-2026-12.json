@@ -523,6 +523,56 @@
     },
     "2026-12-26": {
       "entries": []
+    },
+    "2026-12-29": {
+      "entries": [
+        {
+          "id": "mybpci5eo9xk",
+          "meal": "dinner",
+          "kind": "dinner",
+          "ref": "Chana Saag with Basmati Rice",
+          "name": "Chana Saag with Basmati Rice",
+          "unit": "portion",
+          "qty": 1,
+          "u": {
+            "kcal": 895.3,
+            "protein": 33.0495,
+            "carbs": 133.5,
+            "sugar": 15.080499999999997,
+            "fat": 22.691999999999997,
+            "sat": 3.0415,
+            "fibre": 21.1875,
+            "salt": 4.705
+          },
+          "planned": true
+        }
+      ],
+      "auto": "logged"
+    },
+    "2026-12-30": {
+      "entries": [
+        {
+          "id": "mybpci5ef08s",
+          "meal": "dinner",
+          "kind": "dinner",
+          "ref": "Chana Saag with Basmati Rice",
+          "name": "Chana Saag with Basmati Rice",
+          "unit": "portion",
+          "qty": 1,
+          "u": {
+            "kcal": 895.3,
+            "protein": 33.0495,
+            "carbs": 133.5,
+            "sugar": 15.080499999999997,
+            "fat": 22.691999999999997,
+            "sat": 3.0415,
+            "fibre": 21.1875,
+            "salt": 4.705
+          },
+          "planned": true
+        }
+      ],
+      "auto": "logged"
     }
   }
 }
