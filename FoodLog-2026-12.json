@@ -573,6 +573,79 @@
         }
       ],
       "auto": "logged"
+    },
+    "2026-12-31": {
+      "entries": [
+        {
+          "id": "mybvu77l0k48",
+          "kind": "dinner",
+          "ref": "Gochujang & Sesame Chicken with Quinoa, Wilted Spinach & Steamed Pak Choi",
+          "name": "Gochujang & Sesame Chicken with Quinoa, Wilted Spinach & Steamed Pak Choi",
+          "unit": "portion",
+          "meal": "dinner",
+          "qty": 1,
+          "u": {
+            "kcal": 1189.3885,
+            "protein": 59.7526,
+            "carbs": 77.593,
+            "sugar": 21.382999999999996,
+            "fat": 65.85499999999999,
+            "sat": 14.627999999999997,
+            "fibre": 10.28,
+            "salt": 2.46
+          },
+          "ings": [
+            {
+              "name": "chicken thigh",
+              "unit": "pcs",
+              "quantity": 2
+            },
+            {
+              "name": "gochujang paste",
+              "unit": "tbsp",
+              "quantity": 1.5
+            },
+            {
+              "name": "honey",
+              "unit": "tbsp",
+              "quantity": 0.5
+            },
+            {
+              "name": "sesame oil",
+              "unit": "tsp",
+              "quantity": 1.5
+            },
+            {
+              "name": "garlic",
+              "unit": "clove",
+              "quantity": 2
+            },
+            {
+              "name": "olive oil",
+              "unit": "tbsp",
+              "quantity": 1
+            },
+            {
+              "name": "quinoa",
+              "unit": "g",
+              "quantity": 90
+            },
+            {
+              "name": "spinach",
+              "unit": "handful",
+              "quantity": 1
+            },
+            {
+              "name": "Courgette",
+              "quantity": 1,
+              "unit": "pcs"
+            }
+          ],
+          "edits": "no soy sauce · no pak choi · no sesame seeds · honey 0.5 tbsp · olive oil 1 tbsp · + courgette",
+          "planned": true
+        }
+      ],
+      "auto": "logged"
     }
   }
 }
