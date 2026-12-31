@@ -1166,6 +1166,7 @@ function nuShowDinner(opts){
     <div class="field"><label>Meal</label>${nuMealSelect(opts.meal || "dinner")}</div>
     <div class="nu-amount"><input type="number" class="nu-qty" min="0" step="any" inputmode="decimal" value="${editing ? opts.entry.qty : 1}"><span class="nu-unit-text">portion(s)</span></div>
     <div class="nu-sub-title">In one portion <button type="button" class="nu-link nu-reset hidden">Reset to the recipe</button></div>
+    <div class="nu-cmp" role="group" aria-label="Compare ingredients by">${NU_KEYS.map(k => `<button type="button" class="nu-show-chip ${k === "kcal" ? "on" : ""}" data-cmp="${k}">${k === "kcal" ? "calories" : NU_SHORT[k]}</button>`).join("")}</div>
     <div class="nu-ings"></div>
     <button type="button" class="nu-link nu-ing-add-btn">+ Add an ingredient</button>
     <div class="nu-ing-add hidden"><input type="search" class="nu-ing-search" placeholder="e.g. spinach" autocomplete="off"><div class="nu-results"></div></div>
@@ -1176,10 +1177,7 @@ function nuShowDinner(opts){
     const draw = () => {
       const list = box.querySelector(".nu-ings");
       list.innerHTML = ings.map((i, k) => {
-        const f = nuIngredient(i.name);
-        const g = f ? nuGrams(i.name, i.quantity, i.unit, f.d) : null;
-        const kcal = f && g !== null ? Math.round((Number(f.d.kcal) || 0) * g / 100) : null;
-        return `<div class="nu-ing-row"><span class="n">${nuEsc(i.name.replace(/^./, c => c.toUpperCase()))}<small>${kcal === null ? "not counted" : `${kcal} kcal`}</small></span>
+        return `<div class="nu-ing-row" data-row="${k}"><span class="n">${nuEsc(i.name.replace(/^./, c => c.toUpperCase()))}<small></small><span class="nu-ing-bar"><i></i></span></span>
           <input type="number" class="nu-ing-q" data-k="${k}" min="0" step="any" inputmode="decimal" value="${i.quantity}">
           <span class="u">${nuEsc(nuUnitText(i.unit, i.quantity))}</span>
           <button type="button" class="nu-ing-x" data-k="${k}" aria-label="Remove ${nuEsc(i.name)}">✕</button></div>`;
@@ -1187,14 +1185,36 @@ function nuShowDinner(opts){
       list.querySelectorAll(".nu-ing-q").forEach(inp => inp.oninput = () => {
         const i = ings[Number(inp.dataset.k)];
         i.quantity = nuNum(inp.value) || 0;
-        const f = nuIngredient(i.name), g = f ? nuGrams(i.name, i.quantity, i.unit, f.d) : null;
-        if(g !== null) inp.closest(".nu-ing-row").querySelector("small").textContent = `${Math.round((Number(f.d.kcal) || 0) * g / 100)} kcal`;
+        rows();
         preview();
       });
       list.querySelectorAll(".nu-ing-x").forEach(b => b.onclick = () => { ings.splice(Number(b.dataset.k), 1); draw(); });
+      rows();
       box.querySelector(".nu-reset").classList.toggle("hidden", !din || !nuEditsText(base, ings));
       preview();
     };
+    // Each row: its amount of the nutrient being compared, its share of the
+    // portion, and a bar against the biggest one (which is shown in bold).
+    let cmp = "kcal";
+    const rows = () => {
+      const vals = ings.map(i => {
+        const f = nuIngredient(i.name), g = f ? nuGrams(i.name, i.quantity, i.unit, f.d) : null;
+        return f && g !== null ? (Number(f.d[cmp]) || 0) * g / 100 : null;
+      });
+      const total = vals.reduce((s, v) => s + (v || 0), 0), max = Math.max(0, ...vals.map(v => v || 0));
+      box.querySelectorAll(".nu-ing-row").forEach(row => {
+        const k = Number(row.dataset.row), v = vals[k];
+        row.querySelector("small").textContent = v === null ? "not counted"
+          : `${nuFmt(v, cmp)}${cmp === "kcal" ? "" : " " + NU_SHORT[cmp]}${total > 0 ? ` · ${Math.round(v / total * 100)}%` : ""}`;
+        row.querySelector(".nu-ing-bar i").style.width = `${max > 0 && v ? (v / max * 100).toFixed(1) : 0}%`;
+        row.classList.toggle("big", max > 0 && v === max);
+      });
+    };
+    box.querySelectorAll("[data-cmp]").forEach(b => b.onclick = () => {
+      cmp = b.dataset.cmp;
+      box.querySelectorAll("[data-cmp]").forEach(x => x.classList.toggle("on", x === b));
+      rows();
+    });
     const preview = () => {
       const r = nuIngsTotal(ings);
       box.querySelector(".nu-prev-host").innerHTML = nuPreview(nuScale(r.n, nuNum(qtyEl.value) || 0)) +
@@ -1809,6 +1829,11 @@ function nuInit(){
   .nu-code-row button{flex:0 0 auto;}
   .nu-ing-row{display:flex; align-items:center; gap:8px; padding:7px 0; border-top:1px solid var(--line); font-size:0.9rem;}
   .nu-ing-row .n{flex:1; min-width:0; overflow-wrap:anywhere;}
+  .nu-ing-row.big .n{font-weight:600;}
+  .nu-ing-row.big small{color:var(--ink);}
+  .nu-ing-bar{display:block; height:4px; margin-top:4px; border-radius:2px; background:var(--line); overflow:hidden; max-width:160px;}
+  .nu-ing-bar i{display:block; height:100%; background:var(--herb); border-radius:2px;}
+  .nu-cmp{display:flex; flex-wrap:wrap; gap:5px; margin:2px 0 6px;}
   .nu-ing-row small{display:block; color:var(--ink-soft); font-size:0.75rem;}
   #nuModal .nu-ing-row input.nu-ing-q, #nuModal .nu-check input.nu-combo-q{width:74px; flex:0 0 74px; padding:7px 8px; text-align:right;}
   .nu-ing-row .u, .nu-check .u{width:46px; color:var(--ink-soft); font-size:0.82rem;}
