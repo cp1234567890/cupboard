@@ -524,7 +524,24 @@
         },
         {
           "mode": "cook",
-          "dinner": "Chana Saag with Basmati Rice"
+          "dinner": "Chana Saag with Basmati Rice",
+          "used": [
+            {
+              "name": "Chickpeas",
+              "quantity": 2,
+              "unit": "pcs"
+            },
+            {
+              "name": "Chopped Tomatoes",
+              "quantity": 1,
+              "unit": "pcs"
+            },
+            {
+              "name": "Onion",
+              "quantity": 1,
+              "unit": "pcs"
+            }
+          ]
         },
         {
           "mode": "leftover",
