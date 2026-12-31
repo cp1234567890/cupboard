@@ -1166,7 +1166,8 @@ function nuShowDinner(opts){
     <div class="field"><label>Meal</label>${nuMealSelect(opts.meal || "dinner")}</div>
     <div class="nu-amount"><input type="number" class="nu-qty" min="0" step="any" inputmode="decimal" value="${editing ? opts.entry.qty : 1}"><span class="nu-unit-text">portion(s)</span></div>
     <div class="nu-sub-title">In one portion <button type="button" class="nu-link nu-reset hidden">Reset to the recipe</button></div>
-    <div class="nu-cmp" role="group" aria-label="Compare ingredients by">${NU_KEYS.map(k => `<button type="button" class="nu-show-chip ${k === "kcal" ? "on" : ""}" data-cmp="${k}">${k === "kcal" ? "calories" : NU_SHORT[k]}</button>`).join("")}</div>
+    <div class="nu-cmp" role="group" aria-label="Compare ingredients by">${NU_KEYS.map(k => `<button type="button" class="nu-show-chip ${k === "kcal" ? "on" : ""}" data-cmp="${k}">${k === "kcal" ? "calories" : NU_SHORT[k]}</button>`).join("")}
+      <button type="button" class="nu-link nu-all-btn" aria-pressed="false">Show everything</button></div>
     <div class="nu-ings"></div>
     <button type="button" class="nu-link nu-ing-add-btn">+ Add an ingredient</button>
     <div class="nu-ing-add hidden"><input type="search" class="nu-ing-search" placeholder="e.g. spinach" autocomplete="off"><div class="nu-results"></div></div>
@@ -1177,7 +1178,7 @@ function nuShowDinner(opts){
     const draw = () => {
       const list = box.querySelector(".nu-ings");
       list.innerHTML = ings.map((i, k) => {
-        return `<div class="nu-ing-row" data-row="${k}"><span class="n">${nuEsc(i.name.replace(/^./, c => c.toUpperCase()))}<small></small><span class="nu-ing-bar"><i></i></span></span>
+        return `<div class="nu-ing-row" data-row="${k}"><span class="n"><button type="button" class="nu-ing-name" aria-expanded="false">${nuEsc(i.name.replace(/^./, c => c.toUpperCase()))}</button><small></small><span class="nu-ing-bar"><i></i></span><span class="nu-ing-all hidden"></span></span>
           <input type="number" class="nu-ing-q" data-k="${k}" min="0" step="any" inputmode="decimal" value="${i.quantity}">
           <span class="u">${nuEsc(nuUnitText(i.unit, i.quantity))}</span>
           <button type="button" class="nu-ing-x" data-k="${k}" aria-label="Remove ${nuEsc(i.name)}">✕</button></div>`;
@@ -1189,18 +1190,26 @@ function nuShowDinner(opts){
         preview();
       });
       list.querySelectorAll(".nu-ing-x").forEach(b => b.onclick = () => { ings.splice(Number(b.dataset.k), 1); draw(); });
+      // Tap a name to see everything in that ingredient, at its amount.
+      list.querySelectorAll(".nu-ing-name").forEach(b => b.onclick = () => {
+        const all = b.parentNode.querySelector(".nu-ing-all");
+        all.classList.toggle("hidden");
+        b.setAttribute("aria-expanded", String(!all.classList.contains("hidden")));
+      });
+      if(showAll) list.querySelectorAll(".nu-ing-all").forEach(x => x.classList.remove("hidden"));
       rows();
       box.querySelector(".nu-reset").classList.toggle("hidden", !din || !nuEditsText(base, ings));
       preview();
     };
     // Each row: its amount of the nutrient being compared, its share of the
     // portion, and a bar against the biggest one (which is shown in bold).
-    let cmp = "kcal";
+    let cmp = "kcal", showAll = false;
     const rows = () => {
-      const vals = ings.map(i => {
+      const each = ings.map(i => {
         const f = nuIngredient(i.name), g = f ? nuGrams(i.name, i.quantity, i.unit, f.d) : null;
-        return f && g !== null ? (Number(f.d[cmp]) || 0) * g / 100 : null;
+        return f && g !== null ? nuScale(f.d, g / 100) : null;
       });
+      const vals = each.map(n => n ? n[cmp] : null);
       const total = vals.reduce((s, v) => s + (v || 0), 0), max = Math.max(0, ...vals.map(v => v || 0));
       box.querySelectorAll(".nu-ing-row").forEach(row => {
         const k = Number(row.dataset.row), v = vals[k];
@@ -1208,7 +1217,17 @@ function nuShowDinner(opts){
           : `${nuFmt(v, cmp)}${cmp === "kcal" ? "" : " " + NU_SHORT[cmp]}${total > 0 ? ` · ${Math.round(v / total * 100)}%` : ""}`;
         row.querySelector(".nu-ing-bar i").style.width = `${max > 0 && v ? (v / max * 100).toFixed(1) : 0}%`;
         row.classList.toggle("big", max > 0 && v === max);
+        const n = each[k];
+        row.querySelector(".nu-ing-all").innerHTML = n ? NU_KEYS.map(x =>
+          `<span${x === cmp ? ' class="on"' : ""}><b>${nuEsc(x === "kcal" ? "Kcal" : NU_LABEL[x])}</b> ${nuEsc(x === "kcal" ? String(Math.round(n[x])) : nuFmt(n[x], x))}</span>`).join("") : "No nutrition data";
       });
+    };
+    box.querySelector(".nu-all-btn").onclick = ev => {
+      showAll = !showAll;
+      ev.target.textContent = showAll ? "Hide details" : "Show everything";
+      ev.target.setAttribute("aria-pressed", String(showAll));
+      box.querySelectorAll(".nu-ing-all").forEach(x => x.classList.toggle("hidden", !showAll));
+      box.querySelectorAll(".nu-ing-name").forEach(b => b.setAttribute("aria-expanded", String(showAll)));
     };
     box.querySelectorAll("[data-cmp]").forEach(b => b.onclick = () => {
       cmp = b.dataset.cmp;
@@ -1833,7 +1852,13 @@ function nuInit(){
   .nu-ing-row.big small{color:var(--ink);}
   .nu-ing-bar{display:block; height:4px; margin-top:4px; border-radius:2px; background:var(--line); overflow:hidden; max-width:160px;}
   .nu-ing-bar i{display:block; height:100%; background:var(--herb); border-radius:2px;}
-  .nu-cmp{display:flex; flex-wrap:wrap; gap:5px; margin:2px 0 6px;}
+  .nu-cmp{display:flex; flex-wrap:wrap; gap:5px; margin:2px 0 6px; align-items:center;}
+  .nu-cmp .nu-all-btn{padding:4px 6px; font-size:0.8rem;}
+  .nu-ing-name{border:none; background:none; padding:0; font:inherit; color:inherit; text-align:left; cursor:pointer; text-decoration:underline dotted var(--line); text-underline-offset:3px;}
+  .nu-ing-all{display:grid; grid-template-columns:1fr 1fr; gap:2px 12px; margin-top:6px; font-size:0.76rem; color:var(--ink-soft); font-weight:400; font-variant-numeric:tabular-nums;}
+  .nu-ing-all.hidden{display:none;}
+  .nu-ing-all b{font-weight:600; color:var(--ink);}
+  .nu-ing-all span.on{color:var(--herb);}
   .nu-ing-row small{display:block; color:var(--ink-soft); font-size:0.75rem;}
   #nuModal .nu-ing-row input.nu-ing-q, #nuModal .nu-check input.nu-combo-q{width:74px; flex:0 0 74px; padding:7px 8px; text-align:right;}
   .nu-ing-row .u, .nu-check .u{width:46px; color:var(--ink-soft); font-size:0.82rem;}
