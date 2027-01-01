@@ -1685,6 +1685,37 @@
       "barcode": "5059883593586",
       "id": "mxvo5mz3foah",
       "src": "off"
+    },
+    {
+      "per": {
+        "kcal": 168,
+        "protein": 6.3,
+        "carbs": 13.1,
+        "sugar": 9.7,
+        "fat": 9,
+        "sat": 4.6,
+        "fibre": 6.4,
+        "salt": 0.22
+      },
+      "serve": {
+        "label": "bar",
+        "g": 40
+      },
+      "per100": {
+        "kcal": 420,
+        "protein": 15.75,
+        "carbs": 32.75,
+        "sugar": 24.25,
+        "fat": 22.5,
+        "sat": 11.5,
+        "fibre": 16,
+        "salt": 0.55
+      },
+      "name": "Creamy Coconut Better Brownie",
+      "brand": "Vive",
+      "barcode": "5060594020353",
+      "id": "mycrb6lcffrb",
+      "src": "off"
     }
   ],
   "combos": [
