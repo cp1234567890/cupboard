@@ -81,6 +81,25 @@
             "fibre": 0,
             "salt": 0.001
           }
+        },
+        {
+          "id": "mycrbbxpn2b2",
+          "kind": "food",
+          "ref": "mycrb6lcffrb",
+          "name": "Creamy Coconut Better Brownie (Vive)",
+          "unit": "bar",
+          "qty": 1,
+          "u": {
+            "kcal": 168,
+            "protein": 6.3,
+            "carbs": 13.1,
+            "sugar": 9.7,
+            "fat": 9,
+            "sat": 4.6,
+            "fibre": 6.4,
+            "salt": 0.22
+          },
+          "meal": "breakfast"
         }
       ]
     }
