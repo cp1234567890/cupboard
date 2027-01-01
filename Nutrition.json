@@ -4,9 +4,9 @@
   "targets": {
     "kcal": 2000,
     "protein": 140,
-    "carbs": 420,
+    "carbs": 250,
     "sugar": 90,
-    "fat": 85,
+    "fat": 44,
     "sat": 30,
     "fibre": 30,
     "salt": 6
