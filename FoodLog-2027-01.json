@@ -100,8 +100,72 @@
             "salt": 0.22
           },
           "meal": "breakfast"
+        },
+        {
+          "id": "mydabq4h1php",
+          "kind": "dinner",
+          "ref": "Gochujang Chicken with Basmati Rice & Steamed Pak Choi",
+          "name": "Gochujang Chicken with Basmati Rice & Steamed Pak Choi",
+          "unit": "portion",
+          "meal": "dinner",
+          "qty": 1,
+          "u": {
+            "kcal": 1387.102,
+            "protein": 74.0452,
+            "carbs": 104.746,
+            "sugar": 27.055999999999997,
+            "fat": 71.10000000000001,
+            "sat": 18.2705,
+            "fibre": 4.25,
+            "salt": 2.6100000000000003
+          },
+          "ings": [
+            {
+              "name": "chicken thigh",
+              "unit": "pcs",
+              "quantity": 3
+            },
+            {
+              "name": "gochujang paste",
+              "unit": "tbsp",
+              "quantity": 1.5
+            },
+            {
+              "name": "honey",
+              "unit": "tbsp",
+              "quantity": 1
+            },
+            {
+              "name": "sesame oil",
+              "unit": "tsp",
+              "quantity": 1
+            },
+            {
+              "name": "garlic",
+              "unit": "clove",
+              "quantity": 2
+            },
+            {
+              "name": "olive oil",
+              "unit": "tbsp",
+              "quantity": 0.5
+            },
+            {
+              "name": "basmati rice",
+              "unit": "g",
+              "quantity": 90
+            },
+            {
+              "name": "Courgette",
+              "quantity": 1,
+              "unit": "pcs"
+            }
+          ],
+          "edits": "no soy sauce · no pak choi · no sesame seeds · chicken thigh 3 pcs · + courgette",
+          "planned": true
         }
-      ]
+      ],
+      "auto": "logged"
     }
   }
 }
