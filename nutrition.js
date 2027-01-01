@@ -339,6 +339,26 @@ function nuFinalisePastDinners(){
   changed.forEach(m => nuQueueSave(m, "Log planned dinners"));
 }
 
+/* ---------------- Updating entries already logged ---------------- */
+
+// Logged entries (in the months loaded) that match.
+function nuPastEntries(match){
+  const out = [];
+  Object.keys(nuLogs).forEach(m => Object.entries(nuLogs[m].days || {}).forEach(([iso, d]) =>
+    (d.entries || []).forEach(e => { if(match(e)) out.push({m, iso, e}); })));
+  return out;
+}
+
+// After a food's or ingredient's numbers change, offer to redo past entries.
+function nuOfferUpdatePast(found, label, recompute){
+  if(!found.length) return;
+  const days = new Set(found.map(x => x.iso)).size;
+  if(!confirm(`Update the ${found.length} time${found.length === 1 ? "" : "s"} you've logged ${label} (on ${days} day${days === 1 ? "" : "s"}) to the new numbers too?`)) return;
+  const months = new Set();
+  found.forEach(x => { recompute(x.e); months.add(x.m); });
+  months.forEach(m => nuQueueSave(m, `Update past ${label}`));
+}
+
 /* ---------------- Day totals ---------------- */
 
 // Entries for a day, with today's/future planned dinner added as "pending".
@@ -349,6 +369,14 @@ function nuDayEntries(iso){
   if(pending) list.push(Object.assign({id: "pending", pending: true}, nuDinnerEntry(pending)));
   return list;
 }
+// A day counts towards averages once you've logged something yourself.
+// A day holding only the planned dinner (logged for you the next morning,
+// or tapped "Had it") isn't a tracked day.
+function nuDayTracked(iso){
+  const day = nuDay(iso, false);
+  return !!day && day.entries.some(e => !(e.kind === "dinner" && e.planned));
+}
+
 function nuDayTotal(iso){
   const t = nuZero();
   nuDayEntries(iso).forEach(e => nuAddTo(t, nuEntryN(e)));
@@ -390,7 +418,7 @@ function nuRecent(limit = 12){
   days.sort((a, b) => a[0] < b[0] ? 1 : -1);
   for(const [, d] of days){
     for(const e of (d.entries || []).slice().reverse()){
-      if(e.kind === "quick" || !e.ref) continue;
+      if(e.kind === "quick" || !e.ref || (e.combo && nuData.combos.some(c => c.name === e.combo))) continue;
       const type = e.kind === "food" ? "food" : e.kind;
       if(type === "food" && !nuFood(e.ref)) continue;
       const key = type + "|" + e.ref;
@@ -689,7 +717,7 @@ function nuWeekHtml(){
   const t = nuData.targets || {};
   const kcalT = Number(t.kcal) || 0;
   const today = nuToday();
-  let logged = 0;
+  let logged = 0, dinnerOnly = 0;
   const avg = nuZero();
   const cols = [];
   for(let i = 0; i < 7; i++){
@@ -697,15 +725,19 @@ function nuWeekHtml(){
     const day = nuDay(iso, false);
     const has = day && day.entries.length > 0;
     const tot = iso > today ? nuZero() : nuDayTotal(iso);       // future days only hold plans
-    if(has && iso <= today){ logged++; nuAddTo(avg, tot); }
+    const tracked = nuDayTracked(iso);
+    if(tracked && iso <= today){ logged++; nuDayEntries(iso).filter(e => !e.pending).forEach(e => nuAddTo(avg, nuEntryN(e))); }
+    else if(has && iso < today) dinnerOnly++;
     const pct = kcalT ? Math.min(100, tot.kcal / kcalT * 100) : 0;
-    cols.push(`<button type="button" class="nu-wday ${iso === nuDate ? "sel" : ""} ${iso === today ? "today" : ""}" data-act="goto" data-date="${iso}">
+    cols.push(`<button type="button" class="nu-wday ${iso === nuDate ? "sel" : ""} ${iso === today ? "today" : ""} ${has && !tracked && iso < today ? "partial" : ""}" data-act="goto" data-date="${iso}">
       <span class="d">${nuFromIso(iso).toLocaleDateString("en-GB", {weekday: "short"})}</span>
       <span class="v">${tot.kcal ? Math.round(tot.kcal) : "–"}</span>
       ${kcalT ? `<span class="wb"><i style="height:${pct.toFixed(0)}%" class="${tot.kcal > kcalT * 1.05 ? "over" : ""}"></i></span>` : ""}
     </button>`);
   }
-  const avgText = logged ? `Average over ${logged} logged day${logged === 1 ? "" : "s"}: ${nuLine(nuScale(avg, 1 / logged), ["kcal", "protein", "fibre"])}` : "Nothing logged this week yet";
+  const skipped = dinnerOnly ? ` (${dinnerOnly} day${dinnerOnly === 1 ? "" : "s"} with only dinner left out)` : "";
+  const avgText = logged ? `Average over ${logged} tracked day${logged === 1 ? "" : "s"}: ${nuLine(nuScale(avg, 1 / logged), ["kcal", "protein", "fibre"])}${skipped}`
+    : `Nothing tracked this week yet${skipped}`;
   return `<div class="nu-card nu-week"><div class="nu-week-cols">${cols.join("")}</div><p class="nu-note">${nuEsc(avgText)}</p></div>`;
 }
 
@@ -757,7 +789,7 @@ function nuShowDrivers(k, scope = "day", all = false){
   let total = 0, daysLogged = 0;
   isos.forEach(iso => {
     // The week counts only what was eaten; a single day also shows tonight's plan.
-    const entries = scope === "week" ? nuDayEntries(iso).filter(e => !e.pending) : nuDayEntries(iso);
+    const entries = scope === "week" ? (nuDayTracked(iso) ? nuDayEntries(iso).filter(e => !e.pending) : []) : nuDayEntries(iso);
     if(entries.length) daysLogged++;
     entries.forEach(e => {
       const v = Number(nuEntryN(e)[k]) || 0;
@@ -957,16 +989,21 @@ function nuShowAdd(meal, query = ""){
       const q = nuNorm(input.value);
       let list;
       if(!q){
-        const recent = nuRecent();
-        const combos = nuCandidates().filter(c => c.type === "combo" && !recent.some(r => r.type === "combo" && r.ref === c.ref));
+        const cands = nuCandidates();
+        const combos = cands.filter(c => c.type === "combo").map(c => Object.assign({group: "Combos"}, c));
+        const recent = nuRecent().map(r => Object.assign({group: "Recent"}, cands.find(c => c.type === r.type && c.ref === r.ref) || r));
         list = [...combos, ...recent];
       }else{
+        // Combos, then your saved foods, then dinners, bakes and ingredients.
+        const rank = {combo: 0, food: 1, dinner: 2, bake: 3, ingredient: 4};
         const words = q.split(" ");
         list = nuCandidates().filter(c => words.every(w => nuNorm(c.name).includes(w)))
-          .sort((a, b) => (nuNorm(a.name).startsWith(q) ? 0 : 1) - (nuNorm(b.name).startsWith(q) ? 0 : 1)).slice(0, 40);
+          .sort((a, b) => (nuNorm(a.name).startsWith(q) ? 0 : 1) - (nuNorm(b.name).startsWith(q) ? 0 : 1) || rank[a.type] - rank[b.type])
+          .slice(0, 40);
       }
       const res = box.querySelector(".nu-results");
-      res.innerHTML = (list.length ? list.map((c, i) => `<button type="button" class="nu-result" data-i="${i}">
+      res.innerHTML = (list.length ? list.map((c, i) => (c.group && (i === 0 || list[i - 1].group !== c.group) ? `<div class="nu-sub-title">${c.group}</div>` : "") +
+          `<button type="button" class="nu-result" data-i="${i}">
           <span>${nuEsc(c.name)}</span><small>${nuEsc(c.sub)}</small></button>`).join("")
         : `<p class="nu-empty">${q ? "Nothing saved matches." : "Foods you log will show here for one-tap adding."}</p>`) +
         (q.length >= 3 ? `<button type="button" class="nu-link nu-online-btn">Search Open Food Facts for “${nuEsc(input.value.trim())}”</button>` : "");
@@ -1532,6 +1569,11 @@ function nuShowFoodForm(pre, meal, opts = {}){
       if(editing){
         Object.assign(editing, food);
         nuQueueSave("data", `Edit food: ${name}`);
+        nuOfferUpdatePast(nuPastEntries(e => e.kind === "food" && e.ref === editing.id), nuFoodTitle(editing), e => {
+          e.u = nuFoodUnitN(editing, e.unit === "g" ? "g" : "serve");
+          e.name = nuFoodTitle(editing);
+          if(e.unit !== "g") e.unit = (editing.serve && editing.serve.label) || "serving";
+        });
         return nuShowFoods();
       }
       food.id = nuId();
@@ -1741,6 +1783,11 @@ function nuShowIngredient(e){
       nuUndoPoint(`nutrition for ${e.name}`);
       nuData.ingredients[key] = rec;
       nuQueueSave("data", `Nutrition for ${e.name}`);
+      nuOfferUpdatePast(nuPastEntries(x => x.kind === "ingredient" && x.ref === key), e.name.toLowerCase(), x => {
+        const unit = x.unit === "each" ? "pcs" : x.unit === "portion" ? "portion" : "g";
+        const built = nuBuildEntry({type: "ingredient", ref: key, name: x.name}, unit, 1, null);
+        if(built) x.u = built.u;
+      });
       nuShowData();
     };
   });
@@ -1820,6 +1867,7 @@ function nuInit(){
   .nu-wday .wb{width:10px; height:38px; border-radius:5px; background:var(--line); display:flex; align-items:flex-end; overflow:hidden;}
   .nu-wday .wb i{display:block; width:100%; background:var(--herb);}
   .nu-wday .wb i.over{background:var(--paprika);}
+  .nu-wday.partial .v, .nu-wday.partial .wb{opacity:0.4;}
   .nu-links{display:flex; gap:6px; margin:4px 0 16px; flex-wrap:wrap;}
   #nuModal .modal{max-height:90vh; overflow-y:auto;}
   #nuModal h2 select{font:inherit; font-size:1.05rem; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); padding:2px 4px;}
