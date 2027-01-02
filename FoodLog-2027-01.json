@@ -166,6 +166,29 @@
         }
       ],
       "auto": "logged"
+    },
+    "2027-01-02": {
+      "entries": [
+        {
+          "id": "mye7482plywe",
+          "kind": "food",
+          "ref": "mye74691bg6u",
+          "name": "Natural protein Bar (Vive)",
+          "unit": "bar",
+          "qty": 1,
+          "u": {
+            "kcal": 210.21,
+            "protein": 9.995999999999999,
+            "carbs": 13.965,
+            "sugar": 10.584,
+            "fat": 11.613,
+            "sat": 4.018,
+            "fibre": 6.909,
+            "salt": 0.3038
+          },
+          "meal": "breakfast"
+        }
+      ]
     }
   }
 }
