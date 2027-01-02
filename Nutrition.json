@@ -1747,6 +1747,37 @@
       "barcode": "5060594020063",
       "id": "mye74691bg6u",
       "src": "off"
+    },
+    {
+      "per100": {
+        "kcal": 36,
+        "protein": 0.9,
+        "carbs": 9.5,
+        "sugar": 5.8,
+        "fat": 0.5,
+        "sat": 0.1,
+        "fibre": 3.8,
+        "salt": 0.01
+      },
+      "serve": {
+        "label": "serving",
+        "g": 80
+      },
+      "per": {
+        "kcal": 28.8,
+        "protein": 0.7200000000000001,
+        "carbs": 7.6000000000000005,
+        "sugar": 4.64,
+        "fat": 0.4,
+        "sat": 0.08000000000000002,
+        "fibre": 3.04,
+        "salt": 0.008
+      },
+      "name": "Frozen Berry Mix",
+      "brand": "Stamford Street Co",
+      "barcode": "00391580",
+      "id": "myed2dkjuypj",
+      "src": "off"
     }
   ],
   "combos": [
