@@ -1716,6 +1716,37 @@
       "barcode": "5060594020353",
       "id": "mycrb6lcffrb",
       "src": "off"
+    },
+    {
+      "per100": {
+        "kcal": 429,
+        "protein": 20.4,
+        "carbs": 28.5,
+        "sugar": 21.6,
+        "fat": 23.7,
+        "sat": 8.2,
+        "fibre": 14.1,
+        "salt": 0.62
+      },
+      "serve": {
+        "label": "bar",
+        "g": 49
+      },
+      "per": {
+        "kcal": 210.21,
+        "protein": 9.995999999999999,
+        "carbs": 13.965,
+        "sugar": 10.584,
+        "fat": 11.613,
+        "sat": 4.018,
+        "fibre": 6.909,
+        "salt": 0.3038
+      },
+      "name": "Natural protein Bar",
+      "brand": "Vive",
+      "barcode": "5060594020063",
+      "id": "mye74691bg6u",
+      "src": "off"
     }
   ],
   "combos": [
