@@ -267,6 +267,25 @@
             "fibre": 0,
             "salt": 0.001
           }
+        },
+        {
+          "id": "myecwrl414jj",
+          "kind": "ingredient",
+          "ref": "oats",
+          "name": "Oats",
+          "unit": "g",
+          "qty": 100,
+          "u": {
+            "kcal": 3.75,
+            "protein": 0.11,
+            "carbs": 0.6,
+            "sugar": 0.01,
+            "fat": 0.08,
+            "sat": 0.015,
+            "fibre": 0.09,
+            "salt": 0
+          },
+          "meal": "lunch"
         }
       ]
     }
