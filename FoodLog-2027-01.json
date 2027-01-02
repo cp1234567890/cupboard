@@ -286,6 +286,25 @@
             "salt": 0
           },
           "meal": "lunch"
+        },
+        {
+          "id": "myed146ooadb",
+          "kind": "ingredient",
+          "ref": "greek yogurt",
+          "name": "Greek yogurt",
+          "unit": "g",
+          "qty": 200,
+          "u": {
+            "kcal": 1.1500000000000001,
+            "protein": 0.055,
+            "carbs": 0.05,
+            "sugar": 0.05,
+            "fat": 0.08,
+            "sat": 0.053,
+            "fibre": 0,
+            "salt": 0.002
+          },
+          "meal": "lunch"
         }
       ]
     }
