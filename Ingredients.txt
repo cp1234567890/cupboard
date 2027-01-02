@@ -70,3 +70,4 @@ Broccoli|1|pcs|used:1796649890754|loc:fridge|each:80g
 Chickpeas|0|pcs|used:1798729910790
 Cherry Tomatoes|0|g|used:1796579796904|loc:fridge
 Bell Pepper|0|pcs|used:1796579796903|loc:fridge
+Strong White Bread Flour|1500|g|loc:unsorted
